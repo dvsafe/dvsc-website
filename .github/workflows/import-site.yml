@@ -1,0 +1,27 @@
+name: Import verified DVSC website
+on:
+  push:
+    paths:
+      - '.github/workflows/import-site.yml'
+      - 'scripts/import-manifest.json'
+      - 'scripts/import-site.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and reconcile current public website
+        run: python scripts/import-site.py
+      - name: Validate all local references and scripts
+        run: python scripts/check-integrated.py public --report /tmp/validation.json
+      - name: Commit verified website
+        run: |
+          git config user.name 'DVSC website maintenance'
+          git config user.email 'dvsafe@users.noreply.github.com'
+          git add public index.html
+          git commit -m 'Import verified current DVSC website for Cloudflare'
+          git push
