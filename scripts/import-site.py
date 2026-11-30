@@ -27,7 +27,9 @@ with ThreadPoolExecutor(max_workers=12) as pool:
   try:f.result()
   except Exception as e:errors.append(str(e))
   if n%200==0:print(f'Verified {n}/{len(futures)} files',flush=True)
-if errors:raise SystemExit('\n'.join(errors))
+if errors:
+ (root/'import-errors.json').write_text(json.dumps(errors,indent=2))
+ raise SystemExit('\n'.join(errors))
 # The approved export uses the homepage at / and retains the CPSC article URL.
 (stage/'index.html').write_bytes((stage/'home.html').read_bytes())
 h=stage/'shared/header.js';h.write_text(h.read_text().split('/* Integrated DVSC routes for legacy preview pages. */')[0])

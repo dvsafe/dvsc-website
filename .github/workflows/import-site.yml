@@ -25,3 +25,13 @@ jobs:
           git add public index.html
           git commit -m 'Import verified current DVSC website for Cloudflare'
           git push
+      - name: Record transfer diagnostics
+        if: failure()
+        run: |
+          if [ -f import-errors.json ]; then
+            git config user.name 'DVSC website maintenance'
+            git config user.email 'dvsafe@users.noreply.github.com'
+            git add import-errors.json
+            git commit -m 'Record file verification diagnostics'
+            git push
+          fi
