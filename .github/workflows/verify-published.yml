@@ -1,0 +1,16 @@
+name: Verify published files
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/verify-published.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare published bytes with repository
+        run: python scripts/verify-published.py

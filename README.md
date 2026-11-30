@@ -29,7 +29,7 @@ node tests/locator-fallback.cjs
 node scripts/refresh-locator-backup.cjs public/locator --check-only
 ```
 
-The locator regression tests use a fixed public fixture so routine membership changes do not invalidate the tests. The refresh script separately validates current live data. Also inspect the homepage, navigation, search, a resource page, PDF downloads and locator in a browser before significant releases.
+The locator regression tests use a fixed public fixture so routine membership changes do not invalidate the tests. The refresh script separately validates current live data. The manual `Verify published files` workflow compares every served file with this repository after a deployment finishes. Also inspect the homepage, navigation, search, a resource page, PDF downloads and locator in a browser before significant releases.
 
 ## Locator snapshot refresh
 
