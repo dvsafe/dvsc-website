@@ -2,15 +2,17 @@
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.parse import quote
-import hashlib,json,subprocess,time,shutil
+import hashlib,json,subprocess,time,shutil,gzip
 root=Path(__file__).resolve().parent.parent
 spec=json.loads((root/'scripts/import-manifest.json').read_text())
+html=json.loads(gzip.decompress((root/'scripts/import-html.json.gz').read_bytes()))
 stage=root/'.import-staging'
 stage.mkdir(exist_ok=True)
 def download(item):
  name,record=item
  p=stage/name;p.parent.mkdir(parents=True,exist_ok=True)
- if 'text' in record:p.write_text(record['text'])
+ if name in html:p.write_text(html[name])
+ elif 'text' in record:p.write_text(record['text'])
  else:
   url=spec['origin']+'/'+quote(name,safe='/')
   for attempt in range(3):
