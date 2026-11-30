@@ -1,5 +1,44 @@
-# dvsc-website
+# DVSC website
 
-Dryer Vent Safety Council website repository.
+Public review website: https://dvsc-website.admin-dvsafe.workers.dev
 
-Currently contains a connection-test page. The full website has not yet been migrated here.
+## Editing and publishing
+
+`public/` is the deployed website. It contains plain HTML, CSS, JavaScript, PDFs, presentation downloads and image assets. There is no application build step. Cloudflare deploys changes to `main` with `npx wrangler deploy`; `wrangler.jsonc` selects `public/` as the asset directory.
+
+The homepage is `public/index.html`, with an identical `public/home.html` compatibility copy. Update both together. Resource pages generally use `public/<topic>/index.html`; some original pages use top-level HTML files. Existing redirect pages preserve older links. The CPSC article remains at `/cpsc-dryer-safety/`.
+
+## Shared components
+
+- `public/shared/header.js`: navigation, search and shared page behavior. It derives the active host from its own script URL. Preserve that behavior when editing links.
+- `public/shared/search-index.js`: resource search records. Update the relevant record when adding, renaming or removing a page.
+- Shared styles and per-page styles preserve approved template variations. Do not consolidate similar files without checking their behavior.
+- Keep breadcrumb ancestors linked, the current short label red, and the approved footer and PDF alternatives intact.
+- `public/locator/`: locator UI, validated feed logic, U.S. coordinates, Canadian postal shards and the last-good listing snapshot.
+- `public/_headers`: PDF response headers and locator snapshot cache policy.
+
+## Checks
+
+Use Python 3 and Node.js 22 or later. Install `beautifulsoup4` for the structure check.
+
+```sh
+python scripts/check-integrated.py public --report /tmp/dvsc-validation.json
+python tests/site-structure.py
+node tests/locator.cjs
+node tests/locator-fallback.cjs
+node scripts/refresh-locator-backup.cjs public/locator --check-only
+```
+
+The locator regression tests use a fixed public fixture so routine membership changes do not invalidate the tests. The refresh script separately validates current live data. Also inspect the homepage, navigation, search, a resource page, PDF downloads and locator in a browser before significant releases.
+
+## Locator snapshot refresh
+
+The `Refresh locator backup` GitHub workflow runs daily at 08:15 UTC and whenever its script or workflow changes. It can also be started manually in Actions. GitHub schedules can be delayed. The script reads the public Google Sheet URL in `public/locator/config.json`, validates visible entries and geographic references, and atomically replaces `listings.csv`. Failed validation preserves the previous snapshot. A valid empty feed intentionally clears it. The workflow commits only changed data, which Cloudflare then publishes. Browser-side live data remains the primary source.
+
+## Keeping the repository maintainable
+
+Keep one active copy of each component. Before removing apparent leftovers, check direct downloads, redirects, search, dynamically loaded postal files and embedded resources. Remove confirmed dead code and assets in the same change that supersedes them. Use Git history for retired revisions; do not add backup ZIPs or dated duplicate pages to this public repository. Keep private administration, submissions, recovery archives and internal checkpoint documents outside it. Document new dependencies and rerun relevant checks.
+
+## Migration provenance
+
+Imported from audited source revision `44f62a29ed4e53fb26f162cfc5b19d25a218c89f` on November 30, 2026. Every imported source file was checked against its SHA-256 manifest before publication. Deployment adaptations: approved homepage at `/`, removed Apache-only configuration and obsolete preview-host routing, and added locator cache headers. The original import scripts and manifest remain available in Git history.

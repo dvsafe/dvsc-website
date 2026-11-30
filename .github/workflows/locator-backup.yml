@@ -1,0 +1,34 @@
+name: Refresh locator backup
+on:
+  schedule:
+    - cron: '15 8 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/locator-backup.yml'
+      - 'scripts/refresh-locator-backup.cjs'
+permissions:
+  contents: write
+concurrency:
+  group: locator-backup
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate and refresh public snapshot
+        run: node scripts/refresh-locator-backup.cjs public/locator
+      - name: Commit changed snapshot
+        run: |
+          if git diff --quiet -- public/locator/listings.csv; then exit 0; fi
+          git config user.name 'DVSC website maintenance'
+          git config user.email 'dvsafe@users.noreply.github.com'
+          git add public/locator/listings.csv
+          git commit -m 'Refresh validated locator backup'
+          git pull --rebase origin main
+          git push
