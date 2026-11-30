@@ -1,0 +1,89 @@
+/* Topic-specific paired illustrations; shared brand and controls unchanged. */
+.location-featured{display:grid;grid-template-columns:1fr 1fr;gap:32px}.location-comparison{margin:24px 0 32px;min-width:0}.location-comparison h3{font-size:22px;margin-bottom:16px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.half{overflow:hidden;aspect-ratio:768/584}.half img{display:block;width:200%;max-width:none;height:auto}.half.right img{transform:translateX(-50%)}.catalog-body>.location-comparison{max-width:900px}.extra-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.extra-grid img,.prohibited-grid img{display:block;width:100%;height:auto}.extra-grid h3{font-size:21px;margin:16px 0 10px}.extra-grid p{font-size:16px}.prohibited-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}.prohibited-label{font-size:18px;margin:0 0 12px;color:var(--seal-burgundy)}
+@media(max-width:880px){.location-featured{grid-template-columns:1fr}.extra-grid{grid-template-columns:1fr}.extra-grid article{max-width:500px}}
+@media(max-width:600px){.pair,.prohibited-grid{grid-template-columns:1fr}.location-featured{gap:0}.location-comparison{margin:16px 0 28px}}
+
+/* Live DVSafe.org footer; English red motto is the approved exception. */
+/* --- 12. Footer ----------------------------------------------- */
+
+.site-footer {
+  background: var(--anchor-navy);
+  color: rgba(255, 255, 255, 0.85);
+  padding-block: var(--s-8) var(--s-6);
+  font-size: 15px;
+}
+
+.site-footer h4 {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #fff;
+  margin: 0 0 var(--s-2);
+}
+
+.site-footer a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.6);
+}
+
+.site-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.site-footer li {
+  margin-bottom: var(--s-1);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: var(--s-6);
+  margin-bottom: var(--s-6);
+}
+
+@media (max-width: 880px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.footer-brand p {
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: var(--s-2);
+  max-width: 36ch;
+}
+
+.footer-legal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  padding-top: var(--s-4);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+}
+
+.footer-legal .motto {
+  color: var(--reverse-burgundy);
+}
+
+
+.site-footer .footer-legal .motto{color:#F08080;}

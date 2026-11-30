@@ -1,0 +1,87 @@
+/* Live DVSafe.org footer; English red motto is the approved exception. */
+/* --- 12. Footer ----------------------------------------------- */
+
+.site-footer {
+  background: var(--anchor-navy);
+  color: rgba(255, 255, 255, 0.85);
+  padding-block: var(--s-8) var(--s-6);
+  font-size: 15px;
+}
+
+.site-footer h4 {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #fff;
+  margin: 0 0 var(--s-2);
+}
+
+.site-footer a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.6);
+}
+
+.site-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.site-footer li {
+  margin-bottom: var(--s-1);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: var(--s-6);
+  margin-bottom: var(--s-6);
+}
+
+@media (max-width: 880px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.footer-brand p {
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: var(--s-2);
+  max-width: 36ch;
+}
+
+.footer-legal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  padding-top: var(--s-4);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+}
+
+.footer-legal .motto {
+  color: var(--reverse-burgundy);
+}
+
+
+.site-footer .footer-legal .motto{color:#F08080;}
+
+/* Topic-specific presentation; shared navigation, podcast and PDF controls retained. */
+.provider-intro{align-items:center}.provider-intro figure{margin:0}.provider-intro img{display:block;width:100%;height:auto}.provider-intro figcaption{margin-top:10px}.provider-intro .callout{margin-top:24px}.questions-heading{margin-top:40px}.catalog-body{max-width:80ch}.catalog-body h3{font-size:22px;margin:20px 0 12px}.catalog-body h3:first-child{margin-top:0}.service-sequence{margin:28px 0 20px;color:var(--anchor-navy);font-weight:600}

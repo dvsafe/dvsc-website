@@ -1,0 +1,20 @@
+/* Approved breadcrumb navigation. Keep existing eyebrow typography and burgundy. */
+nav.dvsc-breadcrumb{line-height:1.8;max-width:100%;margin-top:0;margin-bottom:32px;color:var(--seal-burgundy,#8A2024)}
+nav.dvsc-breadcrumb ol{display:block;list-style:none;padding:0;margin:0;font:inherit;letter-spacing:inherit;color:inherit}
+nav.dvsc-breadcrumb li{display:inline-block;vertical-align:baseline;max-width:100%;padding:0;margin:0;font:inherit;letter-spacing:inherit;color:inherit;overflow-wrap:break-word}
+nav.dvsc-breadcrumb a,nav.dvsc-breadcrumb a:visited{font:inherit;letter-spacing:inherit;color:#6B7073;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;display:inline;padding-block:2px;max-width:100%;white-space:normal}
+nav.dvsc-breadcrumb a:hover{color:var(--anchor-navy,#003556)}
+nav.dvsc-breadcrumb a:focus-visible{outline:2px solid var(--anchor-navy,#003556);outline-offset:3px;border-radius:1px}
+nav.dvsc-breadcrumb .breadcrumb-separator{color:#6B7073;margin-left:0;white-space:nowrap}
+nav.dvsc-breadcrumb [aria-current="page"]{color:inherit}
+@media print{nav.dvsc-breadcrumb a{color:#555}nav.dvsc-breadcrumb a::after{content:none!important}}
+
+nav.dvsc-breadcrumb li+li::before{content:" ";white-space:pre}
+
+/* Approved spacing refinement: 56px above on mobile, 64px on wider layouts;
+   32px below. Labels remain intact whenever they fit, and can wrap if longer. */
+body main.breadcrumb-main{padding-top:0}
+body main.breadcrumb-main-direct,body main>.breadcrumb-intro{padding-top:56px!important;margin-top:0}
+nav.dvsc-breadcrumb+h1,nav.dvsc-breadcrumb+.method-hero{margin-top:0}
+@media(min-width:768px){body main.breadcrumb-main-direct,body main>.breadcrumb-intro{padding-top:64px!important}}
+@media print{body main.breadcrumb-main-direct,body main>.breadcrumb-intro{padding-top:24px!important}nav.dvsc-breadcrumb{margin-bottom:20px}}

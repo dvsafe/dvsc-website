@@ -1,0 +1,6 @@
+{
+  "csvUrl": "https://docs.google.com/spreadsheets/d/e/2PACX-1vS8oRvPCrjGmVrw_A0wnayCSJ8XgSdDYjD7fAwX0zwrknCtRiPGebOvyzI13t2QXMwAnq3sC9zHgBVZ/pub?gid=1843217457&single=true&output=csv",
+  "snapshot": "/locator/listings.csv",
+  "refreshSeconds": 60,
+  "snapshotUpdatedAt": "2026-11-27"
+}

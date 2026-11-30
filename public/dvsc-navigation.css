@@ -1,0 +1,13 @@
+/* Shared DVSC navigation: change centrally, then sync and deploy all independent Sites. */
+body .site-header{position:relative!important;top:auto!important;z-index:20}
+body .site-header__inner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:8px;min-height:72px}
+body .site-header .lockup{display:block;flex:0 1 340px;min-width:0}
+body .site-header .logo{display:block;width:340px;max-width:100%;height:auto;margin-left:0}
+body .site-header .nav-toggle{display:block!important;flex:0 0 auto;cursor:pointer;font:inherit;font-size:16px;color:#10394b;background:transparent;border:1px solid #10394b;border-radius:4px;padding:10px 16px}
+body .site-header .site-nav{display:none!important;position:absolute!important;top:calc(100% - 1px);right:0;left:auto!important;width:260px;max-width:calc(100vw - 32px);background:#fff;border:1px solid #d7dcdf;border-radius:4px;box-shadow:0 8px 20px #00000016;padding:8px;z-index:50}
+body .site-header .site-nav.open{display:flex!important;flex-direction:column;align-items:stretch;gap:0}
+body .site-header .site-nav a{display:block;padding:12px 16px;color:#10394b;text-decoration:none;font-size:16px;line-height:1.4;border-radius:3px}
+body .site-header .site-nav a:hover,body .site-header .site-nav a:focus-visible{background:#f0f3f4;text-decoration:underline}
+body .site-header :focus-visible{outline:3px solid #a22c35;outline-offset:3px}
+.hub-main{min-height:50vh}.hub-main .container{max-width:1100px}.hub-links{list-style:none;padding:0;margin:24px 0}.hub-links li{padding:16px 0;border-bottom:1px solid #d7dcdf}.hub-links a{font-size:18px;font-weight:600}.hub-main h2{margin-top:36px}.hub-main .lead{max-width:760px}.hub-actions{display:flex;flex-wrap:wrap;gap:16px;margin:24px 0}.site-footer .motto{color:#F08080!important}
+@media(max-width:600px){body .site-header__inner{gap:12px}body .site-header .lockup{flex:1 1 auto}body .site-header .logo{width:340px}body .site-header .nav-toggle{padding:10px 12px}}

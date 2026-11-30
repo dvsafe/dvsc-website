@@ -1,0 +1,11 @@
+/* Canonical brand overrides, November 20 evening. Load after page CSS. */
+.learning-page .site-header{position:relative;top:auto}
+.learning-page .site-header__inner{padding-block:8px;min-height:72px;gap:32px}
+.learning-page .site-header .logo{width:340px;max-width:100%;height:auto;margin-left:-40px}
+.site-footer .footer-legal .motto{color:#F08080}
+@media(max-width:880px){
+ .learning-page .site-header__inner{gap:12px}
+ .learning-page .site-header .lockup{flex:1 1 auto;min-width:0;max-width:360px}
+ .learning-page .site-header .logo{width:360px;max-width:100%;margin-left:0}
+ .learning-page .site-header .nav-toggle{flex:0 0 auto}
+}

@@ -1,0 +1,9 @@
+/* Quiet source and publication details; no badges, cards or new accent colors. */
+.publication-review-meta{max-width:1100px;margin:1.5rem auto;padding:0 1.5rem;font-size:.875rem;line-height:1.6;color:#526171}
+.publication-review-meta p{margin:0}
+.publication-sources{max-width:1100px;margin:2rem auto;padding:0 1.5rem;color:inherit;line-height:1.65}
+.publication-sources h2{font-size:1.15rem;margin:0 0 .65rem}
+.publication-sources ul{padding-left:1.25rem;margin:.5rem 0}
+.publication-sources li{margin:.35rem 0;overflow-wrap:anywhere}
+.publication-sources a{text-decoration:underline;text-underline-offset:.15em}
+@media(max-width:600px){.publication-review-meta,.publication-sources{padding-left:1rem;padding-right:1rem}}
