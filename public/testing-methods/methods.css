@@ -15,3 +15,9 @@
 .testing-warning h2{margin-top:0}
 @media(max-width:600px){.test-step-content{flex-direction:column;gap:16px;align-items:stretch}.test-step-content img{margin:auto;width:min(100%,260px);height:200px}.test-step h3,.test-step summary{padding:16px 18px}.test-step-content{padding:4px 18px 22px}}
 @media print{.test-step> .test-step-content{display:block!important}.test-step-content img{break-inside:avoid}.test-step{break-inside:avoid}}
+
+/* Bounded equipment illustrations; preserve full image and readable labels. */
+.method-figure{width:100%;max-width:380px}
+.method-figure img{max-width:100%;height:auto}
+@media(max-width:600px){.method-figure{max-width:320px}}
+@media print{.method-figure{max-width:85mm;break-inside:avoid}}
