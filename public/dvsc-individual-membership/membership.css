@@ -56,3 +56,8 @@ details[open]>summary::after{content:'−'}
 @media(max-width:900px){.associate-portrait{max-width:300px;justify-self:center}}
 
 @media(max-width:640px){.associate-portrait{max-width:240px}}
+
+/* Keep the portrait supportive rather than dominating the introduction. */
+.associate-portrait{max-width:280px}
+@media(max-width:640px){.associate-portrait{max-width:240px}}
+@media print{.associate-portrait{max-width:65mm;break-inside:avoid}}
