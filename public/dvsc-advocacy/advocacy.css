@@ -1,1 +1,5 @@
 .award-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;margin-top:28px}.award-layout figure{margin:0}.award-layout img{display:block;width:100%;height:auto}.award-layout figcaption{font-size:14px;line-height:1.55;color:var(--slate);margin-top:12px}.award-layout blockquote{border-left:3px solid var(--seal-burgundy);padding:4px 0 4px 20px;margin:28px 0;font-family:"Source Serif 4",serif;font-size:22px;line-height:1.5}.award-layout cite{display:block;font:14px/1.5 "Public Sans",sans-serif;margin-top:12px;color:var(--slate)}.narrow-copy{max-width:850px}.knowledge p{padding-bottom:12px}.knowledge p:last-child{padding-bottom:22px}@media(max-width:760px){.award-layout{grid-template-columns:1fr;gap:24px}.award-layout blockquote{font-size:21px}}
+/* Keep recognition photography proportional on screen and when printing. */
+.award-layout figure{width:100%;max-width:400px;justify-self:center}
+@media(max-width:760px){.award-layout figure{max-width:340px}}
+@media print{.award-layout{display:block}.award-layout figure{max-width:85mm;margin:0 auto 6mm;break-inside:avoid}.award-layout img{max-width:100%;height:auto}}
