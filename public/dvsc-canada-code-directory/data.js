@@ -171,7 +171,7 @@ const JURISDICTIONS={
     "localLinks": [
       {
         "label": "Building permits · municipal authority guidance",
-        "url": "https://novascotia.ca/sns/access/land/land-services-information/building-subdividing.asp",
+        "url": "https://www.novascotia.ca/building-permits-schedule-letters-undertaking",
         "type": "Official provincial guidance"
       }
     ],
