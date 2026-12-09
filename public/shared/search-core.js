@@ -3,10 +3,14 @@ const stop=new Set(['a','an','the','and','or','of','for','to','in','on','how','w
 function normalize(value){return value.toLowerCase().replace(/\bfire[\s-]*fighters?\b|\bfire\s+officers?\b/g,'firefighter').replace(/\bbackpressure\b/g,'back pressure').replace(/\bcodes\b/g,'code').replace(/\bvents\b/g,'vent').replace(/\bfilters\b/g,'filter').replace(/\bzero\b/g,'0').replace(/\bdevelopment\b|\bdeveloped\b|\bdeveloping\b/g,'develop').replace(/\bcleaning\b|\bcleaned\b/g,'clean').replace(/\bterminations\b/g,'termination').replace(/[^a-z0-9]+/g,' ').trim();}
 // Curated whole-query matches for terms that otherwise miss the relevant resource.
 const transitionDuct=['/dvsc-transition-duct/'];
+const dryerFasteners=['/residential-dryer-exhaust-duct-fasteners/'];
 const wallCover=['/dvsc-sidewall-termination-covers/'];
 const locator=['/find-a-professional.html','/find-a-professional-canada.html'];
 const commonQueries=new Map([
   ['dryer hose',transitionDuct],
+  ['dryer vent screws',dryerFasteners],
+  ['dryer duct screws',dryerFasteners],
+  ['screws in dryer vent',dryerFasteners],
   ['flexible dryer hose',transitionDuct],
   ['outside dryer vent cap',wallCover],
   ['exterior dryer vent cap',wallCover],
