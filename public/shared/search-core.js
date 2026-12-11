@@ -6,6 +6,10 @@ const transitionDuct=['/dvsc-transition-duct/'];
 const dryerFasteners=['/residential-dryer-exhaust-duct-fasteners/'];
 const wallCover=['/dvsc-sidewall-termination-covers/'];
 const locator=['/find-a-professional.html','/find-a-professional-canada.html'];
+const practice=['/learning-center/#practice'];
+const specialist=['/learning-center/#specialist'];
+const master=['/learning-center/#master'];
+const study=['/learning-center/assessment-study-guide/'];
 const commonQueries=new Map([
   ['dryer hose',transitionDuct],
   ['dryer vent screws',dryerFasteners],
@@ -16,9 +20,15 @@ const commonQueries=new Map([
   ['exterior dryer vent cap',wallCover],
   ['dryer vent cleaning near me',locator],
   ['vent cleaner near me',locator],
+  ...['practice','practice test','practice tests','take a practice test','practice quiz','practice quizzes','practice exam','practice exams','practice assessment','practice modules','competency assessment','dryer vent exam','Google Form','Google Forms','multiple choice test'].map(q=>[q,practice]),
+  ...['specialist','specialist test','specialist exam','specialist assessment','DVSC specialist assessment','take the specialist test'].map(q=>[q,specialist]),
+  ...['master','master test','master exam','master assessment','DVSC master assessment','take the master test'].map(q=>[q,master]),
+  ...['study guide','DVSC study guide','DVSC assessment study guide','assessment study guide'].map(q=>[q,study]),
 ].map(([query,urls])=>[normalize(query),urls]));
 function search(records,query){
-  const urls=commonQueries.get(normalize(query));
+  const normalized=normalize(query);
+  const practiceModule=normalized.match(/^(?:dvsc )?(?:take (?:the )?)?practice (?:test|module|quiz|assessment) (0?[1-9]|1[01])$/);
+  const urls=practiceModule?['/learning-center/#practice-test-'+Number(practiceModule[1])]:commonQueries.get(normalized);
   if(urls){
     const matches=urls.map(url=>records.find(row=>row.url===url));
     if(matches.every(Boolean))return matches.map(row=>({...row,score:0}));
