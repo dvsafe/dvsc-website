@@ -1,0 +1,27 @@
+.learn{padding:clamp(1.25rem,4vw,3.2rem) 0 3rem;overflow-wrap:anywhere}
+.learn p,.learn .lesson,.learn .lesson li{max-width:70ch}
+.learn .lesson{margin-inline:auto}
+.learn h1,.learn h2,.learn h3{overflow-wrap:anywhere}
+.learn [id]{scroll-margin-top:1.1rem}
+.learn .learn-lead{font-size:1.12rem}
+.learn .eyebrow{margin-bottom:1.25rem}
+.learn .lesson h2{margin-top:2.2rem;margin-bottom:.75rem}
+.learn .lesson h3{margin-top:1.65rem;margin-bottom:.6rem}
+.learn .lesson ul,.learn .lesson ol{padding-inline-start:1.3em}
+.learn .lesson li{margin-block:.32rem}
+.learn .learn-hero{padding-block:1.65rem;border-bottom:1px solid var(--stone)}
+.learn .learn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem;margin-block:1.5rem 2rem}
+.learn .learn-card{padding:1.05rem;border:1px solid var(--stone);border-radius:.55rem;background:#fff}
+.learn .learn-card h2{font-size:1.45rem;margin-bottom:.55rem}
+.learn .learn-card p:last-child{margin-bottom:0}
+.learn .learn-card .learn-action,.learn .learn-control{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .55rem;border:1px solid var(--mid-blue);border-radius:.28rem;margin:.2rem 0}
+.learn .learn-control{margin-inline-end:.52rem}
+.learn .learn-nav{margin-block:1rem 1.35rem;border-block:1px solid var(--stone);padding-block:.4rem}
+.learn .learn-list{padding-inline-start:1.6em}
+.learn .learn-list li{padding-block:.33rem}
+.learn .learn-notice{padding:1rem;margin-block:1rem;background:var(--mist);border-left:4px solid var(--seal-burgundy)}
+.learn .learn-notice p:last-child{margin-bottom:0}
+.learn a:focus-visible,.learn summary:focus-visible{outline:3px solid var(--seal-burgundy);outline-offset:3px}
+.learn details summary{min-height:44px;cursor:pointer;padding-block:.6rem}
+@media(max-width:520px){.learn .learn-control{margin-inline-end:.25rem}.learn .learn-grid{gap:.65rem}}
+@media print{.learn .learn-nav{display:none}.learn{padding:0}}
