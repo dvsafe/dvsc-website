@@ -18,5 +18,29 @@ test('all search result anchors exist and the Practice links stay on Google Form
  for(const row of rows.filter(x=>x.url.startsWith('/learning-center/#'))){const id=row.url.split('#')[1];assert.equal(html.split('id="'+id+'"').length,2,id);}
  assert.equal(rows.filter(x=>x.url.startsWith('/learning-center/#practice-test-')).length,11);
  assert.equal(rows.filter(x=>x.url.includes('/assessment-study-guide/chapter-')).length,11);
- assert.equal((html.match(/https:\/\/docs\.google\.com\/forms/g)||[]).length,12);
+ const formLinks=[...html.matchAll(/href="(https:\/\/docs\.google\.com\/forms\/[^"]+)">([^<]+)<\/a>/g)];
+ const count=label=>formLinks.filter(x=>x[2].startsWith(label)).length;
+ assert.equal(count('Start Practice Test'),12);
+ assert.equal(count('Start Specialist Test'),2);
+ assert.equal(count('Start Master Test'),1);
+ assert.equal(new Set(formLinks.map(x=>x[1])).size,13);
+});
+test('optional sign-in warning precedes each direct assessment entry',()=>{
+ const hub=fs.readFileSync(path.join(root,'learning-center/index.html'),'utf8');
+ const warning='YOUR WORK WILL NOT BE SAVED!';
+ const bounded=(html,start,end)=>{
+   const i=html.indexOf(start), warnings=html.indexOf(warning,i), link=html.indexOf(end,i);
+   assert(i>=0 && warnings>i && link>warnings,start);
+ };
+ bounded(hub,'<h1>Learning Center','https://docs.google.com/forms/');
+ bounded(hub,'id="practice"','https://docs.google.com/forms/');
+ bounded(hub,'id="specialist"','https://docs.google.com/forms/');
+ bounded(hub,'id="master"','https://docs.google.com/forms/');
+ for(let i=1;i<=11;i++){
+   const name='chapter-'+String(i).padStart(2,'0');
+   const html=fs.readFileSync(path.join(root,'learning-center/assessment-study-guide',name,'index.html'),'utf8');
+   bounded(html,'<h1>','class="learn-start"');
+   const tail=html.slice(html.indexOf('class="learn-start"'));
+   bounded(tail,'class="learn-start"','class="learn-action"');
+ }
 });
