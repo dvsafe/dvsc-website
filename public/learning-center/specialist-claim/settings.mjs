@@ -1,0 +1,1 @@
+export default Object.freeze({"featureEnabled":true,"quiz":"https://docs.google.com/forms/d/e/1FAIpQLSetFcPeTfw28BSoUKlBtQqxblxxMzbgg7VZrZx38BDzEmhl2Q/viewform","quizEntry":"995846711","claim":"https://docs.google.com/forms/d/e/1FAIpQLScXNwhvNw7uDw8I0UuzYvcHNULlQEiaSLKiAp3se9RaafJDew/viewform","claimEntry":"387772300"});

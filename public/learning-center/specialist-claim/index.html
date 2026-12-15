@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Specialist assessment | DVSC Learning Center</title>
+<link rel="stylesheet" href="./starter.css">
+<main>
+  <p class="eyebrow">DVSC Learning Center</p>
+  <h1>Specialist assessment</h1>
+  <p>Have your full name and DVSC member number ready. Passing is 35 out of 50. DVSC checks eligibility before issuing a Designation of Achievement.</p>
+  <a id="direct" class="action" rel="noreferrer" href="https://docs.google.com/forms/d/e/1FAIpQLSetFcPeTfw28BSoUKlBtQqxblxxMzbgg7VZrZx38BDzEmhl2Q/viewform">Start Specialist assessment</a>
+  <div id="claim-flow" hidden>
+    <section aria-labelledby="start-title">
+      <h2 id="start-title">1. Take the assessment</h2>
+      <p>You can take the quiz without signing in. Sign in to Google if you want to save your work and finish later. Leave the prefilled reference unchanged. Tap View score after you submit.</p>
+      <button id="start" type="button">Start assessment</button>
+    </section>
+    <section aria-labelledby="claim-title">
+      <h2 id="claim-title">2. Request your Designation</h2>
+      <p>If you pass, use Back on your phone or browser to return to this page in the same tab. Keep the tab open. Tap Claim after submitting and sign in to Google with the email address on your DVSC membership. Leave the prefilled reference unchanged.</p>
+      <button id="claim" type="button">Claim after submitting</button>
+    </section>
+    <p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+</main>
+<script type="module" src="./starter.mjs"></script>
+</html>

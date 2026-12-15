@@ -1,0 +1,17 @@
+:root { font-family: system-ui,sans-serif; color: #132c46; background: #fafbfd; line-height: 1.55; }
+body { margin:0; }
+main { max-width: 42rem; margin-inline:auto; padding: clamp(1rem,4vw,3rem); }
+h1,h2 { line-height:1.2; }
+h1 { font-size:clamp(1.8rem,5vw,2.6rem); margin-block:.35em; }
+h2 { font-size:1.25rem; }
+.eyebrow { color:#6e273b; font-weight:700; margin-bottom:0; }
+section { padding-block:.75rem 1rem; border-block-start:1px solid #b4c2d2; }
+button,.action { display:inline-flex; align-items:center; min-height:44px; max-width:100%; box-sizing:border-box; padding:.55rem 1rem; border-radius:.35rem; border:1px solid #143659; background:#143659; color:white; font:inherit; font-weight:700; }
+button { cursor:pointer; }
+button:disabled { opacity:.7; cursor:default; }
+:focus-visible { outline:3px solid #911a50; outline-offset:4px; }
+[hidden] { display:none !important; }
+#status:not(:empty) { padding:.65rem .9rem; background:#f0eaf4; border-inline-start:4px solid #6e273b; }
+#shipping button + button { margin-inline-start:.5rem; }
+#shipping label { display:block; margin-block:.65rem; }
+#shipping input,#shipping select { display:block; width:min(100%,28rem); min-height:44px; box-sizing:border-box; padding:.35rem; font:inherit; color:inherit; background:white; border:1px solid #60758a; border-radius:.25rem; }
