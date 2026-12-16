@@ -1,5 +1,5 @@
 import settings from './settings.mjs';
-import {makeFlow} from './flow.mjs';
+import {makeFlow} from './flow.mjs?v=resume1';
 
 let storage;
 try {
@@ -11,13 +11,11 @@ try {
 } catch { storage=null; }
 if(settings.featureEnabled===true && storage && globalThis.crypto?.subtle) {
   const hold='This step is unavailable in this tab. If you already submitted, keep your score and contact DVSC for assistance. Do not share your reference with anyone.';
-  const existing='This tab already has an assessment in progress. If you already submitted and passed, continue to Claim after submitting.';
+  const existing='Open your assessment, or claim after submitting if you passed.';
   const flow=makeFlow({settings,storage});
   const start=document.getElementById('start');
   const claim=document.getElementById('claim');
   const status=document.getElementById('status');
-  const claimCopy=document.getElementById('claim-title').nextElementSibling;
-  claimCopy.textContent='After you pass, return to this tab and select Claim after submitting. Sign in to Google with your DVSC registered email address. You won’t need to enter it again.';
   const openQuiz=document.createElement('a');
   openQuiz.className='action';
   openQuiz.target='_blank';
@@ -28,7 +26,16 @@ if(settings.featureEnabled===true && storage && globalThis.crypto?.subtle) {
   document.getElementById('direct').hidden=true;
   document.getElementById('claim-flow').hidden=false;
   const setBusy=(busy)=>{start.disabled=busy;claim.disabled=busy;};
-  window.addEventListener('pageshow',()=>{setBusy(false);status.textContent='';});
+  const showQuiz=(url)=>{openQuiz.href=url;openQuiz.hidden=false;};
+  window.addEventListener('pageshow',async()=>{
+    setBusy(true);
+    status.textContent='';
+    try {
+      const result=await flow.resume();
+      if(result.state==='existing') showQuiz(result.url);
+      else { openQuiz.hidden=true;openQuiz.removeAttribute('href'); }
+    } finally { setBusy(false); }
+  });
   for(const [button, method] of [[start,'start'],[claim,'claim']]) {
     button.addEventListener('click',async()=>{
       let quizTab=null;
@@ -41,15 +48,20 @@ if(settings.featureEnabled===true && storage && globalThis.crypto?.subtle) {
         const result=await flow[method]();
         if(result.state==='ready') {
           if(method==='claim') { window.location.assign(result.url); return; }
-          openQuiz.href=result.url;
-          openQuiz.hidden=false;
+          showQuiz(result.url);
           if(quizTab&&!quizTab.closed){ quizTab.location.replace(result.url); }
           else { openQuiz.focus(); }
           status.textContent='Keep this tab open. Return here to claim after you pass.';
           return;
         }
         quizTab?.close();
-        status.textContent=result.state==='existing'?existing:hold;
+        if(result.state==='existing'){
+          showQuiz(result.url);
+          openQuiz.focus();
+          status.textContent=existing;
+        } else {
+          status.textContent=hold;
+        }
       } catch { try { quizTab?.close(); } catch {} status.textContent=hold; }
       finally { setBusy(false); }
     });

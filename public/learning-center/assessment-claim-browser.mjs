@@ -23,11 +23,19 @@ export async function startSpecialistAttempt(settings,crypto=globalThis.crypto){
  const arr=crypto.getRandomValues(new Uint8Array(32));
  const secret=b64url(arr);
  if(!secretPattern.test(secret))return STOP;
+ const result=await resumeSpecialistAttempt(settings,secret,crypto);
+ if(result.state!=='ready') return STOP;
+ // Keep the secret local. The quiz receives only its derived digest.
+ return {...result,secret,twoLinksShareNoCredential:true};
+}
+export async function resumeSpecialistAttempt(settings,secret,crypto=globalThis.crypto){
+ const quiz=formURL(settings?.quiz);
+ const claim=formURL(settings?.claim);
+ if(settings?.featureEnabled!==true||!quiz||!claim||quiz.href===claim.href||
+    !validId.test(settings?.quizEntry)||!validId.test(settings?.claimEntry)||!secretPattern.test(secret||'')||!crypto?.subtle)return STOP;
  const tok=await derivedToken(secret,crypto);
  const digest=hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify([marker,tok]))));
- return {state:'ready',assessmentURL:query(quiz,settings.quizEntry,digest),secret,
-  // Caller must keep the secret local; never log, add analytics or include it in the assessment link.
-  twoLinksShareNoCredential:true};
+ return {state:'ready',assessmentURL:query(quiz,settings.quizEntry,digest)};
 }
 export async function openSpecialistClaim(settings,secret,crypto=globalThis.crypto){
  const claim=formURL(settings?.claim);
