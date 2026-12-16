@@ -16,21 +16,41 @@ if(settings.featureEnabled===true && storage && globalThis.crypto?.subtle) {
   const start=document.getElementById('start');
   const claim=document.getElementById('claim');
   const status=document.getElementById('status');
+  const claimCopy=document.getElementById('claim-title').nextElementSibling;
+  claimCopy.textContent='After you pass, return to this tab and select Claim after submitting. Sign in to Google with your DVSC registered email address. You won’t need to enter it again.';
+  const openQuiz=document.createElement('a');
+  openQuiz.className='action';
+  openQuiz.target='_blank';
+  openQuiz.rel='noopener noreferrer';
+  openQuiz.hidden=true;
+  openQuiz.textContent='Open the Specialist test';
+  start.insertAdjacentElement('afterend',openQuiz);
   document.getElementById('direct').hidden=true;
   document.getElementById('claim-flow').hidden=false;
   const setBusy=(busy)=>{start.disabled=busy;claim.disabled=busy;};
   window.addEventListener('pageshow',()=>{setBusy(false);status.textContent='';});
   for(const [button, method] of [[start,'start'],[claim,'claim']]) {
     button.addEventListener('click',async()=>{
+      let quizTab=null;
+      if(method==='start') {
+        try { quizTab=window.open('about:blank','_blank'); if(quizTab) quizTab.opener=null; }
+        catch { try { quizTab?.close(); } catch {} quizTab=null; }
+      }
       setBusy(true);
       try {
         const result=await flow[method]();
         if(result.state==='ready') {
-          window.location.assign(result.url);
+          if(method==='claim') { window.location.assign(result.url); return; }
+          openQuiz.href=result.url;
+          openQuiz.hidden=false;
+          if(quizTab&&!quizTab.closed){ quizTab.location.replace(result.url); }
+          else { openQuiz.focus(); }
+          status.textContent='Keep this tab open. Return here to claim after you pass.';
           return;
         }
+        quizTab?.close();
         status.textContent=result.state==='existing'?existing:hold;
-      } catch { status.textContent=hold; }
+      } catch { try { quizTab?.close(); } catch {} status.textContent=hold; }
       finally { setBusy(false); }
     });
   }
