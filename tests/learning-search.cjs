@@ -21,22 +21,21 @@ test('all search result anchors exist and the Practice links stay on Google Form
  const formLinks=[...html.matchAll(/href="(https:\/\/docs\.google\.com\/forms\/[^"]+)">([^<]+)<\/a>/g)];
  const count=label=>formLinks.filter(x=>x[2].startsWith(label)).length;
  assert.equal(count('Start Practice Test'),12);
- assert.equal(new Set(formLinks.map(x=>x[1])).size,11);
+ assert.equal(new Set(formLinks.filter(x=>x[2].startsWith('Start Practice Test')).map(x=>x[1])).size,11);
 });
-const specialist='./specialist-claim/';
-const master='https://script.google.com/macros/s/AKfycbx8tG4_uDtPOQrWzwYUwJkbZAdv__i3czbvsITItGzlcS7uiwqInqD9cS3A72-KRiejnQ/exec';
-test('Specialist starts at the claim page and Master at the bonus score page',()=>{
+const specialist='https://docs.google.com/forms/d/e/1FAIpQLSetFcPeTfw28BSoUKlBtQqxblxxMzbgg7VZrZx38BDzEmhl2Q/viewform';
+const master='https://docs.google.com/forms/d/e/1FAIpQLSd_37Nx7K2TftWlnNnmhHlP7-psFvso3d6gk70gzlZBJQfyXg/viewform';
+test('Specialist and Master launch directly into their Google Forms',()=>{
  const hub=fs.readFileSync(path.join(root,'learning-center/index.html'),'utf8');
  const links=[...hub.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
  const targets=label=>links.filter(x=>x[2]===label).map(x=>x[1]);
  assert.deepEqual(targets('Start Specialist Test'),[specialist,specialist]);
  assert.deepEqual(targets('Start Master Test'),[master]);
  assert.deepEqual(targets('Master Qualifications &amp; Test'),['#master']);
- const page=fs.readFileSync(path.join(root,'learning-center/specialist-claim/index.html'),'utf8');
- assert.match(page,/id="start"/);
- assert.match(page,/id="claim"/);
- assert.match(page,/src="\.\/starter\.mjs"/);
- assert.match(page,/You can take the quiz without signing in\.[^<]*save your work[^<]*8 hours[^<]*<\/p>\s*<button id="start"/);
+ const masterRow=rows.find(x=>x.url==='/learning-center/#master');
+ assert(masterRow);
+ assert.doesNotMatch([masterRow.title,masterRow.text,masterRow.description,masterRow.keywords].join(' '),/bonus|extra credit|105 questions/i);
+ assert(rows.some(x=>x.url==='/learning-center/#practice-test-11' && /bonus review/i.test(x.title+' '+x.text)));
 });
 test('optional sign-in warning precedes each direct assessment entry',()=>{
  const hub=fs.readFileSync(path.join(root,'learning-center/index.html'),'utf8');
@@ -56,7 +55,7 @@ test('optional sign-in warning precedes each direct assessment entry',()=>{
  bounded(hub,'<h1>Learning Center',specialist);
  const entry=card('specialist').split('href="'+specialist+'"');
  assert.equal(entry.length,2);
- assert.match(entry[0],/without signing in\.[^<]*Sign in to Google[^<]*save your answers[^<]*8 hours/);
+ assert.match(entry[0],/without signing in\.[^<]*Sign in to Google[^<]*save your answers[^<]*return later/);
  bounded(card('master'),'id="master"',master);
  for(let i=1;i<=11;i++){
    const name='chapter-'+String(i).padStart(2,'0');
