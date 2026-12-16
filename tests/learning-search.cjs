@@ -21,9 +21,22 @@ test('all search result anchors exist and the Practice links stay on Google Form
  const formLinks=[...html.matchAll(/href="(https:\/\/docs\.google\.com\/forms\/[^"]+)">([^<]+)<\/a>/g)];
  const count=label=>formLinks.filter(x=>x[2].startsWith(label)).length;
  assert.equal(count('Start Practice Test'),12);
- assert.equal(count('Start Specialist Test'),2);
- assert.equal(count('Start Master Test'),1);
- assert.equal(new Set(formLinks.map(x=>x[1])).size,13);
+ assert.equal(new Set(formLinks.map(x=>x[1])).size,11);
+});
+const specialist='./specialist-claim/';
+const master='https://script.google.com/macros/s/AKfycbx8tG4_uDtPOQrWzwYUwJkbZAdv__i3czbvsITItGzlcS7uiwqInqD9cS3A72-KRiejnQ/exec';
+test('Specialist starts at the claim page and Master at the bonus score page',()=>{
+ const hub=fs.readFileSync(path.join(root,'learning-center/index.html'),'utf8');
+ const links=[...hub.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+ const targets=label=>links.filter(x=>x[2]===label).map(x=>x[1]);
+ assert.deepEqual(targets('Start Specialist Test'),[specialist,specialist]);
+ assert.deepEqual(targets('Start Master Test'),[master]);
+ assert.deepEqual(targets('Master Qualifications &amp; Test'),['#master']);
+ const page=fs.readFileSync(path.join(root,'learning-center/specialist-claim/index.html'),'utf8');
+ assert.match(page,/id="start"/);
+ assert.match(page,/id="claim"/);
+ assert.match(page,/src="\.\/starter\.mjs"/);
+ assert.match(page,/You can take the quiz without signing in\.[^<]*save your work[^<]*8 hours[^<]*<\/p>\s*<button id="start"/);
 });
 test('optional sign-in warning precedes each direct assessment entry',()=>{
  const hub=fs.readFileSync(path.join(root,'learning-center/index.html'),'utf8');
@@ -34,8 +47,17 @@ test('optional sign-in warning precedes each direct assessment entry',()=>{
  };
  bounded(hub,'<h1>Learning Center','https://docs.google.com/forms/');
  bounded(hub,'id="practice"','https://docs.google.com/forms/');
- bounded(hub,'id="specialist"','https://docs.google.com/forms/');
- bounded(hub,'id="master"','https://docs.google.com/forms/');
+ const card=id=>{
+   const start=hub.indexOf('id="'+id+'"');
+   const end=hub.indexOf('</section>',start);
+   assert(start>=0 && end>start,id);
+   return hub.slice(start,end);
+ };
+ bounded(hub,'<h1>Learning Center',specialist);
+ const entry=card('specialist').split('href="'+specialist+'"');
+ assert.equal(entry.length,2);
+ assert.match(entry[0],/without signing in\.[^<]*Sign in to Google[^<]*save your answers[^<]*8 hours/);
+ bounded(card('master'),'id="master"',master);
  for(let i=1;i<=11;i++){
    const name='chapter-'+String(i).padStart(2,'0');
    const html=fs.readFileSync(path.join(root,'learning-center/assessment-study-guide',name,'index.html'),'utf8');
