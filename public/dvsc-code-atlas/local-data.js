@@ -13578,22 +13578,24 @@ const LOCAL_DATA={
     "publicLimit": "Not every jurisdiction elects local enforcement. A directory entry does not establish that all areas within a county share one enforcing office."
   },
   "OH": {
-    "coverageType": "building-directory",
-    "coverageLabel": "State address-based building-department lookup",
-    "summary": "Ohio\u2019s Board of Building Standards provides an address-based lookup for residential and commercial building-code authority. Enter the property address and confirm the responsible agency with the listed department.",
+    "coverageType": "agency-guidance",
+    "coverageLabel": "Ohio Board of Building Standards",
+    "summary": "Call or email the Board to find the building department for a property. Include the street address, city and ZIP code, and specify whether the project is residential or commercial.",
     "sources": [
       {
-        "label": "Ohio Building Department Look Up",
-        "url": "https://com.ohio.gov/divisions-and-programs/industrial-compliance/boards/board-of-building-standards/building-departments/bbs-geodecisions"
+        "label": "Call 614-644-2613",
+        "url": "tel:+16146442613",
+        "type": "Ohio Board of Building Standards"
       },
       {
-        "label": "Ohio Board of Building Standards · Email for local authority",
-        "url": "mailto:BBS@com.ohio.gov"
+        "label": "Email BBS@com.ohio.gov",
+        "url": "mailto:BBS@com.ohio.gov",
+        "type": "Ohio Board of Building Standards"
       }
     ],
     "counties": [],
     "municipalities": [],
-    "publicLimit": "Residential and commercial authority can differ. If the lookup is unavailable, contact the Board of Building Standards at 614-644-2613 for routing assistance."
+    "publicLimit": "Confirm jurisdiction with the local department before proceeding."
   },
   "SD": {
     "coverageType": "government-directory",
