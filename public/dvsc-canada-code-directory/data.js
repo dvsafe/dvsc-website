@@ -312,7 +312,7 @@ const JURISDICTIONS={
     "links": [
       {
         "label": "Building Code Regulations · consolidation and subsequent amendments",
-        "url": "https://www.nunavutlegislation.ca/en/consolidated-law/building-code-regulations-consolidation",
+        "url": "https://www.nunavutlegislation.ca/en/consolidated-law/building-code-regulations-official-consolidation",
         "type": "Official territorial legislation source"
       },
       {
