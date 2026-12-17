@@ -22,3 +22,6 @@
 /website-directory.html /website-directory 301
 /homeowners.html /consumers 301
 /homeowners /consumers 301
+/learning-center/specialist-claim/ https://docs.google.com/forms/d/e/1FAIpQLSetFcPeTfw28BSoUKlBtQqxblxxMzbgg7VZrZx38BDzEmhl2Q/viewform 302
+/learning-center/specialist-claim https://docs.google.com/forms/d/e/1FAIpQLSetFcPeTfw28BSoUKlBtQqxblxxMzbgg7VZrZx38BDzEmhl2Q/viewform 302
+/learning-center/specialist-claim/index.html https://docs.google.com/forms/d/e/1FAIpQLSetFcPeTfw28BSoUKlBtQqxblxxMzbgg7VZrZx38BDzEmhl2Q/viewform 302
