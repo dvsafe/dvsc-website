@@ -22,7 +22,7 @@ const commonQueries=new Map([
   ['vent cleaner near me',locator],
   ...['practice','practice test','practice tests','take a practice test','practice quiz','practice quizzes','practice exam','practice exams','practice assessment','practice modules','competency assessment','dryer vent exam','Google Form','Google Forms','multiple choice test'].map(q=>[q,practice]),
   ...['specialist','specialist test','specialist exam','specialist assessment','DVSC specialist assessment','take the specialist test'].map(q=>[q,specialist]),
-  ...['master','master test','master exam','master assessment','DVSC master assessment','take the master test'].map(q=>[q,master]),
+  ...['master','master specialist','master specialist test','master test','master exam','master assessment','DVSC master assessment','take the master test'].map(q=>[q,master]),
   ...['study guide','DVSC study guide','DVSC assessment study guide','assessment study guide'].map(q=>[q,study]),
 ].map(([query,urls])=>[normalize(query),urls]));
 function search(records,query){

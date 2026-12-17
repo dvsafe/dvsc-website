@@ -61,3 +61,6 @@ details[open]>summary::after{content:'−'}
 .associate-portrait{max-width:280px}
 @media(max-width:640px){.associate-portrait{max-width:240px}}
 @media print{.associate-portrait{max-width:65mm;break-inside:avoid}}
+
+.progression .patch-photo{display:block;width:100%;max-width:15rem;height:auto;aspect-ratio:3/4;object-fit:cover;margin:0 auto 1rem}
+@media(min-width:761px){.progression article{display:flex;flex-direction:column}.progression h3{min-height:2.5em;margin-top:0}}

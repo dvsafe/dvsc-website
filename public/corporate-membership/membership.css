@@ -50,3 +50,6 @@ details[open]>summary::after{content:'−'}
 .audio-content{padding:8px 0 24px;min-width:0}.audio-content iframe{border:0;width:100%;display:block;background:var(--paper)}
 .transcript-link{margin:16px 0 0}
 @media(max-width:600px){.site-header .logo{width:190px}.audio-disclosure summary{padding-block:12px}}
+
+.progression .patch-photo{display:block;width:100%;max-width:15rem;height:auto;aspect-ratio:3/4;object-fit:cover;margin:0 auto 1rem}
+@media(min-width:761px){.progression article{display:flex;flex-direction:column}.progression h3{min-height:2.5em;margin-top:0}}
