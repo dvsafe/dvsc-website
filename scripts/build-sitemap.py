@@ -6,7 +6,8 @@ from urllib.parse import quote
 
 public = Path(__file__).resolve().parents[1] / 'public'
 # The homepage and Magnehelic guide each have a second legacy address.
-omit = {'home.html', 'testing-methods/index.html', 'search.html'}
+# Keep the retired combined trade page reachable through bookmarks only.
+omit = {'home-builders-remodelers/index.html', 'home.html', 'testing-methods/index.html', 'search.html'}
 redirects = {line.split()[0] for line in (public / '_redirects').read_text().splitlines() if line.startswith('/')}
 urls = set()
 for page in public.rglob('*.html'):
