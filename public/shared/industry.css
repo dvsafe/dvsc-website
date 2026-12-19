@@ -11,9 +11,29 @@
 .industry .btn{display:block;text-align:center;white-space:normal;margin:.8rem 0 0}
 .industry blockquote{margin:1.25rem 0;padding:.25rem 0 .25rem 1.15rem;border-left:3px solid #8b2816}
 .industry .back{padding-bottom:1.5rem}
-@media(max-width:800px){.industry-layout{grid-template-columns:1fr;gap:1.75rem}.industry .hero h1{font-size:clamp(1.85rem,7vw,2.6rem)}}
+@media(max-width:800px){.industry-layout{grid-template-columns:1fr;gap:1.75rem}}
 
 .industry .meter-photo{margin:0 0 1.35rem}
 .industry .meter-photo img{display:block;width:100%;height:auto;border-radius:4px}
 .industry .meter-photo figcaption{margin-top:.5rem;color:#435a69;font-size:.94rem;line-height:1.5}
 .industry aside .btn{line-height:1.4;overflow-wrap:anywhere}
+
+.field-panel{border-top:4px solid #8b2816;background:#edf3f5;padding:clamp(1rem,3vw,2rem)}
+.field-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 3rem}
+.field-groups h3{margin:0 0 .25rem;color:#832614;font-size:1.18rem;line-height:1.35}
+.field-groups a{display:flex;align-items:center;min-height:44px;line-height:1.4;padding:.45rem 0;text-underline-offset:3px}
+.field-groups a+a{border-top:1px solid #cbdade}
+.industry .field-panel .btn{margin:1.5rem auto 0;max-width:21rem}
+.industry .service-notes{padding-block:2rem;max-width:52rem}
+@media(max-width:760px){.field-groups{grid-template-columns:1fr}}
+
+main.industry .hero h1{font-size:clamp(36px,4.2vw,52px);line-height:1.1;overflow-wrap:anywhere;text-wrap:balance}
+.industry .field-save{margin:1rem 0 0;font-size:1rem;color:#24465b}
+.field-save summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:.7rem 0;min-height:44px}
+.industry .field-save p{margin:.35rem 0 .6rem}
+.industry .field-intro{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2rem;margin-bottom:1.7rem}
+.industry .field-intro .meter-photo,.industry .field-intro p:last-child{margin:0}
+.industry .field-intro h2{margin-top:0}
+.industry .job-notes{padding-top:2rem}
+.industry .job-notes aside h2:first-child{margin-top:0}
+@media(max-width:800px){.industry .field-intro{grid-template-columns:1fr;gap:1rem}}
