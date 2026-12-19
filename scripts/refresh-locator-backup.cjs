@@ -18,7 +18,7 @@ async function main(){
  if(!check){const temp=path.join(dir,'.listings-'+process.pid+'.tmp');try{await fs.writeFile(temp,publicCSV(result.listings),{mode:0o644});await fs.rename(temp,path.join(dir,'listings.csv'));}finally{await fs.rm(temp,{force:true});}}
  function publicCSV(listings){
  const quote=v=>'"'+String(v).replace(/"/g,'""')+'"';
- return [core.headers,...listings.map(v=>[v.name,v.city,v.state,v.zip,v.phone,v.website,v.email,v.radius,'Yes'])].map(row=>row.map(quote).join(',')).join('\n')+'\n';
+ return [[...core.headers,...core.serviceHeaders],...listings.map(v=>[v.name,v.city,v.state,v.zip,v.phone,v.website,v.email,v.radius,'Yes',v.vent?'Yes':'No',v.repair?'Yes':'No'])].map(row=>row.map(quote).join(',')).join('\n')+'\n';
 }
  console.log(new Date().toISOString()+' '+(check?'Validated':'Updated')+' backup: '+result.listings.length+' visible businesses');
 }

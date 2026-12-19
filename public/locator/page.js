@@ -24,14 +24,21 @@ async function run(event){if(event)event.preventDefault();results.replaceChildre
  if(!points[zip]){status.textContent=country==='CA'?'Postal code not found. Try another nearby postal code.':'ZIP code not found. Try another nearby ZIP code.';return;}
  const button=form.querySelector('button');button.disabled=true;status.textContent='Searching…';
  try{if(!localPreview&&Date.now()-loadedAt>config.refreshSeconds*1000)await refresh();
- const matches=core.search(listings.filter(x=>x.country===country),points[zip]);
- status.textContent=matches.length?`${matches.length} ${matches.length===1?'business':'businesses'} found in your area.`:(country==='CA'?'No businesses listed in this area yet.':'No businesses found. Try another ZIP code.');
+ const service=form.elements.service.value;
+ const matches=core.search(listings.filter(x=>x.country===country),points[zip],service);
+ status.textContent=matches.length?`${matches.length} ${matches.length===1?'business':'businesses'} found in your area.`:service==='both'?'No businesses offering both services found in this area.':service==='repair'?'No appliance repair businesses found in this area.':(country==='CA'?'No businesses listed in this area yet.':'No businesses found. Try another ZIP code.');
  
- for(const item of matches){const card=el('article');card.className='locator-card';card.append(el('h2',item.name));const actions=el('div');actions.className='locator-actions';const phone=item.phone.replace(/[^+\d]/g,'');const call=link('Call '+item.phone,'tel:'+phone);call.className='locator-call';call.setAttribute('aria-label','Call '+item.name+' at '+item.phone);actions.append(call);if(item.website){const a=link('Visit website',item.website);a.target='_blank';a.rel='noopener';actions.append(a);}card.append(actions);results.append(card);}
- if(!matches.length){results.append(link('Read our guide to choosing a service provider','/dvsc-choosing-service-provider/'));}
+ for(const item of matches){const card=el('article');card.className='locator-card';card.append(el('h2',item.name),el('p',item.vent&&item.repair?'Dryer Vent Services and Appliance Repair':item.repair?'Appliance Repair':'Dryer Vent Services'));const actions=el('div');actions.className='locator-actions';const phone=item.phone.replace(/[^+\d]/g,'');const call=link('Call '+item.phone,'tel:'+phone);call.className='locator-call';call.setAttribute('aria-label','Call '+item.name+' at '+item.phone);actions.append(call);if(item.website){const a=link('Visit website',item.website);a.target='_blank';a.rel='noopener';actions.append(a);}card.append(actions);results.append(card);}
+ if(!matches.length&&service==='vent'){results.append(link('Read our guide to choosing a service provider','/dvsc-choosing-service-provider/'));}
  }catch{status.textContent='The locator could not refresh its listings. Please try again shortly.';}finally{button.disabled=false;}
 }
 form.addEventListener('submit',run);
+form.addEventListener('change',e=>{
+ if(e.target.name!=='service')return;
+ const searched=results.childElementCount||status.textContent;
+ results.replaceChildren();status.textContent='';
+ if(searched&&input.value.trim())run();
+});
 ready=(async()=>{[points,config,prefixes]=await Promise.all([load('/locator/zip-points.json',true),load('/locator/config.json',true),load('/locator/canada/prefixes.json',true)]);
  const storage={getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)};
  feed=window.DVSCLocatorFeed.create({load,prepare,config,storage});await refresh();})();

@@ -3,3 +3,11 @@
 .locator-actions{align-items:center}.locator-actions a.locator-call{padding:14px 20px;min-height:48px;box-sizing:border-box;background:#003556;color:#fff;border-radius:4px;font-weight:700;text-decoration:none}.locator-actions a.locator-call:hover{background:#124d70}.locator-actions a:focus-visible{outline:3px solid #a22c35;outline-offset:3px}
 
 .locator-countries{display:flex;gap:12px;margin-top:24px}.locator-countries a{padding:10px 20px;border:1px solid #003556;border-radius:4px;text-decoration:none}.locator-countries a[aria-current]{background:#003556;color:white}.locator-status:empty{display:none}.locator-data-credit{font-size:14px;margin-top:18px}
+
+.locator-form{flex-wrap:wrap;max-width:740px}
+.locator-services{flex:0 0 100%;min-width:0;padding:0;border:0;margin:0 0 6px}
+.locator-services legend{font-size:18px;font-weight:700;padding:0;margin:0 0 4px}
+.locator-form .locator-services label{display:inline-flex;align-items:center;min-height:44px;gap:8px;margin:0 18px 0 0;font-size:16px;cursor:pointer}
+.locator-form .locator-services input{width:19px;height:19px;flex:none;margin:0;padding:0;accent-color:#003556;cursor:pointer}
+.locator-services p{font-size:15px;margin:0 0 8px;color:#425865}
+@media(max-width:740px){.locator-form .locator-services label{display:flex;margin:0}.locator-services p{margin:0 0 14px 27px}}

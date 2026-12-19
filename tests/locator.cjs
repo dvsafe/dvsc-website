@@ -23,3 +23,19 @@ assert.ok(v.listings.every(x=>x.country==='US'));console.log('Canada checks pass
 
 assert.equal(c.search(v.listings,p['01601'])[0].name,'Dryer Vent Wizard of Central MA');
 assert.equal(c.search(v.listings,p['28173'])[0].name,'Dryer Vent Wizard of Greater Charlotte');
+
+// Exercise the published service flags independently of the live business roster.
+for(const zip of ['48178','K1A0B1']){
+ const pts={[zip]:[40,-80,'City',zip==='48178'?'MI':'ON']};
+ const row=(name,v,a,visible='Yes')=>[name,'City',pts[zip][3],zip,'555-0100','','',50,visible,v,a];
+ const header=[...c.headers,...c.serviceHeaders];
+ const sample=c.validate([header,row('V','Yes','No'),row('A','No','Yes'),row('B','Yes','Yes'),row('Hide','Yes','Yes','No')],pts);
+ assert.deepEqual(sample.issues,[]);
+ for(const [service,names] of [['vent','BV'],['repair','AB'],['both','B']]){
+  assert.equal(c.search(sample.listings,pts[zip],service).map(x=>x.name).join(''),names);
+ }
+ assert.equal(c.validate([header,row('None','No','No'),row('Unknown','','')],pts).listings.length,0);
+ assert.throws(()=>c.validate([header.slice(0,-1)],pts));
+}
+assert.equal(c.search(v.listings,p['48178'],'repair').length,0);
+console.log('Service filters passed for both countries, including hidden and legacy listings.');
