@@ -25,9 +25,18 @@ async function run(event){if(event)event.preventDefault();results.replaceChildre
  const button=form.querySelector('button');button.disabled=true;status.textContent='Searching…';
  try{if(!localPreview&&Date.now()-loadedAt>config.refreshSeconds*1000)await refresh();
  const service=form.elements.service.value;
- const matches=core.search(listings.filter(x=>x.country===country),points[zip],service);
- status.textContent=matches.length?`${matches.length} ${matches.length===1?'business':'businesses'} found in your area.`:service==='both'?'No businesses offering both services found in this area.':service==='repair'?'No appliance repair businesses found in this area.':(country==='CA'?'No businesses listed in this area yet.':'No businesses found. Try another ZIP code.');
+ const nearby=kind=>core.search(listings.filter(x=>x.country===country),points[zip],kind);
+ let matches=nearby(service);
+ status.textContent=matches.length?`${matches.length} ${matches.length===1?'business':'businesses'} found in your area.`:service==='repair'?'No appliance repair businesses found in this area.':(country==='CA'?'No businesses listed in this area yet.':'No businesses found. Try another ZIP code.');
  
+ if(service==='both'&&!matches.length){
+  const vent=nearby('vent'),repair=nearby('repair');
+  matches=vent.concat(repair);
+  if(matches.length){
+   const available=vent.length&&repair.length?'Separate businesses are listed below.':vent.length?'Only dryer vent services are listed.':'Only appliance repair is listed.';
+   status.textContent='No business is listed for both services in your area. '+available;
+  }else status.textContent='No businesses are listed for either service in your area.';
+ }
  for(const item of matches){const card=el('article');card.className='locator-card';card.append(el('h2',item.name),el('p',item.vent&&item.repair?'Dryer Vent Services and Appliance Repair':item.repair?'Appliance Repair':'Dryer Vent Services'));const actions=el('div');actions.className='locator-actions';const phone=item.phone.replace(/[^+\d]/g,'');const call=link('Call '+item.phone,'tel:'+phone);call.className='locator-call';call.setAttribute('aria-label','Call '+item.name+' at '+item.phone);actions.append(call);if(item.website){const a=link('Visit website',item.website);a.target='_blank';a.rel='noopener';actions.append(a);}card.append(actions);results.append(card);}
  if(!matches.length&&service==='vent'){results.append(link('Read our guide to choosing a service provider','/dvsc-choosing-service-provider/'));}
  }catch{status.textContent='The locator could not refresh its listings. Please try again shortly.';}finally{button.disabled=false;}
