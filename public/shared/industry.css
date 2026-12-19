@@ -12,3 +12,8 @@
 .industry blockquote{margin:1.25rem 0;padding:.25rem 0 .25rem 1.15rem;border-left:3px solid #8b2816}
 .industry .back{padding-bottom:1.5rem}
 @media(max-width:800px){.industry-layout{grid-template-columns:1fr;gap:1.75rem}.industry .hero h1{font-size:clamp(1.85rem,7vw,2.6rem)}}
+
+.industry .meter-photo{margin:0 0 1.35rem}
+.industry .meter-photo img{display:block;width:100%;height:auto;border-radius:4px}
+.industry .meter-photo figcaption{margin-top:.5rem;color:#435a69;font-size:.94rem;line-height:1.5}
+.industry aside .btn{line-height:1.4;overflow-wrap:anywhere}
