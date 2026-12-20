@@ -1,6 +1,6 @@
 (function(root){
 const stop=new Set(['a','an','the','and','or','of','for','to','in','on','how','what','is','do','does','with','about']);
-function normalize(value){return value.toLowerCase().replace(/\bfire[\s-]*fighters?\b|\bfire\s+officers?\b/g,'firefighter').replace(/\bbackpressure\b/g,'back pressure').replace(/\bcodes\b/g,'code').replace(/\bvents\b/g,'vent').replace(/\bfilters\b/g,'filter').replace(/\bzero\b/g,'0').replace(/\bdevelopment\b|\bdeveloped\b|\bdeveloping\b/g,'develop').replace(/\bcleaning\b|\bcleaned\b/g,'clean').replace(/\bterminations\b/g,'termination').replace(/[^a-z0-9]+/g,' ').trim();}
+function normalize(value){return String(value ?? '').toLowerCase().replace(/\bfire[\s-]*fighters?\b|\bfire\s+officers?\b/g,'firefighter').replace(/\bbackpressure\b/g,'back pressure').replace(/\bcodes\b/g,'code').replace(/\bvents\b/g,'vent').replace(/\bfilters\b/g,'filter').replace(/\bzero\b/g,'0').replace(/\bdevelopment\b|\bdeveloped\b|\bdeveloping\b/g,'develop').replace(/\bcleaning\b|\bcleaned\b/g,'clean').replace(/\bterminations\b/g,'termination').replace(/[^a-z0-9]+/g,' ').trim();}
 // Curated whole-query matches for terms that otherwise miss the relevant resource.
 const transitionDuct=['/dvsc-transition-duct/'];
 const dryerFasteners=['/residential-dryer-exhaust-duct-fasteners/'];
