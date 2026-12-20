@@ -5,8 +5,25 @@ import subprocess,hashlib,json,time
 root=Path(__file__).resolve().parent.parent/'public'
 origin='https://dvsafe.org'
 files=[p for p in root.rglob('*') if p.is_file() and not p.name.startswith(('.', '_'))]
+# A retired page may intentionally point to a hosted form. Verify the
+# configured status and destination without following the external link.
+redirects = {}
+for line in (root / '_redirects').read_text().splitlines():
+ fields = line.split()
+ if len(fields) == 3 and fields[1].startswith('https://') and fields[2] in ('301','302','307','308'):
+  redirects[fields[0]] = (fields[2], fields[1])
+
 def check(p):
  name=p.relative_to(root).as_posix()
+ path='/'+quote(name,safe='/')
+ if path in redirects:
+  code, destination = redirects[path]
+  for attempt in range(2):
+   r=subprocess.run(['curl','-sS','--max-time','40','-o','/dev/null','-w','%{http_code} %{redirect_url}',origin+path],capture_output=True,text=True)
+   if r.returncode == 0 and r.stdout == f'{code} {destination}':
+    return None
+   time.sleep(1)
+  return {'path':name,'returncode':r.returncode,'error':'Unexpected external redirect status or destination'}
  for attempt in range(2):
   r=subprocess.run(['curl','-fsSL','--max-time','40',origin+'/'+quote(name,safe='/')],capture_output=True)
   if r.returncode==0 and hashlib.sha256(r.stdout).digest()==hashlib.sha256(p.read_bytes()).digest():return None
