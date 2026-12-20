@@ -1,10 +1,14 @@
+from check_policy import load_policy, violations, check_integrations
 from pathlib import Path
 from bs4 import BeautifulSoup
 from urllib.parse import urlsplit,urljoin,unquote
 import json,re,collections
 root=Path(__file__).resolve().parent.parent;dist=root/'public';result={'html':0,'content':0,'redirects':0,'errors':[],'exceptions':[]}
+policy=load_policy(dist/"_headers")
+for issue in check_integrations(dist,policy):result["errors"].append(["_headers",issue])
 for p in sorted(dist.rglob('*.html')):
  d=BeautifulSoup(p.read_text(),'html.parser');rel=str(p.relative_to(dist));result['html']+=1;m=d.find('main')
+ for issue in violations(d,policy):result["errors"].append([rel,"Security policy",issue])
  ids=[x['id'] for x in d.select('[id]')];dup=[k for k,n in collections.Counter(ids).items() if n>1]
  if dup:result['errors'].append([rel,'duplicate ids',dup])
  if not d.html or not d.html.get('lang'):result['errors'].append([rel,'missing document language'])
