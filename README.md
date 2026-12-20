@@ -11,7 +11,7 @@ The homepage is `public/index.html`, with an identical `public/home.html` compat
 ## Shared components
 
 - `public/shared/header.js`: navigation, search and shared page behavior. It derives the active host from its own script URL. Preserve that behavior when editing links.
-- `public/shared/search-index.js`: resource search records. Update the relevant record when adding, renaming or removing a page.
+- `public/shared/search-index.js`: resource search records. Refresh DVSC search runs on main pushes and checks the index, including firefighter and assessment queries. It updates changed HTML pages, keeps curated keywords and titles, and adds new public pages with a main heading. For local changes run `python3 scripts/refresh-search.py public/topic/index.html` with each changed path, including deleted paths. Review intentional title changes, aliases and curated search terms separately.
 - Shared styles and per-page styles preserve approved template variations. Do not consolidate similar files without checking their behavior.
 - Keep breadcrumb ancestors linked, the current short label red, and the approved footer and PDF alternatives intact.
 - `public/locator/`: locator UI, validated feed logic, U.S. coordinates, Canadian postal shards and the last-good listing snapshot.

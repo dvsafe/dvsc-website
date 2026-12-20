@@ -1,0 +1,49 @@
+name: Refresh DVSC search
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/**'
+      - 'scripts/refresh-search.py'
+      - '.github/workflows/refresh-search.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Refresh changed pages and check the search engine
+        env:
+          PREVIOUS: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git checkout --detach origin/main
+            if [ -n "$PREVIOUS" ] && git rev-parse --verify -q "$PREVIOUS^{commit}" >/dev/null; then
+              mapfile -d '' pages < <(git diff --no-renames --name-only -z "$PREVIOUS" HEAD -- 'public/*.html')
+            else
+              mapfile -d '' pages < <(git ls-files -z 'public/*.html')
+            fi
+            python3 scripts/refresh-search.py "${pages[@]}"
+            node <<'JS'
+          global.window = global
+          require('./public/shared/search-index.js')
+          require('./public/shared/learning-search-index.js')
+          const {search} = require('./public/shared/search-core.js')
+          const rows = global.DVSC_SEARCH_INDEX
+          for (const [term,path] of [['firefighters','/firefighters/'],['firefighter','/firefighters/'],['specialist','/learning-center/#specialist'],['practice test 3','/learning-center/#practice-test-3']]) {
+            if (search(rows,term)[0]?.url !== path) throw new Error(term)
+          }
+          search([{title:'Check',text:'Check',url:'/'}], 'check')
+          JS
+            if git diff --quiet -- public/shared/search-index.js; then exit 0; fi
+            git add -- public/shared/search-index.js
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh public DVSC search records'
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
