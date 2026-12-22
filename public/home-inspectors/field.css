@@ -1,0 +1,11 @@
+.industry .field-intro{grid-template-columns:min(47%,526px) minmax(0,1fr);column-gap:clamp(2rem,4vw,4rem)}
+.industry .field-intro .meter-photo{width:100%;max-width:526px;margin-inline:auto}
+.industry .hi-rule,.industry .hi-demo{border-top:1px solid #cbdade;padding-top:2rem}
+.hi-demo video{display:block;width:100%;height:auto;max-width:288px;margin:auto;border-radius:6px;background:#102937}
+.hi-demo figcaption{text-align:center}
+.industry .hi-notes{padding-top:2rem}
+.industry :is(.hi-demo,.hi-notes) h3{margin:1.45rem 0 .55rem}
+.industry .hi-notes blockquote{margin:.5rem 0 1.4rem}
+.industry [id]{scroll-margin-top:1rem}
+@media(max-width:800px){.industry .field-intro{grid-template-columns:minmax(0,1fr)}.hi-demo>div{grid-row:1}}
+.hi-dues{display:inline-block}.hi-dues::before{content:"· "}@media(max-width:460px){.hi-dues{display:block}.hi-dues::before{content:none}}
