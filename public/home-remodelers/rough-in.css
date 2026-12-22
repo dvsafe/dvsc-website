@@ -1,0 +1,46 @@
+.industry [id]{scroll-margin-top:1rem}
+.dues{display:inline-block}.dues:before{content:" · "}
+.comparison,.stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2.6rem)}
+.comparison{max-width:1090px}
+.comparison figure{display:flex;flex-direction:column;margin:0;border-radius:5px;overflow:hidden;background:#31634e}
+.comparison figure+figure{background:#952b32}
+.comparison img{width:100%;height:auto;display:block}
+.comparison figcaption{display:grid;place-items:center;flex:1;text-align:center;padding:.7rem .6rem;color:white;font-weight:700;line-height:1.35}
+.example{position:relative}
+.example svg{position:absolute;inset:0;margin:auto;height:94%;width:auto}
+.jump,.tools{display:flex;gap:.35rem 1.6rem;align-items:center;flex-wrap:wrap}
+.jump{justify-content:center;padding-block:1rem 2rem}
+.jump a,.tools button,#questions summary{display:flex;align-items:center;min-height:44px}
+.planning,.industry .ruled{padding-top:2rem;border-top:1px solid #cbdade}
+.rough{background:#edf3f5;border-top:4px solid #8b2816;padding:clamp(1rem,3vw,2.3rem);border-radius:3px}
+.rough>p,.join-up p{max-width:48rem}
+.industry .rough h3{margin:.5rem 0;color:#832614}
+.rough label{display:flex;align-items:flex-start;gap:.8rem;line-height:1.5;padding:.7rem 0;cursor:pointer;min-height:44px}
+.rough label+label,#questions details+details{border-top:1px solid #cbdade}
+.rough input{margin:.24rem 0 0;flex:none;width:1.18rem;height:1.18rem;accent-color:#31634e;cursor:pointer}
+.industry .math{background:white;padding:.75rem 1rem;margin:.6rem 0 0;border-left:3px solid #31634e}
+.tools{border-top:1px solid #b4cbd3;margin-top:1rem;padding-top:.65rem;gap:.3rem 1.25rem}
+.tools span{margin-right:auto;font-weight:700}
+.tools button,#questions summary{font:inherit;color:#154e6c;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:.6rem 0;text-align:left;background:none;border:0}
+.tools [hidden]{display:none}
+.industry .local-note{font-size:.95rem;margin:.4rem 0 0}
+.industry .join-up{padding-block:2rem}
+.industry .join-up .btn{max-width:23rem}
+.industry .field-intro{grid-template-columns:min(47%,526px) minmax(0,1fr);column-gap:clamp(2rem,4vw,4rem)}
+.industry .field-intro .meter-photo{width:100%;max-width:526px;margin-inline:auto}
+.demo video{display:block;width:100%;height:auto;max-width:288px;margin:auto;border-radius:6px;background:#102937}
+.demo figcaption{text-align:center}
+#questions summary{display:list-item;line-height:1.45;font-weight:600}
+@media(max-width:800px){.industry .field-intro,.stages{grid-template-columns:minmax(0,1fr)}.demo>div{grid-row:1}.comparison{gap:.65rem}.comparison figcaption{font-size:.95rem}.jump{gap:0 1rem}}
+@media(max-width:460px){.dues{display:block}.dues:before{content:none}.comparison figcaption{font-size:.875rem;padding:.55rem .35rem}.jump{display:grid;grid-template-columns:1fr 1fr;font-size:.94rem;text-align:center}.jump a{justify-content:center}.tools span{width:100%}}
+@media print{
+ @page{margin:.55in}
+ body> :not(main),main.industry> :not(#checklist),.tools,.industry .local-note{display:none!important}
+ html,body,main.industry,#checklist{padding:0!important;margin:0!important;background:white!important;color:black!important;max-width:none!important;width:100%!important}
+ #checklist{border:0}#checklist a:after{content:none}
+ #checklist,#checklist p,#checklist label{font:10pt/1.35 sans-serif}
+ #checklist h2{font-size:18pt}#checklist h3{font-size:13pt}
+ #checklist .stages{display:block}#checklist label{min-height:0;padding:4pt 0;break-inside:avoid}
+ #checklist input{margin:0;width:11pt;height:11pt}#checklist .math{display:none}
+ #checklist:after{content:"Dryer Vent Safety Council   •   DVSafe.org/home-remodelers/";display:block;margin-top:16pt}
+}
