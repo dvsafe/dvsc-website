@@ -1,0 +1,13 @@
+.industry .product-list{margin:1.25rem 0 0}
+.product-list dt,.turns dt{font-weight:700;color:#0b354c}
+.product-list dt{border-top:1px solid #cbdade;padding-top:1rem;font-size:1.15rem}
+.product-list dd,.turns dd{margin:.3rem 0 1rem}
+.product-list dd:last-child{margin-bottom:0}
+.industry aside img{max-width:360px;border-radius:4px}
+.turns dd{font-size:1.45rem;color:#832614;font-weight:700;line-height:1.2}
+.product-guide{padding-bottom:2rem}
+.product-guide p,.join-up p{max-width:48rem}
+.product-guide details{border-top:1px solid #cbdade}
+.product-guide summary{font-weight:700}
+.industry .join-up{padding-block:2rem}
+.industry .join-up .btn{max-width:23rem}

@@ -1,7 +1,7 @@
 """Refresh public search records for added, changed and removed DVSC pages."""
 from pathlib import Path
 from html.parser import HTMLParser
-import json, re, sys
+import json, os, re, subprocess, sys
 from urllib.parse import urlsplit
 
 root = Path('public')
@@ -49,6 +49,19 @@ class Page(HTMLParser):
 def clean(parts):
     return ' '.join(' '.join(parts).split())
 
+def navigation_only(rel, current):
+    """Preserve curated search records when syncing only the fallback menu."""
+    previous = os.environ.get('PREVIOUS', '')
+    if not re.fullmatch(r'[0-9a-f]{40}', previous):
+        return False
+    old = subprocess.run(['git', 'show', previous + ':' + rel],
+                         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    if old.returncode:
+        return False
+    before = old.stdout.decode('utf8')
+    header = re.compile(r'<header\b[^>]*\bsite-header\b[^>]*>.*?</header>', re.S)
+    return before != current and header.sub('', before, count=1) == header.sub('', current, count=1)
+
 def refresh(rel):
     file = Path(rel)
     if not rel.startswith('public/') or file.suffix != '.html' or file.name in ('404.html','search.html','home.html'):
@@ -59,8 +72,11 @@ def refresh(rel):
     if not file.is_file():
         if old: rows.remove(old)
         return
+    html = file.read_text(encoding='utf8')
+    if navigation_only(rel, html):
+        return
     page = Page()
-    page.feed(file.read_text(encoding='utf8'))
+    page.feed(html)
     if page.hidden:
         if old: rows.remove(old)
         return
