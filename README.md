@@ -39,6 +39,10 @@ The `Refresh locator backup` GitHub workflow runs daily at 08:15 UTC and wheneve
 
 Keep one active copy of each component. Before removing apparent leftovers, check direct downloads, redirects, search, dynamically loaded postal files and embedded resources. Remove confirmed dead code and assets in the same change that supersedes them. Use Git history for retired revisions; do not add backup ZIPs or dated duplicate pages to this public repository. Keep private administration, submissions, recovery archives and internal checkpoint documents outside it. Document new dependencies and rerun relevant checks.
 
+## Archived presentation
+
+The January 2027 Summit presentation in `public/dvsc-summit-2027-presentation/` is archived in place. Preserve its page, slides and download URLs during future sitewide revisions. Include these files in backups and link checks.
+
 ## Migration provenance
 
 Imported from audited source revision `44f62a29ed4e53fb26f162cfc5b19d25a218c89f` on November 30, 2026. Every imported source file was checked against its SHA-256 manifest before publication. Deployment adaptations: approved homepage at `/`, removed Apache-only configuration and obsolete preview-host routing, and added locator cache headers. The original import scripts and manifest remain available in Git history.
