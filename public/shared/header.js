@@ -40,7 +40,7 @@ const canonical=url=>{const u=new URL(url,location.href);return u.origin+u.pathn
 const mapped=new Map(Object.entries(entries).map(([url,data])=>[key(url),data]));
 const style=document.createElement('style');style.textContent='.dvsc-pdf-reading-pair{display:inline-flex;flex-direction:column;align-items:flex-start}.dvsc-webpage-alternative{display:block;margin:0.25rem 0 0.5rem;line-height:1.5}.dvsc-webpage-alternative a{display:inline-block;font-size:0.9375rem;font-weight:400;color:#3c7295;text-decoration:underline;text-underline-offset:0.16em;padding:0.25rem 0;min-height:24px;box-sizing:border-box}.dvsc-webpage-alternative a:focus-visible{outline:3px solid #003556;outline-offset:3px}';document.head.appendChild(style);
 for(const a of document.querySelectorAll('main a[href]')){
- if(a.closest('.dvsc-webpage-alternative'))continue;
+ if(a.closest('.dvsc-webpage-alternative') || a.hasAttribute('data-pdf-cover'))continue;
  let data;try{data=mapped.get(key(a.href));}catch(e){continue;}if(!data)continue;
  const wrapper=document.createElement('span');wrapper.className='dvsc-webpage-alternative';
  const link=document.createElement('a');link.textContent='Read webpage version';link.setAttribute('aria-label','Read webpage version: '+data.title);
