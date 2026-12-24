@@ -17,11 +17,6 @@ function updateCount() {
 }
 printControl.hidden = false;
 progress.hidden = false;
-printControl.addEventListener('click', () => {
-  const position = window.scrollY;
-  window.addEventListener('afterprint', () => requestAnimationFrame(() => window.scrollTo(0,position)), {once:true});
-  window.print();
-});
 form.addEventListener('submit', event => event.preventDefault());
 form.addEventListener('change', updateCount);
 form.addEventListener('reset', event => {
@@ -36,3 +31,68 @@ form.addEventListener('reset', event => {
 window.addEventListener('pageshow', updateCount);
 updateCount();
 
+// Generate a local PDF synchronously so opening the preview stays part of the tap.
+// Coordinates in points from the top of the matching Letter sheet.
+const save = document.getElementById('save');
+const link = save.querySelector('a');
+function field(value, x, baseline, width) {
+  if (!value) return '';
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  ctx.font = '44px Arial, sans-serif';
+  canvas.width = Math.ceil(ctx.measureText(value).width) + 12;
+  canvas.height = 56;
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0,0,canvas.width,56);
+  ctx.font = '44px Arial, sans-serif';
+  ctx.fillStyle = '#102d40';
+  ctx.fillText(value,6,43);
+  const w = Math.min(width,canvas.width/4);
+  // Inline image keeps international names intact and treats input solely as pixels.
+  const jpg = atob(canvas.toDataURL('image/jpeg',.96).split(',')[1]);
+  const hex = Array.from(jpg,c=>c.charCodeAt(0).toString(16).padStart(2,'0')).join('');
+  return 'q '+w+' 0 0 14 '+x+' '+(792-baseline-3)+' cm\nBI /W '+canvas.width+' /H 56 /CS /RGB /BPC 8 /F [/AHx /DCT] ID\n'+hex+'>\nEI\nQ\n';
+}
+function preview() {
+  const [address,inspector,date] = form.querySelectorAll('.fields input');
+  const [y,m,d] = date.value.split('-');
+  let ink = field(address.value,124,181,451)+field(inspector.value,88,210,258)
+    +field(y ? [m,d,y].join('/') : '',449,210,125)
+    +field(form.querySelector('.reading input').value,505,651,49);
+  ink += '0.02 0.18 0.26 rg\n';
+  const rows = [298,330,356,382,408,454.5,486,538.5,565,611.25];
+  items.forEach((item,i) => {
+    const j = [...item.querySelectorAll('input')].findIndex(box=>box.checked);
+    if (j>=0) ink += [407.5,461.5,515.5,559][j]+' '+(792-rows[i]-3.5)+' 7 7 re f\n';
+  });
+  form.querySelectorAll('.scale input').forEach((box,i)=>{
+    if (box.checked) ink += '0.02 0.18 0.26 RG 5 w 1 J '+[75.4,263,438.4][i]+' 97 m '+[75.4,263,438.4][i]+' 97 l S\n';
+  });
+  const [head,xref] = checklistSheet.map(s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)));
+  // The overlay is the last object, so only the table location changes.
+  const stream = '<</Length '+ink.length+'>>\nstream\n'+ink+'endstream\nendobj\n\n';
+  return URL.createObjectURL(new Blob([head,stream,xref,'startxref\n'+(head.length+stream.length)+'\n%%EOF\n'],{type:'application/pdf'}));
+}
+function hideSave() {
+  save.hidden = true;
+  link.removeAttribute('href');
+}
+form.addEventListener('input',hideSave);
+form.addEventListener('reset', e=>{if (!e.defaultPrevented) hideSave()});
+printControl.addEventListener('click', () => {
+  try {
+    const url = preview();
+    link.href = url;
+    save.hidden = false;
+    const open = document.createElement('a');
+    open.href = url;
+    open.target = '_blank';
+    open.rel = 'noopener';
+    open.textContent = 'Inspection PDF';
+    save.append(open);
+    open.click();
+    open.remove();
+  } catch (error) {
+    window.print();
+  }
+});
