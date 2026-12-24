@@ -41,9 +41,14 @@
   window.addEventListener('beforeprint',printAddress)
   print.onclick = () => {
     printAddress()
+    const invalid = readings.find(field=>!field.validity.valid)
+    if(invalid){ meter.open=true; invalid.focus(); invalid.reportValidity(); return }
     const y = window.scrollY
+    const wasOpen = meter.open
+    if(readings.some(field=>field.value)) meter.open=true
     document.body.classList.add('pm-printing')
     window.addEventListener('afterprint', () => {
+      meter.open=wasOpen
       document.body.classList.remove('pm-printing')
       requestAnimationFrame(() => window.scrollTo(0,y))
     }, {once:true})
@@ -55,28 +60,25 @@
   reset.onclick = () => {
     if ((checklist.querySelector(':checked') || [...checklist.querySelectorAll('.pm-meta input')].some(el=>el.value)) && !confirm('Clear all checklist entries?')) return
     checklist.querySelectorAll('input').forEach(input => {if(input.type==='radio') input.checked=false; else input.value=''})
+    classify()
+    meter.open=false
     printAddress()
     refresh()
     checklist.querySelector('h2').tabIndex=-1
     checklist.querySelector('h2').focus()
   }
-  document.querySelectorAll('[data-copy]').forEach(button => {
-    button.hidden=false
-    button.onclick=async () => {
-      const url = new URL('/property-management/#'+button.dataset.copy,location.origin).href
-      const status = find('share-status')
-      try {
-        await navigator.clipboard.writeText(url)
-        status.textContent = button.dataset.copy === 'resident-guide' ? 'Resident guide link copied. Paste it into your message.' : 'Blank checklist link copied. Paste it into your message.'
-      } catch {
-        const input=document.createElement('input')
-        input.readOnly=true
-        input.value=url
-        input.setAttribute('aria-label','Link to copy')
-        status.replaceChildren('Copy this link ',input)
-        input.select()
-      }
+  const meter = find('staff-meter')
+  const readings = [...meter.querySelectorAll('input')]
+  function classify() {
+    for(const field of readings){
+      const output = field.nextElementSibling
+      const v = field.value
+      const grade = !v ? '' : !/^[0-9]+$/.test(v) ? 'Enter whole pascals without a sign' : +v <= 12 ? 'Restricted' : +v <= 24 ? 'Marginal' : 'Adequate'
+      output.textContent = grade
+      field.setAttribute('aria-invalid', String(grade.startsWith('Enter')))
     }
-  })
+  }
+  meter.addEventListener('input',classify)
+  window.addEventListener('pageshow',classify)
+  classify()
 })()
-
