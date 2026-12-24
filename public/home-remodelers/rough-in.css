@@ -28,10 +28,9 @@
 .industry .join-up .btn{max-width:23rem}
 .industry .field-intro{grid-template-columns:min(47%,526px) minmax(0,1fr);column-gap:clamp(2rem,4vw,4rem)}
 .industry .field-intro .meter-photo{width:100%;max-width:526px;margin-inline:auto}
-.demo video{display:block;width:100%;height:auto;max-width:288px;margin:auto;border-radius:6px;background:#102937}
-.demo figcaption{text-align:center}
+.industry .demo .meter-photo img{display:block;margin:auto;width:100%;max-width:280px;height:auto;border-radius:0;box-shadow:0 2px 12px #10293726}
 #questions summary{display:list-item;line-height:1.45;font-weight:600}
-@media(max-width:800px){.industry .field-intro,.stages{grid-template-columns:minmax(0,1fr)}.demo>div{grid-row:1}.comparison{gap:.65rem}.comparison figcaption{font-size:.95rem}.jump{gap:0 1rem}}
+@media(max-width:800px){.industry .field-intro,.stages{grid-template-columns:minmax(0,1fr)}.comparison{gap:.65rem}.comparison figcaption{font-size:.95rem}.jump{gap:0 1rem}}
 @media(max-width:460px){.dues{display:block}.dues:before{content:none}.comparison figcaption{font-size:.875rem;padding:.55rem .35rem}.jump{display:grid;grid-template-columns:1fr 1fr;font-size:.94rem;text-align:center}.jump a{justify-content:center}.tools span{width:100%}}
 @media print{
  @page{margin:.55in}
@@ -44,3 +43,5 @@
  #checklist input{margin:0;width:11pt;height:11pt}#checklist .math{display:none}
  #checklist:after{content:"Dryer Vent Safety Council   •   DVSafe.org/home-remodelers/";display:block;margin-top:16pt}
 }
+
+.elbow-table{margin:0 0 20px}.elbow-table table{width:100%;border-collapse:collapse;font-size:16px}.elbow-table caption{text-align:left;padding:0 0 14px}.elbow-table th,.elbow-table td{padding:14px 12px;text-align:left;border-bottom:1px solid var(--stone)}.elbow-table thead{background:var(--anchor-navy);color:white}.elbow-table tbody th{font-weight:500}.elbow-table tbody tr:nth-child(odd){background:var(--mist)}@media(max-width:480px){.elbow-table th,.elbow-table td{padding:12px 6px;font-size:14px}}

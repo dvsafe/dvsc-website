@@ -9,6 +9,21 @@
   form.addEventListener('reset', () => setTimeout(update, 0));
   const printButton = document.getElementById('print-list');
   printButton.hidden = false;
-  printButton.addEventListener('click', () => window.print());
+  let position;
+  function restorePosition() {
+    if (!position) return;
+    const saved = position;
+    position = null;
+    requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(saved)));
+  }
+  window.addEventListener('afterprint', restorePosition);
+  const printing = window.matchMedia('print');
+  printing.addEventListener?.('change', event => {
+    if (!event.matches) restorePosition();
+  });
+  printButton.addEventListener('click', () => {
+    position = {left: window.scrollX, top: window.scrollY, behavior: 'instant'};
+    window.print();
+  });
   update();
 })();
