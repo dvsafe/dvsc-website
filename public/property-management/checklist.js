@@ -2,7 +2,16 @@
   const find = id => document.getElementById(id)
   const checklist = find('checklist')
   const choices = checklist.querySelectorAll('input[name=fuel]')
+  const rows = [...checklist.querySelectorAll('.pm-row')]
+  const bar = find('pm-progress')
+  const print = find('pm-print')
+  const next = find('pm-next')
+  function pending() { return rows.find(row => !row.querySelector(':checked')) }
   function refresh() {
+    const count = rows.filter(row => row.querySelector(':checked')).length
+    bar.querySelector('progress').value = count
+    bar.querySelector('output').textContent = count + ' of 6 recorded'
+    next.textContent = count < 6 ? 'Next check' : checklist.querySelector('[name=fuel]:checked') ? 'Go to print' : 'Dryer type'
     const selected = checklist.querySelector('input[name=fuel]:checked')?.value || 'default'
     for (const option of ['default','electric','gas','unknown']) find(option+'-note').hidden = selected !== option
   }
@@ -13,13 +22,32 @@
   window.addEventListener('hashchange',jump)
   window.addEventListener('pageshow',refresh)
   jump()
-  choices.forEach(choice => choice.addEventListener('change',refresh))
+  checklist.addEventListener('change',refresh)
+  bar.hidden = print.hidden = false
+  next.onclick = () => {
+    const row = pending()
+    const target = row ? row.querySelector('input') : checklist.querySelector('[name=fuel]:checked') ? print : choices[0]
+    target.focus({preventScroll:true})
+    ;(row || target.closest('fieldset') || print).scrollIntoView({block:'center'})
+  }
+  print.onclick = () => {
+    const y = window.scrollY
+    document.body.classList.add('pm-printing')
+    window.addEventListener('afterprint', () => {
+      document.body.classList.remove('pm-printing')
+      requestAnimationFrame(() => window.scrollTo(0,y))
+    }, {once:true})
+    window.print()
+  }
+  refresh()
   const reset = find('clear-checks')
   reset.hidden = false
   reset.onclick = () => {
-    checklist.querySelectorAll('input').forEach(input => {input.checked=false})
+    if ((checklist.querySelector(':checked') || [...checklist.querySelectorAll('.pm-meta input')].some(el=>el.value)) && !confirm('Clear all checklist entries?')) return
+    checklist.querySelectorAll('input').forEach(input => {if(input.type==='radio') input.checked=false; else input.value=''})
     refresh()
-    checklist.querySelector('input').focus()
+    checklist.querySelector('h2').tabIndex=-1
+    checklist.querySelector('h2').focus()
   }
   document.querySelectorAll('[data-copy]').forEach(button => {
     button.hidden=false
@@ -40,3 +68,4 @@
     }
   })
 })()
+

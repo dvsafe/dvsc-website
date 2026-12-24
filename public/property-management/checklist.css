@@ -34,3 +34,80 @@
 .industry .field-panel>p:last-child{margin-bottom:0}
 .industry .checks input[type=checkbox]{margin-top:.2rem}
 .industry .checks label{align-items:flex-start}
+
+#checklist{--ink:#003556;--line:#cbdade;max-width:62rem}
+#checklist .pm-stop{border-left:4px solid #a42828;padding:.85rem 1rem;background:#fff4ef;max-width:none;color:#61251c}
+.pm-meta{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.3rem 0}
+.pm-meta label{min-width:0;color:var(--ink);font-weight:600}
+.pm-meta input{display:block;min-height:46px;width:100%;min-width:0;background:white;color:var(--ink);font:400 1rem/1.5 system-ui;padding:.5rem;border:1px solid #94adbb;border-radius:6px;margin-top:.25rem;box-sizing:border-box}
+#pm-progress{display:flex;gap:1rem;align-items:center;position:sticky;top:0;z-index:4;background:var(--ink);padding:.65rem 1rem;color:white;border-radius:8px;box-shadow:0 3px 9px #00355620;font-size:.95rem;font-weight:600}
+#pm-progress progress{min-width:0;flex:1;height:8px;border-radius:8px;overflow:hidden;appearance:none;background:#496a82;border:0;accent-color:#75d3bf}
+#pm-progress progress::-webkit-progress-bar{background:#496a82}
+#pm-progress progress::-webkit-progress-value{background:#75d3bf}
+#pm-progress progress::-moz-progress-bar{background:#75d3bf}
+#pm-next{background:transparent;color:white;border-color:#c1d4df;padding:.4rem .75rem}
+#pm-next:hover{background:#184f70}
+#pm-next:focus-visible{outline-color:white}
+#checklist .checks h3{color:var(--ink);margin:1.8rem 0 0;padding-bottom:.6rem;border-bottom:2px solid #a42828;font-size:1.35rem}
+.pm-row,.pm-row>div:first-child,.pm-options,.diagnosis fieldset,.pm-actions{display:flex;align-items:center;gap:.7rem}
+.pm-row{border-bottom:1px solid var(--line);padding:1rem 0;justify-content:space-between;scroll-margin:6rem 0}
+.pm-row>div:first-child{align-items:flex-start;line-height:1.5}
+.pm-row b{border-radius:50%;background:#e7eff4;display:grid;place-items:center;flex:none;color:var(--ink);width:1.7rem;height:1.7rem;font-size:.9rem}
+.pm-row:has(:checked) b{background:var(--ink);color:white}
+.pm-options{flex:none;gap:.4rem}
+#checklist .pm-options label,#checklist fieldset label{display:flex;align-items:center;justify-content:center;position:relative;font-weight:600;line-height:1.25;font-size:.94rem;border:1px solid #a0b7c4;min-height:46px;border-radius:6px;background:#f8fbfc;color:var(--ink);padding:.4rem .7rem;min-width:5rem;box-sizing:border-box}
+#checklist .pm-options label:last-child{min-width:8.25rem}
+#checklist input[type=radio]{position:absolute;margin:0;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#checklist label:has(input[type=radio]):hover{border-color:var(--ink)}
+#checklist label:has(:checked){background:var(--ink);border-color:transparent;color:#fff}
+#checklist .pm-options label:first-child:has(:checked){background:#12634f}
+#checklist .pm-options label:nth-child(2):has(:checked){background:#9c282c}
+#checklist label:has(:checked):before{content:"✓";margin-right:.28em}
+#checklist label:has(input[type=radio]:focus-visible){outline:3px solid #167095;outline-offset:2px}
+#checklist .checks p{font-size:.97rem;margin:.8rem 0 1.5rem;max-width:76ch;color:#364f60}
+#checklist .diagnosis{border-radius:6px;border-left-color:var(--ink)}
+#checklist legend{margin-bottom:.85rem}
+#checklist .warning{margin-top:1.1rem}
+#checklist .pm-actions>*{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:.7rem 1rem;line-height:1.35;box-sizing:border-box;font-size:1rem;border-radius:6px}
+#pm-print{background:#005d94;border-color:#005d94;color:white}
+#pm-print:hover{background:var(--ink)}
+#clear-checks{margin-left:auto}
+@media screen and (max-width:800px){
+.pm-row{display:block}
+.pm-options,.diagnosis fieldset{display:grid;grid-template-columns:1fr 1fr 1.75fr;gap:.4rem}
+.pm-options{margin-top:.75rem}
+#checklist .pm-options label,#checklist fieldset label,#checklist .pm-options label:last-child{min-width:0;padding:.35rem .15rem;font-size:.9rem}
+#checklist .pm-actions>*{width:100%;white-space:normal}
+#pm-progress{padding:.55rem .65rem;font-size:.85rem;gap:.55rem}
+#pm-next{padding:.4rem .55rem}
+.pm-meta{grid-template-columns:1fr 1.25fr;gap:.65rem}
+}
+@media screen and (max-width:380px){.pm-meta{grid-template-columns:1fr}#checklist .pm-options label:last-child{font-size:.8rem}}
+@media print{
+@page{margin:0.45in;size:letter}
+body.pm-printing>:not(main),body.pm-printing main>:not(#checklist),#pm-progress,#checklist .pm-actions{display:none!important}
+body.pm-printing,body.pm-printing main,#checklist{margin:0!important;padding:0!important;max-width:none!important;width:100%!important}
+#checklist,#checklist *{font:10pt/1.25 Arial,sans-serif;color:#122b3c;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#checklist h2{font:bold 18pt Georgia;margin:3pt 0}
+#checklist .eyebrow:before{content:"Dryer Vent Safety Council  /  ";font-weight:bold}
+#checklist h3,#checklist .checks h3,#checklist legend{font:bold 11pt Arial;margin:6pt 0 2pt;padding:0 0 2pt}
+#checklist p,#checklist .checks p,#checklist .warning{font-size:9.5pt;max-width:none;margin:4pt 0}
+#checklist .pm-stop,#checklist .diagnosis{padding:5pt 8pt}
+#checklist .pm-meta{margin:6pt 0}
+#checklist .pm-meta label{display:flex;align-items:center;gap:5pt}
+#checklist .pm-meta input{min-height:0;border:0;border-bottom:1px solid;padding:1pt;margin:0;border-radius:0}
+#checklist .pm-row{padding:4pt 0;break-inside:avoid}
+#checklist .pm-row b{height:15pt;width:15pt}
+#checklist .pm-options label,#checklist fieldset label,#checklist .pm-options label:last-child{font-size:9pt;min-height:0;min-width:0;padding:3pt 6pt}
+#checklist label:has(:checked),#checklist .pm-options label:has(:checked){background:white;color:black;border:1.5pt solid black;font-weight:bold}
+#checklist .pm-options label:has(:checked) span{font-weight:bold}
+#checklist a:after{content:none}
+}
+@media print{
+#checklist .pm-row:has(:checked) b,#checklist .pm-options label:nth-child(n):has(:checked),#checklist .diagnosis label:has(:checked){background:#e5eef2!important;color:#003556!important}
+#checklist .pm-options label:has(:checked) span{color:black}
+#checklist .pm-row{padding:7pt 0}
+#checklist p,#checklist .checks p,#checklist .warning{font-size:10pt;margin:6pt 0}
+#checklist .warning strong{color:#832614;font-weight:bold}
+#checklist .pm-meta input::-webkit-calendar-picker-indicator{display:none}
+}
