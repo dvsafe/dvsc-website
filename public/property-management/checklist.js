@@ -16,6 +16,22 @@
     for (const option of ['default','electric','gas','unknown']) find(option+'-note').hidden = selected !== option
   }
   const form = find('pm-form')
+  const tools = find('pm-tools')
+  if (tools) {
+    const toggle = document.createElement('button')
+    toggle.type = 'button'
+    toggle.className = 'btn btn--primary'
+    toggle.setAttribute('aria-controls',form.id)
+    function syncToggle() {
+      toggle.setAttribute('aria-expanded',String(form.open))
+      toggle.textContent = form.open ? 'Close checklist' : 'Complete the checklist online'
+    }
+    toggle.onclick = () => { form.open = !form.open }
+    form.addEventListener('toggle',syncToggle)
+    syncToggle()
+    tools.prepend(toggle)
+    form.querySelector('summary').style.display = 'none'
+  }
   document.querySelectorAll('a[href="#checklist"]').forEach(link => {
     link.addEventListener('click', () => { form.open = true })
   })
