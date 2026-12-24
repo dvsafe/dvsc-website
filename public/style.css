@@ -621,3 +621,65 @@ em, i {
 .mt-0 { margin-top: 0; }
 .mb-0 { margin-bottom: 0; }
 .text-slate { color: var(--slate); }
+
+/* Shared screen typography for editorial and trade pages. Keep print,
+   form controls, directory cards and image overlays independent. */
+@media screen {
+  body main .eyebrow,
+  body main.directory-main .eyebrow {
+    font: 600 .875rem/1.65 var(--font-sans);
+    letter-spacing: .12em;
+    color: var(--seal-burgundy);
+  }
+  body main nav.dvsc-breadcrumb.eyebrow { line-height: 1.8; }
+  body main.directory-main h1,
+  body main .membership-hero h1 {
+    color: var(--anchor-navy);
+    letter-spacing: -.01em;
+    line-height: 1.1;
+  }
+  body main.directory-main .lead,
+  body main .membership-hero .lead {
+    font: 400 clamp(1.1875rem, 1.6vw, 1.375rem)/1.5 var(--font-serif);
+    color: var(--slate);
+  }
+  body main .container.section > h2,
+  body main .organization > h2,
+  body main.directory-main .directory-group > h2,
+  body main.directory-main :is(.section-top,.coverage,.coverage-note,.explain) h2 {
+    font-size: clamp(1.625rem, 2.6vw, 2.125rem);
+    line-height: 1.2;
+    letter-spacing: -.005em;
+    color: var(--anchor-navy);
+  }
+  body main.directory-main :is(.directory-group,.section-top,.coverage,.coverage-note,.explain) h2 { font-size: 1.625rem; }
+  body main .directory-group > h2 { border-bottom-color: var(--seal-burgundy); }
+  body main .directory-list a {
+    font-size: 1.0625rem;
+    color: var(--mid-blue);
+  }
+  body main .directory-list a:is(:focus,:hover) {
+    color: var(--deep-navy);
+  }
+  body main :is(.requirement-list,.rating-grid,.care-grid,.lint-care,.compare-heading,.teaching,.instrument,.benefit-grid,.progression,.trade-preview) h3 {
+    font-size: 1.375rem;
+    line-height: 1.3;
+  }
+  body main.industry .field-groups h2 { font-size: 1.18rem; color: var(--seal-burgundy); }
+  body main :is(.field-groups,.rough .stages) h3 { color: var(--seal-burgundy); }
+  body main :is(.topic-group,.test-step,.method-details,.audio-disclosure) > summary,
+  body main .test-step h3,
+  body main.industry details:not(.field-save):not(#pm-form) > summary {
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--anchor-navy);
+  }
+  body main :is(.fastener-intro,.method-figure,.hero-figure,.print-preview) figcaption,
+  body.learning-page main:not(.industry) figure figcaption,
+  body.learning-page main p.caption {
+    font-size: .94rem;
+    line-height: 1.5;
+    margin-top: .5rem;
+    color: #435a69;
+  }
+}
