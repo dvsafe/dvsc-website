@@ -37,3 +37,6 @@ main.industry .hero h1{font-size:clamp(36px,4.2vw,52px);line-height:1.1;overflow
 .industry .job-notes{padding-top:2rem}
 .industry .job-notes aside h2:first-child{margin-top:0}
 @media(max-width:800px){.industry .field-intro{grid-template-columns:1fr;gap:1rem}}
+.industry .join-up{padding-block:2rem}
+.industry .join-up p{max-width:48rem}
+.industry .join-up .btn{max-width:23rem}
