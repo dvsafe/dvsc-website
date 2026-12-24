@@ -15,7 +15,12 @@
     const selected = checklist.querySelector('input[name=fuel]:checked')?.value || 'default'
     for (const option of ['default','electric','gas','unknown']) find(option+'-note').hidden = selected !== option
   }
+  const form = find('pm-form')
+  document.querySelectorAll('a[href="#checklist"]').forEach(link => {
+    link.addEventListener('click', () => { form.open = true })
+  })
   function jump() {
+    if(location.hash === '#checklist') form.open = true
     if(location.hash === '#comparison') find('comparison').open = true
     if(location.hash === '#resident-guide') find('resident-guide').focus()
   }
@@ -30,7 +35,12 @@
     target.focus({preventScroll:true})
     ;(row || target.closest('fieldset') || print).scrollIntoView({block:'center'})
   }
+  const address = find('pm-address')
+  const printAddress = () => { find('pm-print-address').textContent = address.value }
+  address.addEventListener('input',printAddress)
+  window.addEventListener('beforeprint',printAddress)
   print.onclick = () => {
+    printAddress()
     const y = window.scrollY
     document.body.classList.add('pm-printing')
     window.addEventListener('afterprint', () => {
@@ -45,6 +55,7 @@
   reset.onclick = () => {
     if ((checklist.querySelector(':checked') || [...checklist.querySelectorAll('.pm-meta input')].some(el=>el.value)) && !confirm('Clear all checklist entries?')) return
     checklist.querySelectorAll('input').forEach(input => {if(input.type==='radio') input.checked=false; else input.value=''})
+    printAddress()
     refresh()
     checklist.querySelector('h2').tabIndex=-1
     checklist.querySelector('h2').focus()
@@ -56,7 +67,7 @@
       const status = find('share-status')
       try {
         await navigator.clipboard.writeText(url)
-        status.textContent = button.dataset.copy === 'resident-guide' ? 'Resident link copied. Paste it into your message.' : 'Checklist link copied. Answers are not included.'
+        status.textContent = button.dataset.copy === 'resident-guide' ? 'Resident guide link copied. Paste it into your message.' : 'Blank checklist link copied. Paste it into your message.'
       } catch {
         const input=document.createElement('input')
         input.readOnly=true

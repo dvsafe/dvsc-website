@@ -111,3 +111,19 @@ body.pm-printing,body.pm-printing main,#checklist{margin:0!important;padding:0!i
 #checklist .warning strong{color:#832614;font-weight:bold}
 #checklist .pm-meta input::-webkit-calendar-picker-indicator{display:none}
 }
+#pm-form{border:0}
+#pm-form>summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1rem;border-radius:6px;border:1px solid var(--line);background:#edf3f5;color:var(--ink);font-weight:700;text-decoration:none;list-style:none}
+#pm-form>summary::-webkit-details-marker{display:none}
+#pm-form>summary:after{content:"";width:.6rem;height:.6rem;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#pm-form[open]>summary:after{transform:translateY(2px) rotate(225deg)}
+#pm-form[open]>summary span:first-child,#pm-form:not([open])>summary span:last-child,#pm-print-address{display:none}
+#pm-form>summary:hover{border-color:var(--ink)}
+#checklist .pm-intro{max-width:none}
+#checklist .pm-intro a{display:block;margin:.5rem 0 1rem}
+@media screen and (max-width:700px){#checklist .pm-meta{grid-template-columns:1fr}}
+@media print{
+#checklist .pm-intro,#pm-form>summary,#pm-address{display:none!important}
+#checklist .pm-meta{grid-template-columns:2fr 1fr}
+#pm-print-address{display:block;flex:1;overflow-wrap:anywhere;border-bottom:1px solid}
+#checklist .pm-row{padding:5pt 0}
+}
