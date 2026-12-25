@@ -41,3 +41,13 @@
 .pro-example figcaption{color:var(--slate,#5B6770)}
 .industry .pro-entries{background-color:var(--mist,#EEF3F6)}
 }
+
+.pro-tools.pro-feature{grid-template-columns:minmax(0,42rem)}
+.pro-tools.pro-feature>div{align-items:center}
+.industry .pro-tools h3{overflow-wrap:anywhere}
+.pro-audio li{margin-block:.75rem}
+.pro-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.5rem,2vw,1.5rem);max-width:42rem;margin:1.4rem 0}
+.pro-levels figure{margin:0}
+.pro-levels img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.industry .pro-levels figcaption{font:600 clamp(.875rem,2vw,1rem)/1.4 var(--font-sans);text-align:center;color:var(--anchor-navy);margin-top:.55rem}
+.pro-levels a{display:block;padding:.5rem 0;margin-top:-.5rem}
