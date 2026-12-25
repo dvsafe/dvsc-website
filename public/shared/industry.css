@@ -40,3 +40,9 @@ main.industry .hero h1{font-size:clamp(36px,4.2vw,52px);line-height:1.1;overflow
 .industry .join-up{padding-block:2rem}
 .industry .join-up p{max-width:48rem}
 .industry .join-up .btn{max-width:23rem}
+
+/* Todd original palette: screen-only role colors, no layout or print changes. */
+@media screen {
+.industry .meter-photo figcaption{color:var(--slate,#5B6770)}
+.industry aside,.field-panel{background-color:var(--mist,#EEF3F6)}
+}

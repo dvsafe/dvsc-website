@@ -42,4 +42,23 @@ def visual_identity_errors(dist):
     for selector in (".locator-form", ".locator-services legend", ".directory-filter", ".lesson details > summary"):
         if selector not in css:
             errors.append(f"prominent control/label selector missing: {selector}")
+    # Confirm the three actual menu style sources, including the JS-injected copy.
+    for file in ("shared/navigation.css", "shared/header.js", "dvsc-navigation.css"):
+        nav = (dist / file).read_text().lower()
+        if "background:var(--paper,#faf8f4)" not in nav or "#10394b" in nav:
+            errors.append(f"{file}: keep dropdown Paper and original navy controls")
+        if "#003556" not in nav or "#d6dce2" not in nav or "#eef3f6" not in nav:
+            errors.append(f"{file}: keep exact Anchor Navy, Stone and Mist menu colors")
+    for asset, required in (
+        ("shared/breadcrumbs.css", "color:var(--slate,#5B6770)"),
+        ("shared/publication-details.css", "color:var(--slate,#5B6770)"),
+        ("learning-center/learning.css", "background-color:var(--anchor-navy,#003556)"),
+        ("shared/industry.css", "background-color:var(--mist,#EEF3F6)"),
+    ):
+        if required not in (dist / asset).read_text():
+            errors.append(f"{asset}: preserve approved original palette role")
+    for page in ("dryer-vent-professionals", "home-inspectors", "firefighters", "manufacturers"):
+        form = (dist / page / "checklist/index.html").read_text()
+        if 'id="dvsc-todd-screen-palette"' not in form or "@media screen{body{background-color:#EEF3F6}" not in form:
+            errors.append(f"{page}: preserve screen-only original Mist canvas")
     return errors

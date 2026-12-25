@@ -31,6 +31,8 @@ node scripts/refresh-locator-backup.cjs public/locator --check-only
 
 The locator regression tests use a fixed public fixture so routine membership changes do not invalidate the tests. The refresh script separately validates current live data. The manual `Verify published files` workflow compares every served file with this repository after a deployment finishes. Also inspect the homepage, navigation, search, a resource page, PDF downloads and locator in a browser before significant releases.
 
+The December 25 owner-approved final color reconciliation in AGENTS.md binds the menu/dropdown, secondary text, primary controls and screen-only checklist panels to Todd's exact role palette. Open the menu in a rendered browser (including the runtime-injected header styles) and verify Paper and Anchor Navy at phone, tablet, laptop and desktop widths. Do not substitute an approximate color, alter responsive layout or change printed checklists.
+
 ## Locator snapshot refresh
 
 The `Refresh locator backup` GitHub workflow runs daily at 08:15 UTC and whenever its script or workflow changes. It can also be started manually in Actions. GitHub schedules can be delayed. The script reads the public Google Sheet URL in `public/locator/config.json`, validates visible entries and geographic references, and atomically replaces `listings.csv`. Failed validation preserves the previous snapshot. A valid empty feed intentionally clears it. The workflow commits only changed data, which Cloudflare then publishes. Browser-side live data remains the primary source.

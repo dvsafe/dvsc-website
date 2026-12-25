@@ -35,3 +35,9 @@
 .industry .join-up{border-top:1px solid #cbdade}
 @media(max-width:800px){.industry .pro-first,.pro-tools{grid-template-columns:minmax(0,1fr)}.industry .pro-first img{max-height:24rem;object-fit:contain;background:#edf3f5}.pro-tools>div{grid-template-columns:minmax(70px,18%) 1fr}}
 @media(max-width:560px){.industry .pro-first img{max-height:none}.industry .pro-jump{display:grid;grid-template-columns:1fr 1fr;gap:.2rem .5rem;font-size:1rem}.pro-example>div{font-size:.94rem}.pro-entries small{display:block}.industry .pro-entries{padding:.7rem}.pro-entries>div{gap:.4rem}.pro-head span:first-child{font-size:0}.pro-tools>div{gap:.7rem}}
+
+/* Todd original palette: screen-only role colors, no layout or print changes. */
+@media screen {
+.pro-example figcaption{color:var(--slate,#5B6770)}
+.industry .pro-entries{background-color:var(--mist,#EEF3F6)}
+}

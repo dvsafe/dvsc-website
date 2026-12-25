@@ -40,3 +40,9 @@
 .learn .learn-test-actions{margin-block:.2rem 0}
 @media(max-width:520px){.learn .learn-entry{display:grid;grid-template-columns:1fr;max-width:23rem}.learn .learn-entry a{justify-content:center}.learn .learn-test-list{grid-template-columns:1fr}}
 @media print{.learn .learn-entry,.learn .learn-form-note,.learn .learn-test-actions{display:none}}
+
+/* Todd original palette: screen-only role colors, no layout or print changes. */
+@media screen {
+.learn .learn-start{background-color:var(--anchor-navy,#003556);border-color:var(--anchor-navy,#003556)}
+.learn .learn-start:hover,.learn .learn-start:focus-visible{background-color:var(--deep-navy,#002A47)}
+}

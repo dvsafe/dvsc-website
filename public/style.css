@@ -728,3 +728,10 @@ em, i {
     color: var(--anchor-navy);
   }
 }
+
+/* Todd original palette: screen-only role colors, no layout or print changes. */
+@media screen {
+body main :is(.lint-intro,.fastener-intro,.print-preview) figcaption:not(:where(.comparison *,.section--navy *)){color:var(--slate,#5B6770)}
+body main .application-hint,body main .industry .fire-note,body main.industry .fire-note{color:var(--slate,#5B6770)}
+body main .field-photos figcaption,body main .photo-credits,body main .photo-credits summary{color:var(--slate,#5B6770)}
+}

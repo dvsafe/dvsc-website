@@ -144,3 +144,8 @@ body.pm-printing,body.pm-printing main,#checklist{margin:0!important;padding:0!i
 #checklist:has(#staff-meter[open]) .pm-row{padding:3pt 0}
 #checklist:has(#staff-meter[open]) p{margin:3pt 0;font-size:9.5pt}
 }
+
+/* Todd original palette: screen-only role colors, no layout or print changes. */
+@media screen {
+.industry .diagnosis,#pm-form>summary{background-color:var(--mist,#EEF3F6)}
+}
