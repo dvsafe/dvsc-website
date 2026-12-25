@@ -4,7 +4,7 @@ body .site-header__inner{position:relative;display:flex;align-items:center;justi
 body .site-header .lockup{display:block;flex:0 1 340px;min-width:0}
 body .site-header .logo{display:block;width:340px;max-width:100%;height:auto;margin-left:0}
 body .site-header .nav-toggle{display:block!important;flex:0 0 auto;cursor:pointer;font:inherit;font-size:16px;color:#10394b;background:transparent;border:1px solid #10394b;border-radius:4px;padding:10px 16px}
-body .site-header .site-nav{display:none!important;position:absolute!important;top:calc(100% - 1px);right:0;left:auto!important;width:260px;max-width:calc(100vw - 32px);background:#fff;border:1px solid #d7dcdf;border-radius:4px;box-shadow:0 8px 20px #00000016;padding:8px;z-index:50}
+body .site-header .site-nav{display:none!important;position:absolute!important;top:calc(100% - 1px);right:0;left:auto!important;width:260px;max-width:calc(100vw - 32px);background:var(--paper,#FAF8F4);border:1px solid #d7dcdf;border-radius:4px;box-shadow:0 8px 20px #00000016;padding:8px;z-index:50}
 body .site-header .site-nav.open{display:flex!important;flex-direction:column;align-items:stretch;gap:0}
 body .site-header .site-nav a{display:block;padding:12px 16px;color:#10394b;text-decoration:none;font-size:16px;line-height:1.4;border-radius:3px}
 body .site-header .site-nav a:hover,body .site-header .site-nav a:focus-visible{background:#f0f3f4;text-decoration:underline}
