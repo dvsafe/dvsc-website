@@ -7,11 +7,12 @@
     const lines=[];
     for(const row of pairs){
       const fields=[...row.querySelectorAll('input')];
-      const values=fields.map(f=>f.value.trim().replace(',','.'));
-      const valid=values.map(s=>!s || /^(?:\d{1,7}(?:\.\d{0,5})?|\.\d{1,5})$/.test(s));
+      const raw=fields.map(f=>f.value.trim());
+      const values=raw.map(s=>s.replace(/,/g,''));
+      const valid=raw.map((s,i)=>!s || (/^(?:\d+(?:\.\d{0,5})?|\.\d{1,5}|[1-9]\d{0,2}(?:,\d{3})+(?:\.\d{0,5})?)$/.test(s) && /^(?:\d{1,7}(?:\.\d{0,5})?|\.\d{1,5})$/.test(values[i])));
       fields.forEach((f,i)=>f.setAttribute('aria-invalid',String(!valid[i])));
       const {name,unit}=row.dataset;
-      if(!valid.every(Boolean)){lines.push(name+' needs positive numbers or zero, without units.');continue;}
+      if(!valid.every(Boolean)){lines.push(name+' needs positive numbers or zero, without units. Use a decimal point for fractions and commas only for thousands.');continue;}
       if(!values.every(Boolean))continue;
       const [a,b]=values.map(s=>Math.round(Number(s)*100000));
       const diff=Math.abs(b-a);
