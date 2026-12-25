@@ -39,7 +39,12 @@
 /* Todd original palette: screen-only role colors, no layout or print changes. */
 @media screen {
 .pro-example figcaption{color:var(--slate,#5B6770)}
-.industry .pro-entries{background-color:var(--mist,#EEF3F6)}
+.industry .pro-entries,.industry .pro-first img{background-color:var(--mist)}
+.industry .pro-tools small,.industry .pro-section>.eyebrow{color:var(--seal-burgundy)}
+.industry .pro-entries{border-top-color:var(--seal-burgundy)}
+.industry .pro-pair input{color:var(--ink)}
+.industry .pro-pair input:not([aria-invalid=true]){border-color:var(--slate)}
+.industry .pro-jump,.industry #checklist,.industry .pro-section,.industry .pro-fold,.industry .join-up{border-color:var(--stone)}
 }
 
 .pro-tools.pro-feature{grid-template-columns:minmax(0,42rem)}
