@@ -30,4 +30,16 @@ def visual_identity_errors(dist):
             errors.append(f"{name}: preserve Todd's navy Membership band")
         elif not membership.select_one("a.btn.btn--ghost") or membership.select_one("a.btn--primary"):
             errors.append(f"{name}: preserve white-outline Membership CTA")
+    # Prominent labels must use the approved navy role; no global body recolor.
+    if 'body main [data-dvsc-prominent="label"]' not in css:
+        errors.append("shared prominent-label navy rule is missing")
+    for page in ("appliance-industry", "dryer-vent-professionals", "home-builders",
+                 "home-remodelers", "home-inspectors", "manufacturers", "property-management"):
+        doc = BeautifulSoup((dist / page / "index.html").read_text(), "html.parser")
+        price = [e for e in doc.select("main #membership strong") if re.search(r"\$\s*\d+\s*USD", e.get_text())]
+        if not price or any(e.get("data-dvsc-prominent") != "label" for e in price):
+            errors.append(f"{page}: prominent membership dues must use Anchor Navy label role")
+    for selector in (".locator-form", ".locator-services legend", ".directory-filter", ".lesson details > summary"):
+        if selector not in css:
+            errors.append(f"prominent control/label selector missing: {selector}")
     return errors

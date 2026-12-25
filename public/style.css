@@ -705,3 +705,26 @@ em, i {
     font-size: 1rem;
   }
 }
+
+/* Owner-approved prominent-label harmonization (2026-12-25).
+   Use the original Anchor Navy for structured emphasis, form prompts,
+   ordinary table/definition labels and section controls. Do not recolor
+   body text, warning/status colors, print content, or white text on navy. */
+@media screen {
+  body main [data-dvsc-prominent="label"]:not(:where(.section--navy *)) {
+    color: var(--anchor-navy);
+  }
+  body main :is(.locator-form,.directory-filter,.usage-calculator,.controls,.jump,#resource-search) label:not(:where(.section--navy *,.scale *)),
+  body main .locator-services legend,
+  body main .catalog-body h4,
+  body main :is(.comparison-grid,.material-copy,.product-list) dt,
+  body main .table-wrap caption,
+  body main :is(.elbow-table,.rd-table,aside) tbody th:not(:where(.red *,.yellow *,.green *,.section--navy *)),
+  body main .lesson details > summary,
+  body main details.comparison > summary,
+  body main .estimate-result #annual-cycles,
+  body main .audio-content > p > strong,
+  body main .stages label strong {
+    color: var(--anchor-navy);
+  }
+}
