@@ -625,25 +625,24 @@ em, i {
 /* Shared screen typography for editorial and trade pages. Keep print,
    form controls, directory cards and image overlays independent. */
 @media screen {
-  body main .eyebrow,
-  body main.directory-main .eyebrow {
+  /* Keep original template colors, including pale accents over navy. */
+  body main:not(:has(.membership-hero)) .eyebrow:not(.section--navy .eyebrow),
+  body main.directory-main .eyebrow:not(.section--navy .eyebrow) {
     font: 600 .875rem/1.65 var(--font-sans);
     letter-spacing: .12em;
     color: var(--seal-burgundy);
   }
   body main nav.dvsc-breadcrumb.eyebrow { line-height: 1.8; }
-  body main.directory-main h1,
-  body main .membership-hero h1 {
+  body main.directory-main h1 {
     color: var(--anchor-navy);
     letter-spacing: -.01em;
     line-height: 1.1;
   }
-  body main.directory-main .lead,
-  body main .membership-hero .lead {
+  body main.directory-main .lead {
     font: 400 clamp(1.1875rem, 1.6vw, 1.375rem)/1.5 var(--font-serif);
     color: var(--slate);
   }
-  body main .container.section > h2,
+  body main:not(:has(.membership-hero)) .container.section > h2:not(.section--navy h2),
   body main .organization > h2,
   body main.directory-main .directory-group > h2,
   body main.directory-main :is(.section-top,.coverage,.coverage-note,.explain) h2 {
@@ -653,20 +652,15 @@ em, i {
     color: var(--anchor-navy);
   }
   body main .directory-group > h2 { border-bottom-color: var(--seal-burgundy); }
-  body main .directory-list a {
-    font-size: 1.0625rem;
-    color: var(--mid-blue);
-  }
-  body main .directory-list a:is(:focus,:hover) {
-    color: var(--deep-navy);
-  }
-  body main :is(.requirement-list,.rating-grid,.care-grid,.lint-care,.compare-heading,.teaching,.instrument,.benefit-grid,.progression,.trade-preview,.teaching-example,.extra-grid) h3 {
+  /* Directory lists retain the reference stylesheet's #215d7b blue. */
+  body main .directory-list a { font-size: 1.0625rem; }
+  body main :is(.requirement-list,.rating-grid,.compare-heading,.teaching,.instrument,.trade-preview,.teaching-example,.extra-grid) h3 {
     font-size: 1.375rem;
     line-height: 1.3;
   }
   body main.industry .field-groups h2 { font-size: 1.18rem; color: var(--seal-burgundy); }
   body main :is(.field-groups,.rough .stages) h3 { color: var(--seal-burgundy); }
-  body main :is(.topic-group,.test-step,.method-details,.audio-disclosure) > summary,
+  body main :is(.test-step,.method-details,.audio-disclosure):not(.membership-hero .audio-disclosure) > summary,
   body main .test-step h3,
   body main.industry details:not(.field-save):not(#pm-form) > summary {
     font-size: 1.0625rem;
@@ -680,7 +674,7 @@ em, i {
   body main .caption:not(.section--navy .caption):not(.comparison .caption) {
     font-size: .875rem;
     line-height: 1.55;
-    color: var(--slate);
+    /* Preserve the reference page's established caption color. */
   }
   body main :is(.fastener-intro,.method-figure,.hero-figure,.print-preview) figcaption,
   body.learning-page main:not(.industry) figure figcaption,
@@ -698,15 +692,14 @@ em, i {
     line-height: 1.3;
     color: var(--anchor-navy);
   }
-  /* Navigation tabs, search controls and specialty callouts retain their
-     purposeful contrast; match regular prose links and CTA type. */
-  body main :is(.resource-list,.directory-list) a:not(.btn):not(.section--navy a) {
-    color: var(--mid-blue);
+  /* Restore the original development template's anchor-navy resource links.
+     Ordinary inline text links, directory links and button sizes retain their original roles. */
+  body main .resource-list a:not(.btn):not(.section--navy a) {
+    color: var(--anchor-navy);
   }
-  body main :is(.resource-list,.directory-list) a:not(.btn):not(.section--navy a):is(:focus,:hover) {
+  body main .resource-list a:not(.btn):not(.section--navy a):is(:focus,:hover) {
     color: var(--deep-navy);
   }
-  body main .btn { font-size: .9375rem; }
   /* Discrete data labels and narrow responsive tables remain compact. */
   body main :is(.teaching-example,.material,.instrument,.teaching,.compare-card,.extra-grid,.pro-tools) p {
     font-size: 1rem;

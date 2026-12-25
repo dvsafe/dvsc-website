@@ -12,7 +12,7 @@ The homepage is `public/index.html`, with an identical `public/home.html` compat
 
 - `public/shared/header.js`: navigation, search and shared page behavior. It derives the active host from its own script URL. Preserve that behavior when editing links.
 - `public/shared/search-index.js`: resource search records. Refresh DVSC search runs on main pushes and checks the index, including firefighter and assessment queries. It updates changed HTML pages, keeps curated keywords and titles, and adds new public pages with a main heading. For local changes run `python3 scripts/refresh-search.py public/topic/index.html` with each changed path, including deleted paths. Review intentional title changes, aliases and curated search terms separately.
-- Shared styles and per-page styles preserve approved template variations. Do not consolidate similar files without checking their behavior.
+- Shared styles and per-page styles preserve the approved original DVSC visual identity. Follow the [governing visual standard in AGENTS.md](AGENTS.md#governing-visual-standard--december-25-2026) and compare against the preserved older development templates and Brand Board. Anchor Navy is `#003556`; Source Serif 4 and Public Sans are the approved font families. Do not flatten the original page-role hierarchy or replace approved colors with generic gray/black.
 - Keep breadcrumb ancestors linked, the current short label red, and the approved footer and PDF alternatives intact.
 - `public/locator/`: locator UI, validated feed logic, U.S. coordinates, Canadian postal shards and the last-good listing snapshot.
 - `public/_headers`: PDF response headers and locator snapshot cache policy.
