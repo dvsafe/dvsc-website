@@ -3,7 +3,7 @@
 (() => {
   const id = 'G-RND5G9K80B';
   const path = location.pathname.replace(/(?:index\.html)?\/?$/, '').replace(/\/$/, '');
-  const standalone = ['/appliance-industry/checklist','/dryer-vent-professionals/checklist','/firefighters/checklist','/home-inspectors/checklist','/manufacturers/checklist'].includes(path);
+  const standalone = ['/dryer-vent-professionals/checklist','/firefighters/checklist','/home-inspectors/checklist','/manufacturers/checklist'].includes(path);
   const page = location.origin + path + '/';
   if (standalone && !window.gtag) {
     window.dataLayer = window.dataLayer || [];
@@ -77,7 +77,6 @@
     return;
   }
   const pdfs = new Set([
-    '/directory-assets/Dryer_Service_Call_Checklist.pdf',
     '/directory-assets/Dryer_Vent_Service_Checklist.pdf',
     '/directory-assets/Fire_Prevention_Clothes_Dryer_Checklist.pdf',
     '/directory-assets/Home_Inspectors_Dryer_Vent_Checklist.pdf',
