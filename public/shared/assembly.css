@@ -8,3 +8,6 @@
 .home-podcast{padding:0 0 40px}.home-audio{border-top:1px solid var(--stone);border-bottom:1px solid var(--stone)}.home-audio summary{cursor:pointer;color:var(--anchor-navy);font-size:1.125rem;font-weight:600;line-height:1.55;padding:20px 8px;min-height:48px}.home-audio summary span{display:block;margin-top:4px;font-size:1rem;font-weight:400;color:var(--slate)}.home-audio summary:focus-visible{outline:3px solid var(--seal-burgundy);outline-offset:3px}.home-audio-content{padding:0 8px 12px;min-width:0}.home-audio-content iframe{max-width:100%}.home-audio-content p{font-size:1rem;line-height:1.8;margin:12px 0}.home-audio-content a{display:inline-block;padding:4px 0}.home-audio-content span{padding:0 8px}
 
 body .site-footer .home-audio{margin-top:28px;border-top:1px solid #ffffff40;padding-top:16px;color:#fff}body .site-footer .home-audio summary{cursor:pointer;font-size:16px;color:#fff;line-height:1.6}body .site-footer .home-audio summary span{display:block;color:#dae4eb;font-size:14px;margin-left:20px}body .site-footer .home-audio-content{padding-top:16px}body .site-footer .home-audio-content p{max-width:none;font-size:14px}body .site-footer .home-audio iframe{max-width:100%;border-radius:4px}
+
+/* Keep keyboard focus visible on Todd’s original navy membership band. */
+.section--navy a:focus-visible{outline-color:#fff}
