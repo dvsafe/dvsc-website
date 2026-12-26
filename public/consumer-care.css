@@ -1,0 +1,25 @@
+.care-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,360px);align-items:center;gap:var(--s-6)}
+.care-pair figure{margin:0 auto;max-width:360px}
+.care-pair img{display:block;max-width:100%;height:auto;border-radius:4px}
+.care-pair figcaption{margin-top:var(--s-1);font-size:14px;color:var(--slate)}
+.care-questions{max-width:900px}
+.care-questions details[open] summary{background:var(--mist);margin-bottom:var(--s-2)}
+#main .btn{white-space:normal;text-align:center}
+#main .section--navy .btn{border-color:white;color:white}
+#main .section--navy .btn:hover{color:var(--anchor-navy);background:white}
+#main .section--navy .btn:focus-visible{outline:3px solid white;outline-offset:4px}
+@media(max-width:800px){.care-pair{grid-template-columns:minmax(0,1fr);gap:var(--s-4)}}
+@media screen{
+ #checklist{--line:var(--stone);max-width:var(--max);border-top:1px solid var(--stone)}
+ #checklist .pm-intro,#checklist .checks p,#guidance p,#next-step{color:#1A2A35}
+ #checklist h2,#checklist .pm-row,#checklist .pm-meta input,#checklist legend{color:var(--anchor-navy)}
+ #checklist .pm-meta input{font-family:var(--font-sans)}
+ #checklist .pm-options label:not(:has(:checked)),#checklist fieldset label:not(:has(:checked)),#checklist .pm-row:not(:has(:checked)) b{background:var(--mist)}
+ #pm-tools .btn--primary,#pm-print{background:var(--anchor-navy);border-color:var(--anchor-navy);color:white;font-size:15px}
+ #pm-tools .btn--primary:hover,#pm-print:hover,#pm-next:hover{background:var(--deep-navy)}
+ #pm-tools .btn--primary{padding:12px 22px}
+ #checklist .checks h3{border-color:var(--seal-burgundy)}
+ #next-step{padding-block:var(--s-3)}
+ #next-step h3{margin-bottom:var(--s-1)}
+}
+@media print{#next-step{break-inside:avoid}#next-step ul{margin:3pt 0;padding-left:16pt}#next-step a{display:none}#next-step:after{content:"Find a dryer vent professional at DVSafe.org/find-a-professional"}}
