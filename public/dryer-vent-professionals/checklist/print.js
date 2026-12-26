@@ -60,7 +60,7 @@ function preview() {
     +field(y ? [m,d,y].join('/') : '',447,186,128)
     +field(form.querySelectorAll('.reading input')[0].value,384,663,40)+field(form.querySelectorAll('.reading input')[1].value,484,663,40);
   ink += '0.02 0.18 0.26 rg\n';
-  const rows = [259.75, 283.25, 306.75, 350.25, 373.75, 397.25, 420.75, 444.25, 467.75, 491.25, 514.75, 545.0, 595.25, 625.5];
+  const rows = [256.5, 277.5, 316.5, 337.5, 358.5, 397.5, 418.5, 439.5, 460.5, 481.5, 502.5, 523.5, 551.75, 598.0, 626.25];
   items.forEach((item,i) => {
     const j = [...item.querySelectorAll('input')].findIndex(box=>box.checked);
     if (j>=0) ink += [394.0, 451.0, 508.0, 555.0][j]+' '+(792-rows[i]-3.5)+' 7 7 re f\n';
