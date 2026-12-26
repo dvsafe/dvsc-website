@@ -13,12 +13,15 @@
     if (result.hidden) return
     const answers = rows.map(row => row.querySelector(':checked').value)
     const tips = []
-    if (answers.slice(4).includes('1')) tips.push('Stop using the dryer until a professional checks the vent and corrects any damage or blockage.')
+    if (answers.slice(4).includes('1')) tips.push('Turn off the dryer. Correct any blockage or damage before using it again.')
+    if (answers[4] === '1') tips.push('Straighten any kink you can safely reach without moving the dryer. Replace a crushed or torn duct.')
+    if (answers[5] === '1') tips.push('If you can safely reach the outside vent from the ground, clear lint and remove any screen. Keep the flap in place and check that it moves freely.')
+    if (answers.slice(4).includes('1')) tips.push('If you can’t safely reach or fix the problem, call a dryer vent professional.')
     if (answers[0] === '1') tips.push('Check the washer’s spin cycle. Clothes that are still soaking wet take longer to dry.')
     if (answers[1] === '1') tips.push('Split the load so the clothes can tumble freely.')
     if (answers[2] === '1') tips.push('Clean and reinstall the lint screen before using the dryer.')
     if (answers[3] === '1') tips.push('Check the cycle setting. If the dryer stays cold on a heated cycle, arrange appliance service.')
-    if (answers.includes('2')) tips.push('Tell your technician which checks you couldn’t verify.')
+    if (answers.includes('2')) tips.push('Leave hard-to-reach areas to a professional. An unchecked item may still be causing the problem.')
     if (!tips.length) tips.push('These checks can’t rule out a hidden blockage. If drying still takes too long, ask a professional to test airflow.')
     result.querySelector('ul').replaceChildren(...tips.map(tip => {
       const item = document.createElement('li')
@@ -29,6 +32,7 @@
   function refresh() {
     const count = rows.filter(row => row.querySelector(':checked')).length
     advice(count)
+    updateReport()
     bar.querySelector('progress').value = count
     bar.querySelector('output').textContent = count + ' of 6 recorded'
     next.textContent = count < 6 ? 'Next check' : checklist.querySelector('[name=fuel]:checked') ? 'Go to print' : 'Dryer type'
@@ -70,13 +74,42 @@
     target.focus({preventScroll:true})
     ;(row || target.closest('fieldset') || print).scrollIntoView({block:'center'})
   }
+  // Keep the report available throughout print preview, even after Safari fires afterprint.
+  const report = document.createElement('section')
+  report.id = 'dryer-report'
+  document.body.append(report)
+  function updateReport() {
+    report.replaceChildren()
+    function add(tag, text, parent = report) {
+      const node = document.createElement(tag)
+      node.textContent = text
+      parent.append(node)
+      return node
+    }
+    function answer(group) {
+      return group.querySelector(':checked')?.closest('label').textContent.trim() || 'Not answered'
+    }
+    add('b', 'Dryer Vent Safety Council™')
+    add('h2', 'Long Drying Times Troubleshooting Checklist')
+    add('p', 'Dryer type: ' + answer(choices[0].closest('fieldset')))
+    const table = add('table', '')
+    rows.forEach((row, index) => {
+      const tr = table.insertRow()
+      add('th', (index + 1) + '. ' + row.querySelector('div span').textContent, tr).scope = 'row'
+      add('td', answer(row), tr)
+    })
+    add('p', checklist.querySelector('.pm-stop').textContent + ' ' + checklist.querySelector('.warning').textContent).className = 'safety'
+    if (!find('next-step').hidden) {
+      add('h3', 'What to do next')
+      report.append(find('next-step').querySelector('ul').cloneNode(true))
+    }
+    add('b', 'DVSafe.org/find-a-professional')
+    document.body.classList.toggle('print-checklist', form.open)
+  }
+  form.addEventListener('toggle', updateReport)
+  window.addEventListener('beforeprint', updateReport)
   print.onclick = () => {
-    const y = window.scrollY
-    document.body.classList.add('pm-printing')
-    window.addEventListener('afterprint', () => {
-      document.body.classList.remove('pm-printing')
-      requestAnimationFrame(() => window.scrollTo(0,y))
-    }, {once:true})
+    refresh()
     window.print()
   }
   refresh()

@@ -17,8 +17,6 @@
  #next-step{padding-block:var(--s-3)}
  #next-step h3{margin-bottom:var(--s-1)}
 }
-@media print{#next-step{break-inside:avoid}#next-step ul{margin:3pt 0;padding-left:16pt}#next-step a{display:none}#next-step:after{content:"Find a dryer vent professional at DVSafe.org/find-a-professional"}}
-
 #comparison strong,#checklist .warning strong{color:var(--seal-burgundy);font-weight:700}
 .care-inspect,.care-roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-4)}
 .care-inspect p,.care-roles p{margin:0}
@@ -32,3 +30,21 @@
 .care-browse{padding-block:var(--s-4)}
 .care-back .end-link{margin:0;padding-block:var(--s-3);border:0}
 @media(max-width:800px){.care-inspect,.care-roles,.care-tools .tool-grid{grid-template-columns:1fr;gap:var(--s-2)}}
+
+#dryer-report{display:none}
+@media print{
+ @page{size:auto;margin:.5in}
+ body.print-checklist{display:block!important;margin:0!important;padding:0!important;background:white!important;min-height:0!important}
+ body.print-checklist>:not(#dryer-report),body.print-checklist::before,body.print-checklist::after{display:none!important}
+ body.print-checklist>#dryer-report{display:block!important;margin:0;padding:0;color:#1a2a35;font:11pt/1.3 "Public Sans",sans-serif}
+ #dryer-report :is(b,h2,h3,td){color:#003556;font-weight:600}
+ #dryer-report :is(h2,h3){font:600 18pt/1.2 "Source Serif 4",serif;margin:7pt 0}
+ #dryer-report h3{font-size:15pt}
+ #dryer-report table{width:100%;border-collapse:collapse;margin:10pt 0}
+ #dryer-report :is(th,td){text-align:left;padding:7pt 4pt;border-block:1pt solid #d6dce2}
+ #dryer-report th{font-weight:400}
+ #dryer-report td{width:82pt;text-align:right}
+ #dryer-report :is(p,li,ul,th,td){font-size:11pt;line-height:1.3;margin:4pt 0}
+ #dryer-report ul{padding-left:16pt;margin-bottom:10pt}
+ #dryer-report .safety{color:#8a2024;border-left:3pt solid currentColor;padding-left:8pt;margin:12pt 0}
+}
