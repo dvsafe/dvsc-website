@@ -1,19 +1,14 @@
 .care-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,360px);align-items:center;gap:var(--s-6)}
 .care-pair figure{margin:0 auto;max-width:360px}
 .care-pair img{display:block;max-width:100%;height:auto;border-radius:4px}
-.care-pair figcaption{margin-top:var(--s-1);font-size:14px;color:var(--slate)}
 .care-questions{max-width:900px}
 .care-questions details[open] summary{background:var(--mist);margin-bottom:var(--s-2)}
 #main .btn{white-space:normal;text-align:center}
-#main .section--navy .btn{border-color:white;color:white}
-#main .section--navy .btn:hover{color:var(--anchor-navy);background:white}
-#main .section--navy .btn:focus-visible{outline:3px solid white;outline-offset:4px}
 @media(max-width:800px){.care-pair{grid-template-columns:minmax(0,1fr);gap:var(--s-4)}}
 @media screen{
  #checklist{--line:var(--stone);max-width:var(--max);border-top:1px solid var(--stone)}
  #checklist .pm-intro,#checklist .checks p,#guidance p,#next-step{color:#1A2A35}
- #checklist h2,#checklist .pm-row,#checklist .pm-meta input,#checklist legend{color:var(--anchor-navy)}
- #checklist .pm-meta input{font-family:var(--font-sans)}
+ #checklist h2,#checklist .pm-row,#checklist legend{color:var(--anchor-navy)}
  #checklist .pm-options label:not(:has(:checked)),#checklist fieldset label:not(:has(:checked)),#checklist .pm-row:not(:has(:checked)) b{background:var(--mist)}
  #pm-tools .btn--primary,#pm-print{background:var(--anchor-navy);border-color:var(--anchor-navy);color:white;font-size:15px}
  #pm-tools .btn--primary:hover,#pm-print:hover,#pm-next:hover{background:var(--deep-navy)}
@@ -23,3 +18,17 @@
  #next-step h3{margin-bottom:var(--s-1)}
 }
 @media print{#next-step{break-inside:avoid}#next-step ul{margin:3pt 0;padding-left:16pt}#next-step a{display:none}#next-step:after{content:"Find a dryer vent professional at DVSafe.org/find-a-professional"}}
+
+#comparison strong,#checklist .warning strong{color:var(--seal-burgundy);font-weight:700}
+.care-inspect,.care-roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-4)}
+.care-inspect p,.care-roles p{margin:0}
+.care-tools,.care-sources{padding-block:var(--s-4)}
+.care-tools .tool-grid{padding:0;border:0;margin:0}
+.care-tools article,.care-roles article{border-top:3px solid var(--seal-burgundy);padding-top:var(--s-2)}
+.care-tools h3,.care-roles h3{margin:0 0 var(--s-1)}
+.care-tools .text-link{margin:0;display:inline-block}
+.care-roles{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:var(--s-3)}
+.care-roles article{background:var(--paper);padding:var(--s-3)}
+.care-browse{padding-block:var(--s-4)}
+.care-back .end-link{margin:0;padding-block:var(--s-3);border:0}
+@media(max-width:800px){.care-inspect,.care-roles,.care-tools .tool-grid{grid-template-columns:1fr;gap:var(--s-2)}}

@@ -18,7 +18,7 @@
     if (answers[1] === '1') tips.push('Split the load so the clothes can tumble freely.')
     if (answers[2] === '1') tips.push('Clean and reinstall the lint screen before using the dryer.')
     if (answers[3] === '1') tips.push('Check the cycle setting. If the dryer stays cold on a heated cycle, arrange appliance service.')
-    if (answers.includes('2')) tips.push('Tell your technician or property manager which checks you couldn’t verify.')
+    if (answers.includes('2')) tips.push('Tell your technician which checks you couldn’t verify.')
     if (!tips.length) tips.push('These checks can’t rule out a hidden blockage. If drying still takes too long, ask a professional to test airflow.')
     result.querySelector('ul').replaceChildren(...tips.map(tip => {
       const item = document.createElement('li')
@@ -70,12 +70,7 @@
     target.focus({preventScroll:true})
     ;(row || target.closest('fieldset') || print).scrollIntoView({block:'center'})
   }
-  const address = find('pm-address')
-  const printAddress = () => { find('pm-print-address').textContent = address.value }
-  address.addEventListener('input',printAddress)
-  window.addEventListener('beforeprint',printAddress)
   print.onclick = () => {
-    printAddress()
     const y = window.scrollY
     document.body.classList.add('pm-printing')
     window.addEventListener('afterprint', () => {
@@ -88,9 +83,8 @@
   const reset = find('clear-checks')
   reset.hidden = false
   reset.onclick = () => {
-    if ((checklist.querySelector(':checked') || [...checklist.querySelectorAll('.pm-meta input')].some(el=>el.value)) && !confirm('Clear all checklist entries?')) return
+    if ((checklist.querySelector(':checked')) && !confirm('Clear all checklist entries?')) return
     checklist.querySelectorAll('input').forEach(input => {if(input.type==='radio') input.checked=false; else input.value=''})
-    printAddress()
     refresh()
     checklist.querySelector('h2').tabIndex=-1
     checklist.querySelector('h2').focus()
