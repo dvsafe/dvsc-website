@@ -11471,7 +11471,7 @@ const LOCAL_DATA={
   },
   "NH": {
     "summary": "Start with the city or town where the property is located. New Hampshire law assigns building-code enforcement to the appointed local enforcement agency; where no local agency or qualified third-party arrangement exists, the State Fire Marshal may act upon the municipality\u2019s written request. The state community resources below help identify the municipality, not a property-specific enforcing authority.",
-    "coverageLabel": "Official municipal identification and enforcement guidance",
+    "coverageLabel": "Official municipal identification and enforcement guidance and selected reviewed office",
     "sources": [
       {
         "label": "Find municipalities, counties and regions",
@@ -11487,7 +11487,21 @@ const LOCAL_DATA={
       }
     ],
     "counties": [],
-    "municipalities": [],
+    "municipalities": [
+      {
+        "id": "nh-nashua",
+        "name": "Nashua",
+        "routeLevel": "reviewed",
+        "summary": "Nashua\u2019s Department of Building Safety publishes permit and transition guidance. Its notice identifies a grace period through December 31, 2026; confirm the code edition for a Nashua project with the department. For other municipalities, use the state and local authority directories.",
+        "links": [
+          {
+            "label": "Nashua Department of Building Safety and transition guidance",
+            "url": "https://nashuanh.gov/275/Building-Safety-Department",
+            "type": "Official local building department"
+          }
+        ]
+      }
+    ],
     "publicLimit": "Municipal identification resources are not a verified directory of every building official. Confirm the local office and any contracted enforcement arrangement.",
     "coverageType": "government-directory"
   },
@@ -11524,15 +11538,48 @@ const LOCAL_DATA={
       {
         "label": "Search filed local laws",
         "url": "https://dos.ny.gov/local-laws"
-      },
-      {
-        "label": "New York City Department of Buildings",
-        "url": "https://www.nyc.gov/site/buildings/index.page"
       }
     ],
     "counties": [],
-    "municipalities": [],
-    "publicLimit": "The county directory is a geographic starting point, not proof that the county enforces a property\u2019s code. Confirm municipal boundaries and shared-service arrangements.",
+    "municipalities": [
+      {
+        "id": "ny-new-york-city",
+        "name": "New York City",
+        "postalNames": [
+          "New York",
+          "Manhattan",
+          "Brooklyn",
+          "Bronx",
+          "Queens",
+          "Staten Island"
+        ],
+        "routeLevel": "reviewed",
+        "summary": "For property within New York City\u2019s five boroughs, use the City\u2019s construction codes and Department of Buildings rather than the New York State building code route. NYC Mechanical Code Chapter 5 includes MC 504, Clothes Dryer Exhaust. Confirm the property address, edition and amendments. A postal place name alone is not a jurisdiction determination.",
+        "links": [
+          {
+            "label": "New York City \u00b7 Separate construction codes",
+            "url": "https://www.nyc.gov/site/buildings/codes/codes.page",
+            "type": "Official city code resource"
+          },
+          {
+            "label": "NYC \u00b7 Mechanical Code Chapter 5, find MC 504",
+            "url": "https://www.nyc.gov/assets/buildings/apps/pdf_viewer/viewer.html?file=2022MC_Chapter5_ExhaustWB.pdf&section=conscode_2022",
+            "type": "Official government code resource"
+          },
+          {
+            "label": "NYC \u00b7 Construction codes and updates",
+            "url": "https://www.nyc.gov/site/buildings/codes/2022-construction-codes.page",
+            "type": "Official government code resource"
+          },
+          {
+            "label": "New York City Department of Buildings",
+            "url": "https://www.nyc.gov/site/buildings/index.page",
+            "type": "Official local building department"
+          }
+        ]
+      }
+    ],
+    "publicLimit": "The county directory is a geographic starting point, not proof that the county enforces a property\u2019s code. Confirm municipal boundaries and shared-service arrangements. New York City resources are available only through the named municipality; other places use the statewide directories.",
     "coverageType": "agency-guidance"
   },
   "MD": {
@@ -11919,7 +11966,7 @@ const LOCAL_DATA={
   },
   "KS": {
     "coverageType": "government-directory",
-    "coverageLabel": "Official county and city contact gateway",
+    "coverageLabel": "Official county and city contact gateway and a selected county resource",
     "summary": "Kansas.gov provides county websites and a City List link. Identify the city or county responsible for the property and request its current building and mechanical requirements.",
     "sources": [
       {
@@ -11931,9 +11978,25 @@ const LOCAL_DATA={
         "url": "https://admin.ks.gov/offices/facilities-property-management/design-construction--compliance"
       }
     ],
-    "counties": [],
+    "counties": [
+      {
+        "id": "ks-johnson-county",
+        "name": "Johnson County",
+        "summary": "The county building-code division serves unincorporated Johnson County. Cities within the county may have separate adopted codes and permit offices.",
+        "links": [
+          {
+            "label": "Johnson County Code of Regulations for Building and Construction",
+            "url": "https://www.jocogov.org/department/building-codes/code-regulation-building-and-construction"
+          },
+          {
+            "label": "Johnson County Building Codes division",
+            "url": "https://www.jocogov.org/department/building-codes"
+          }
+        ]
+      }
+    ],
     "municipalities": [],
-    "publicLimit": "These are contact and guidance resources, not an exhaustive code-enforcement directory. County geography does not establish authority inside a city."
+    "publicLimit": "These are contact and guidance resources, not an exhaustive code-enforcement directory. County geography does not establish authority inside a city. The listed county is a selected reviewed resource, not a statewide default. Use the official directory for other locations."
   },
   "MI": {
     "coverageType": "building-directory",
@@ -13710,16 +13773,32 @@ const LOCAL_DATA={
   },
   "CO": {
     "summary": "Colorado\u2019s Department of Local Affairs maintains a searchable Local Government Information System with county and municipal contact information. Use it to identify the local government, then ask for the building department serving the property.",
-    "coverageLabel": "Official local-government contact portal",
+    "coverageLabel": "Official local-government contact portal and a selected county resource",
     "sources": [
       {
         "label": "DOLA Local Government Information System",
         "url": "https://dola.colorado.gov/dlg_lgis_ui_pu/"
       }
     ],
-    "counties": [],
+    "counties": [
+      {
+        "id": "co-jefferson-county",
+        "name": "Jefferson County",
+        "summary": "This county code source is for unincorporated Jefferson County. Incorporated cities and fire districts can have separate responsibilities; confirm the address.",
+        "links": [
+          {
+            "label": "Jefferson County adopted building codes",
+            "url": "https://www.jeffco.us/2055/Adopted-Building-Codes"
+          },
+          {
+            "label": "Jefferson County Building Safety",
+            "url": "https://www.jeffco.us/785/Building-Safety"
+          }
+        ]
+      }
+    ],
     "municipalities": [],
-    "publicLimit": "This is a general government directory, not a building-authority inventory. The portal may require acceptance of its terms and a human-verification check.",
+    "publicLimit": "This is a general government directory, not a building-authority inventory. The portal may require acceptance of its terms and a human-verification check. The listed county is a selected reviewed resource, not a statewide default. Use the official directory for other locations.",
     "coverageType": "government-directory"
   },
   "ID": {
@@ -13742,7 +13821,7 @@ const LOCAL_DATA={
   },
   "NV": {
     "summary": "The Governor\u2019s Office of Energy publishes links to Nevada city and county building departments. Use the listed department for the property and the Legislature\u2019s broader government directory when an office is not listed.",
-    "coverageLabel": "Official local building-department directory",
+    "coverageLabel": "Official local building-department directory and a selected county resource",
     "sources": [
       {
         "label": "Nevada local building departments",
@@ -13753,9 +13832,25 @@ const LOCAL_DATA={
         "url": "https://www.leg.state.nv.us/Division/Research/Content/items/directory-of-state-and-local-government/"
       }
     ],
-    "counties": [],
+    "counties": [
+      {
+        "id": "nv-washoe-county",
+        "name": "Washoe County",
+        "summary": "Use the county building-code resources for unincorporated Washoe County, not automatically for Reno, Sparks or other incorporated cities. Confirm the property jurisdiction.",
+        "links": [
+          {
+            "label": "Washoe County adopted building codes",
+            "url": "https://www.washoecounty.gov/building/getting_started/building_codes.php"
+          },
+          {
+            "label": "Washoe County Building Program",
+            "url": "https://www.washoecounty.gov/building/"
+          }
+        ]
+      }
+    ],
     "municipalities": [],
-    "publicLimit": "The building-department list is not a certified inventory of every enforcing authority; confirm boundaries, current contacts and adopted amendments.",
+    "publicLimit": "The building-department list is not a certified inventory of every enforcing authority; confirm boundaries, current contacts and adopted amendments. The listed county is a selected reviewed resource, not a statewide default. Use the official directory for other locations.",
     "coverageType": "building-directory"
   },
   "NM": {

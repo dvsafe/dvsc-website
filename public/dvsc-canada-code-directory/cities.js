@@ -4,7 +4,7 @@ const CITIES={
     "province": "BC",
     "url": "https://vancouver.ca/your-government/vancouver-building-bylaw.aspx",
     "label": "Vancouver Building By-law and permit guidance",
-    "note": "For properties within the City of Vancouver, use its own Building By-law, based on the BC code with Vancouver-specific provisions. The 2025 by-law generally took effect September 15, 2025; check project transition provisions. This route does not cover every municipality in Metro Vancouver."
+    "note": "For properties within the City of Vancouver, use its own Building By-law, based on the BC code with Vancouver-specific provisions. The 2025 Building By-law 14343 generally took effect September 15, 2025. The City page provides code volumes, errata and transition provisions; confirm the applicable edition for the project. This route does not cover every municipality in Metro Vancouver."
   },
   "surrey": {
     "name": "Surrey",

@@ -81,29 +81,24 @@ const JURISDICTIONS={
   },
   "BC": {
     "name": "British Columbia",
-    "edition": "BC Building Code 2024 · Vancouver exception",
+    "edition": "BC Building Code 2024 \u00b7 Vancouver exception",
     "note": "Generally effective March 8, 2024 and based mainly on NBC 2020. Use the provincial code with its revisions and bulletins. The province warns its downloadable PDF does not include all later updates. Vancouver uses its own building by-law.",
-    "authority": "Contact the local authority having jurisdiction for project-specific interpretation. Use Vancouver’s separate code route for property in the City of Vancouver.",
+    "authority": "Contact the local authority having jurisdiction for project-specific interpretation. Use Vancouver\u2019s separate code route for property in the City of Vancouver.",
     "links": [
       {
-        "label": "British Columbia · Building Code 2024 and updates",
+        "label": "British Columbia \u00b7 Building Code 2024 and updates",
         "url": "https://www2.gov.bc.ca/gov/content/industry/construction-industry/building-codes-standards/bc-codes/2024-bc-codes",
         "type": "Official government source"
       },
       {
-        "label": "British Columbia · Code questions and local authority",
+        "label": "British Columbia \u00b7 Code questions and local authority",
         "url": "https://www2.gov.bc.ca/gov/content/industry/construction-industry/building-codes-standards/bc-codes/building-code-resources",
-        "type": "Official government source"
-      },
-      {
-        "label": "Vancouver · Separate Building By-law",
-        "url": "https://vancouver.ca/your-government/vancouver-building-bylaw.aspx",
         "type": "Official government source"
       }
     ],
     "localLinks": [],
-    "guidance": "BCBC 2024 Article 9.32.1.3 is ‘Venting of Laundry-Drying Equipment’. Section 9.32 covers residential ventilation within its stated scope; other mechanical systems may require Part 6.",
-    "extra": "2025 Vancouver Building By-law 14343 generally effective September 15, 2025. The city page provides both code volumes, errata, transition guidance and older editions. Do not treat BC provincial rules alone as the Vancouver route.",
+    "guidance": "BCBC 2024 Article 9.32.1.3 is \u2018Venting of Laundry-Drying Equipment\u2019. Section 9.32 covers residential ventilation within its stated scope; other mechanical systems may require Part 6.",
+    "extra": "The City of Vancouver has its own building by-law. Select Vancouver below only for property within the City of Vancouver; other municipalities use their applicable provincial and local requirements.",
     "region": "Pacific",
     "checked": "November 6, 2026"
   },
@@ -252,7 +247,7 @@ const JURISDICTIONS={
     "name": "Yukon",
     "edition": "National Building Code 2020 with Yukon requirements",
     "note": "Yukon currently enforces the 2020 National Building Code, adopted April 1, 2023. The government has deferred adoption of the 2025 edition to June 22, 2027. Check Yukon requirements and the project-specific permit conditions.",
-    "authority": "The Government of Yukon issues building permits outside Whitehorse city limits. Within Whitehorse, start with the City’s building department and municipal requirements.",
+    "authority": "The Government of Yukon issues building permits outside Whitehorse city limits. Within Whitehorse, start with the City\u2019s building department and municipal requirements.",
     "links": [
       {
         "label": "Yukon code adoption and territorial updates",
@@ -263,11 +258,6 @@ const JURISDICTIONS={
         "label": "Yukon building permits and code interpretation",
         "url": "https://yukon.ca/en/apply-building-permit",
         "type": "Official territorial building authority"
-      },
-      {
-        "label": "Whitehorse building permits and code resources",
-        "url": "https://www.whitehorse.ca/business-in-whitehorse/zoning/new-builds-renovations/permits-information/",
-        "type": "Official municipal authority"
       }
     ],
     "localLinks": [],

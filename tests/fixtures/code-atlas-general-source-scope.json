@@ -1,0 +1,420 @@
+{
+  "US": {
+    "AK": [
+      "https://dps.alaska.gov/fire/plan-review/",
+      "https://dps.alaska.gov/fire/plan-review/",
+      "https://dps.alaska.gov/wp-content/uploads/2026/05/13-AAC-50-to-13-AAC-55-Fire-Prevention_effective-10-28-2022.pdf"
+    ],
+    "AL": [
+      "https://alison.legislature.state.al.us/code-of-alabama?section=34-14A-12.1",
+      "https://dcm.alabama.gov/bldg_code.aspx",
+      "https://dcm.alabama.gov/bldg_code.aspx",
+      "https://hblb.alabama.gov/administrative-rules-and-regulations/",
+      "https://www.atlasalabama.gov/directory-county/",
+      "https://www.atlasalabama.gov/directory-municipality/"
+    ],
+    "AR": [
+      "https://codes-conv.iccsafe.org/content/ARFPCVIIIR2021P1",
+      "https://codes.iccsafe.org/content/ARFPCVIF2021P1/state-of-arkansas-arkansas-fire-prevention-code-rules-2021-edition",
+      "https://labor.arkansas.gov/labor/code-enforcement/hvac-r/",
+      "https://sos.arkansas.gov/elections/elected-officials/",
+      "https://www.arcounties.org/counties/",
+      "https://www.armunileague.org/member-directory/"
+    ],
+    "AZ": [
+      "https://liquor.az.gov/arizona-citycountytribaltown-information",
+      "https://www.azleg.gov/ars/11/00861.htm",
+      "https://www.azleg.gov/ars/9/00802.htm"
+    ],
+    "CA": [
+      "https://www.cab.ca.gov/resrcs/build_dep/",
+      "https://www.dgs.ca.gov/BSC/Codes",
+      "https://www.dgs.ca.gov/BSC/Resources/Page-Content/Building-Standards-Commission-Resources-List-Folder/Frequently-Asked-Questions",
+      "https://www.hcd.ca.gov/building-standards/shl/approved-building-standards"
+    ],
+    "CO": [
+      "https://content.govdelivery.com/bulletins/gd/CODOLA-421cb72?wgt_ref=CODOLA_WIDGET_26",
+      "https://dola.colorado.gov/dlg_lgis_ui_pu/",
+      "https://osa.colorado.gov/state-buildings/building-codes"
+    ],
+    "CT": [
+      "https://portal.ct.gov/DAS/Office-of-State-Building-Inspector/Building-and-Fire-Code-Adoption-Process",
+      "https://portal.ct.gov/das/-/media/das/oedm/bo-list/bolist.pdf?hash=F0B8841D3A70D9B504FAA5BC9996435C&rev=9020959686b442d39054f909360fec68",
+      "https://portal.ct.gov/das/oedm/list-of-local-building-officials",
+      "https://portal.ct.gov/en/das/office-of-state-building-inspector/connecticut-state-building-code/regulations"
+    ],
+    "DC": [
+      "https://dob.dc.gov/page/2017-dc-construction-codes-0",
+      "https://dob.dc.gov/page/dc-construction-codes",
+      "https://dob.dc.gov/page/get-permit",
+      "https://dob.dc.gov/page/homeowners-center",
+      "https://inspections.dob.dc.gov/"
+    ],
+    "DE": [
+      "https://archive.regulations.delaware.gov/register/march2025/final/28%20DE%20Reg%20679%2003-01-25.htm",
+      "https://delaware.gov/guides/municipalities/",
+      "https://regulations.delaware.gov/AdminCode/title24/1800.shtml",
+      "https://www.delcode.delaware.gov/title24/c018/sc01/index.html",
+      "https://www.delcode.delaware.gov/title24/c018/sc01/index.html"
+    ],
+    "FL": [
+      "https://dos.fl.gov/library-archives/research/florida-information/government/local-resources/citycounty-list/",
+      "https://dos.fl.gov/library-archives/research/florida-information/government/local-resources/fl-counties/",
+      "https://floridabuilding.org/bc/bc_srch.aspx",
+      "https://floridabuilding.org/c/default.aspx?menu=Building_Codes"
+    ],
+    "GA": [
+      "https://dca.georgia.gov/community-assistance/construction-codes",
+      "https://dca.georgia.gov/community-assistance/construction-codes/current-state-minimum-codes-construction",
+      "https://dca.georgia.gov/community-assistance/coordinated-planning/local-government-contact-database",
+      "https://dca.georgia.gov/community-assistance/government-authority-reporting/research-and-surveys/research-and-surveys",
+      "https://dca.georgia.gov/document/document/imc-2026-amendment-packet-2024-editionpdf/download",
+      "https://dca.georgia.gov/document/document/irc-2026-amendment-packet-2024-edition/download",
+      "https://rules.sos.ga.gov/gac/110-11-1"
+    ],
+    "HI": [
+      "https://ags.hawaii.gov/bcc/",
+      "https://ags.hawaii.gov/bcc/building-code-rules/",
+      "https://ags.hawaii.gov/bcc/files/2021/09/2018StateResidentialCode_20201117rev1.pdf",
+      "https://budget.hawaii.gov/budget/state-of-hawaii-background-information/"
+    ],
+    "IA": [
+      "https://dial.iowa.gov/licenses/building/plan-review",
+      "https://dial.iowa.gov/licenses/building/plumbing-mechanical/plumbing-licensure",
+      "https://www.iowa.gov/local-government",
+      "https://www.legis.iowa.gov/docs/iac/chapter/01-07-2026.481.426.pdf"
+    ],
+    "ID": [
+      "https://adminrules.idaho.gov/rules/current/24/243930.pdf",
+      "https://adminrules.idaho.gov/rules/current/24/243970.pdf",
+      "https://dopl.idaho.gov/hvac/",
+      "https://dopl.idaho.gov/hvac/hvac-faqs/",
+      "https://dopl.idaho.gov/hvac/hvac-faqs/",
+      "https://dopl.idaho.gov/wp-content/uploads/2025/06/2025-Updated-Idaho-Adopted-Codes.pdf"
+    ],
+    "IL": [
+      "https://cdb.illinois.gov/business/codes/buildingcodesregulations.html",
+      "https://cdb.illinois.gov/business/codes/buildingcodesregulations.html",
+      "https://cdb.illinois.gov/business/codes/illinois-codes-faq.html",
+      "https://illinois-code-directory.powerappsportals.us/",
+      "https://illinois-code-directory.powerappsportals.us/"
+    ],
+    "IN": [
+      "https://www.in.gov/dhs/boards-and-commissions/fpbsc-rules/",
+      "https://www.in.gov/dhs/fire-and-building-safety/code-enforcement/",
+      "https://www.in.gov/dhs/fire-and-building-safety/code-enforcement/deputy-building-commissioner-dbc-local-building-official-lbo-list-for-the-state-of-indiana/"
+    ],
+    "KS": [
+      "https://admin.ks.gov/offices/facilities-property-management/design-construction--compliance",
+      "https://portal.kansas.gov/government/county-list/",
+      "https://www.kcc.ks.gov/kansas-energy-office/ks-building-energy-codes"
+    ],
+    "KY": [
+      "https://dhbc.ky.gov/Documents/Find%20Currently%20Enforced%20Code.pdf",
+      "https://dhbc.ky.gov/Documents/Updated%20Local%20HVAC.pdf",
+      "https://dhbc.ky.gov/newstatic_info.aspx?static_id=297",
+      "https://dhbc.ky.gov/newstatic_info.aspx?static_id=333",
+      "https://dhbc.ky.gov/newstatic_info.aspx?static_id=333",
+      "https://dhbc.ky.gov/newstatic_info.aspx?static_id=369"
+    ],
+    "LA": [
+      "https://arlspublic.lslbc.louisiana.gov/LSUCCC/Search/Jurisdiction",
+      "https://codes.iccsafe.org/codes/united-states/louisiana",
+      "https://lsuccc.la/codes-standards/",
+      "https://luccc.louisiana.gov/wp-content/uploads/2025/10/ucc_amendments_03-20-24.pdf",
+      "https://luccc.louisiana.gov/wp-content/uploads/2025/11/LSUCCC_Louisiana-Construction-Code-Information.pdf",
+      "https://www.lasfm.org/plan-review/plan-review-codes-rules-laws/"
+    ],
+    "MA": [
+      "https://codes.iccsafe.org/content/IRC2021V3.0/chapter-15-exhaust-systems",
+      "https://www.mass.gov/handbook/tenth-edition-of-the-ma-state-building-code-780",
+      "https://www.mass.gov/regulations/780-CMR-tenth-edition-chapter-28-mechanical-systems-amendments",
+      "https://www.mass.gov/regulations/780-CMR-tenth-edition-residential-chapter-15-exhaust-systems",
+      "https://www.sec.state.ma.us/divisions/cis/contact/town-contact.htm"
+    ],
+    "MD": [
+      "https://labor.maryland.gov/labor/build/buildcounties.shtml",
+      "https://labor.maryland.gov/labor/build/buildmuni.shtml",
+      "https://labor.md.gov/labor/build/buildcodes.shtml",
+      "https://www.dllr.state.md.us/labor/build/buildcodematrix.pdf",
+      "https://www.dllr.state.md.us/labor/build/buildcodes.shtml",
+      "https://www.dllr.state.md.us/labor/build/buildmech.shtml",
+      "https://www.dllr.state.md.us/labor/build/buildstatecodes.shtml"
+    ],
+    "ME": [
+      "https://mobile.maine.gov/moca/programs/code-enforcement",
+      "https://www.legislature.maine.gov/house/house/MemberProfiles/ListDistrictTowns",
+      "https://www.legislature.maine.gov/statutes/10/title10sec9724.html",
+      "https://www.maine.gov/REVENUE/propertytax/municipalservices/officialslist.htm",
+      "https://www.maine.gov/dacf/lupc/about/offices/index.shtml",
+      "https://www.maine.gov/local/index.html",
+      "https://www1.maine.gov/dacf/lupc/about/index.shtml",
+      "https://www1.maine.gov/dacf/lupc/reports/",
+      "https://www1.maine.gov/moca/programs/code-enforcement/laws-rules/rules",
+      "https://www1.maine.gov/moca/programs/code-enforcement/laws-rules/rules",
+      "https://www3.maine.gov/sos/elections-voting/find-a-municipal-clerk-or-registrar"
+    ],
+    "MI": [
+      "https://www.michigan.gov/en/lara/bureau-list/bcc/rules-acts/codes/code-books",
+      "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bcc-media/ASD/StatewideJurisdictionList.pdf?hash=C4B129D762C2EA7681DA34323C9C625C&rev=d027303ef8094f48b4fecd4bf7566644",
+      "https://www.michigan.gov/lara/bureau-list/bcc",
+      "https://www.michigan.gov/lara/bureau-list/bcc/rules-acts/rules/currently-open"
+    ],
+    "MN": [
+      "https://workplace.doli.state.mn.us/jurisdiction/",
+      "https://www.dli.mn.gov/business/codes-and-laws/2020-minnesota-state-building-codes",
+      "https://www.dli.mn.gov/workers/licenses-permits-and-plan-reviews/municipal-fee-and-expense-report"
+    ],
+    "MO": [
+      "https://dnr.mo.gov/energy/efficiency/codes-jurisdiction",
+      "https://mo.gov/government"
+    ],
+    "MS": [
+      "https://www.mid.ms.gov/legal/legislation/2014_Legislative_Summary.pdf",
+      "https://www.mid.ms.gov/sfmo/mississippi-uniform-building-codes/",
+      "https://www.mid.ms.gov/sfmo/mississippi-uniform-building-codes/",
+      "https://www.mississippi.gov/agency-directory",
+      "https://www.sos.ms.gov/publications-external-affairs/publications/state-county-directory"
+    ],
+    "MT": [
+      "https://bsd.dli.mt.gov/Building-Codes-Permits/",
+      "https://bsd.dli.mt.gov/Building-Codes-Permits/permit-applications/mechanical-permits/",
+      "https://bsd.dli.mt.gov/_docs/building-codes-permits/2024-BUILDING-CODE-ADOPTION-AMENDMENTS.pdf",
+      "https://bsd.dli.mt.gov/_docs/building-codes-permits/Inspector-List-City.pdf",
+      "https://bsd.dli.mt.gov/_docs/building-codes-permits/Inspector-List-County.pdf",
+      "https://bsd.dli.mt.gov/building-codes-permits/certified-government",
+      "https://bsd.dli.mt.gov/building-codes-permits/current-codes",
+      "https://bsd.dli.mt.gov/building-codes-permits/inspection-contact-information"
+    ],
+    "NC": [
+      "https://apps.ncdoi.net/f?p=114:303",
+      "https://codes.iccsafe.org/content/NCMC2018/chapter-5-exhaust-systems",
+      "https://www.nc.gov/your-government/county-government-websites",
+      "https://www.ncosfm.gov/codes/codes-current-and-past",
+      "https://www.ncosfm.gov/licensing-cert/code-officials-qualification-board-coqb",
+      "https://www.ncosfm.gov/news/press-releases/2025/04/07/north-carolina-delays-implementation-2024-state-building-code"
+    ],
+    "ND": [
+      "https://www.commerce.nd.gov/community-services/building-codes",
+      "https://www.commerce.nd.gov/community-services/building-codes",
+      "https://www.commerce.nd.gov/sites/www/files/documents/Community%20Services/Building%20Codes/CodeEnforcementContactList.pdf"
+    ],
+    "NE": [
+      "https://nebraskaccess.nebraska.gov/websites/countygov.asp",
+      "https://nebraskaccess.nebraska.gov/websites/localgov.asp",
+      "https://nebraskaccess.nebraska.gov/websites/municipalcodes.asp",
+      "https://nebraskalegislature.gov/laws/statutes.php?print=true&statute=71-6406",
+      "https://nebraskalegislature.gov/laws/statutes.php?statute=71-6403"
+    ],
+    "NH": [
+      "https://gc.nh.gov/rsa/html/XII/155-A/155-A-7.htm",
+      "https://gc.nh.gov/rsa/html/xii/155-a/155-a-mrg.htm",
+      "https://www.firemarshal.dos.nh.gov/laws-rules-regulatory/state-building-code",
+      "https://www.nheconomy.com/office-of-planning-and-development/what-we-do/state-data-center-(census-data)/municipalities,-counties-and-regions",
+      "https://www.nhes.nh.gov/elmi/products/cp/index.htm"
+    ],
+    "NJ": [
+      "https://nj.gov/dca/codes/codreg/current.shtml",
+      "https://nj.gov/dca/codes/codreg/previous.shtml",
+      "https://www.nj.gov/dca/codes/offices/localcode.shtml",
+      "https://www.nj.gov/dca/codes/publications/pdf_ora/muniroster.pdf"
+    ],
+    "NM": [
+      "https://prod-rf-lambda.rtssaas.com/PublicFiles/d89c47bd0d70402dba89b03a22bda6d1/cd28b525-039d-4e4e-848a-960c70885497/14.009.0002.html",
+      "https://www.rld.nm.gov/construction-industries/",
+      "https://www.rld.nm.gov/construction-industries/find-a-bureau/bureaus/general-building/",
+      "https://www.rld.nm.gov/construction-industries/rules-laws-and-building-codes/",
+      "https://www.rld.nm.gov/wp-content/uploads/2024/10/Building-Permit-Guide-for-Residential-Construction_10-24.pdf"
+    ],
+    "NV": [
+      "https://publicworks.nv.gov/uploadedFiles/publicworksnvgov/content/Documents/Permitting_Code_Enforcement/2024%20Adopted_Codes.pdf",
+      "https://www.energy.nv.gov/programs/building-energy-codes/local-building-officials/",
+      "https://www.leg.state.nv.us/Division/Legal/Lawlibrary/NRS/NRS-278.html",
+      "https://www.leg.state.nv.us/Division/Research/Content/items/directory-of-state-and-local-government/"
+    ],
+    "NY": [
+      "https://codes.iccsafe.org/public/collections/NY",
+      "https://dos.ny.gov/local-laws",
+      "https://dos.ny.gov/node/37691",
+      "https://dos.ny.gov/node/37691",
+      "https://dos.ny.gov/notice-adoption",
+      "https://www.ny.gov/counties"
+    ],
+    "OH": [
+      "https://codes.ohio.gov/ohio-administrative-code/4101%3A8",
+      "https://codes.ohio.gov/ohio-administrative-code/4101:2",
+      "https://codes.ohio.gov/ohio-administrative-code/4101:8",
+      "https://codes.ohio.gov/ohio-administrative-code/rule-4101%3A2-5-01",
+      "mailto:BBS@com.ohio.gov",
+      "tel:+16146442613"
+    ],
+    "OK": [
+      "https://oklahoma.gov/cib/news/2026-updated-building-code.html",
+      "https://oklahoma.gov/fire/resources/ahj.html",
+      "https://oklahoma.gov/oubcc/codes-and-rules.html",
+      "https://oklahoma.gov/oubcc/faqs.html"
+    ],
+    "OR": [
+      "https://www.oregon.gov/bcd/codes-stand/Pages/adopted-codes.aspx",
+      "https://www.oregon.gov/bcd/codes-stand/Pages/mechanical.aspx",
+      "https://www.oregon.gov/bcd/codes-stand/pages/orsc-adoption.aspx",
+      "https://www.oregon.gov/bcd/codes-stand/pages/residential-structures.aspx",
+      "https://www.oregon.gov/bcd/lbdd/Pages/index.aspx",
+      "https://www.oregon.gov/bcd/permit-services/pages/index.aspx"
+    ],
+    "PA": [
+      "https://www.pa.gov/agencies/dli/programs-services/labor-management-relations/bureau-of-occupational-and-industrial-safety/tpa-buildings",
+      "https://www.pa.gov/agencies/dli/programs-services/labor-management-relations/bureau-of-occupational-and-industrial-safety/uniform-construction-code-home",
+      "https://www.pa.gov/agencies/dli/programs-services/labor-management-relations/bureau-of-occupational-and-industrial-safety/uniform-construction-code-home/municipal-elections-and-contact-information",
+      "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/individuals/labor-management-relations/bois/documents/uccmun.htm"
+    ],
+    "RI": [
+      "https://codes.iccsafe.org/content/RIMC2021P1/chapter-5-exhaust-systems",
+      "https://ribcc.ri.gov/e-permitting-regulations-and-forms-resources/laws-rules-and-regulations",
+      "https://ribcc.ri.gov/forms-resources-and-e-permitting/municipal-building-department-directory",
+      "https://rules.sos.ri.gov/Regulations/part/510-00-00-4"
+    ],
+    "SC": [
+      "https://llr.sc.gov/bcc/",
+      "https://scbos.sc.gov/county-and-city-resources",
+      "https://www.llr.sc.gov/bcc/BCAdoption.aspx",
+      "https://www.llr.sc.gov/bcc/PDFfiles/2024%20Final%20Modification%20Index%20with%20Hyperlinks.pdf"
+    ],
+    "SD": [
+      "https://dakotaathome.sd.gov/search?query=TE-4520.1500&query_label=City/County+Planning+Offices&query_type=taxonomy",
+      "https://sdlegislature.gov/Statutes/11-10"
+    ],
+    "TN": [
+      "https://www.tn.gov/commerce/fire/codes-enforcement/fire-inspections.html",
+      "https://www.tn.gov/commerce/fire/codes-enforcement/history.html",
+      "https://www.tn.gov/commerce/fire/residential-permits.html",
+      "https://www.tn.gov/content/tn/commerce/fire/residential-permits/fire-apply-for-a-residential-permit.html",
+      "https://www.tn.gov/content/tn/commerce/fire/residential-permits/fire-residential-faqs.html"
+    ],
+    "TX": [
+      "https://guides.sll.texas.gov/building-codes/texas",
+      "https://guides.sll.texas.gov/texas-law/building-codes",
+      "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=LG&Value=214.212",
+      "https://www.tdlr.texas.gov/ihb/codes.htm",
+      "https://www.texas.gov/government-information/local-government-resources"
+    ],
+    "UT": [
+      "https://le.utah.gov/xcode/Title15A/Chapter2/15A-2-S103.html",
+      "https://le.utah.gov/xcode/Title15a/C15A_1800010118000101.pdf",
+      "https://www.ulct.utah.gov/utahs-cities-and-towns/",
+      "https://www.utah.gov/local/residents/citizen-community.html"
+    ],
+    "VA": [
+      "https://codes.iccsafe.org/content/VARC2021P1/chapter-15-exhaust-systems",
+      "https://dhcd.virginiainteractive.org/codes",
+      "https://dmz1.dhcd.virginia.gov/BFR/Main/OfficialDirectory.aspx",
+      "https://www.dhcd.virginia.gov/building-and-fire-regulations-archives",
+      "https://www.dhcd.virginia.gov/codes"
+    ],
+    "VT": [
+      "https://firesafety.vermont.gov/buildingcode/codes",
+      "https://firesafety.vermont.gov/buildingcode/municipalinsp",
+      "https://firesafety.vermont.gov/staff-contact",
+      "https://secure.vermont.gov/SOS/rules/display.php?r=1014"
+    ],
+    "WA": [
+      "https://sbcc.wa.gov/",
+      "https://sbcc.wa.gov/2024-code-adoption-cycle",
+      "https://sbcc.wa.gov/state-codes-regulations-guidelines",
+      "https://sbcc.wa.gov/state-codes-regulations-guidelines/forms",
+      "https://www.wabo.org/find-your-local-building-official/"
+    ],
+    "WI": [
+      "https://dsps.wi.gov/a-z-boards-and-councils-list/commercial-building/statutes/",
+      "https://dsps.wi.gov/a-z-boards-and-councils-list/uniform-dwelling/statutes/",
+      "https://dsps.wi.gov/a-z-programs-list/commercial-buildings/",
+      "https://dsps.wi.gov/a-z-programs-list/udc/",
+      "https://esla.wi.gov/InspectorLookUp",
+      "https://esla.wi.gov/publiclookup"
+    ],
+    "WV": [
+      "https://apps.sos.wv.gov/adlaw/csr/rule.aspx?rule=87-04",
+      "https://apps.sos.wv.gov/adlaw/csr/ruleview.aspx?KeyWord=&document=18565",
+      "https://firemarshal.wv.gov/",
+      "https://firemarshal.wv.gov/media/39311/download?fs_ppc_ext=8113",
+      "https://sos.wv.gov/municipal-contacts",
+      "https://www.wv.gov/local"
+    ],
+    "WY": [
+      "https://wsfm.wyo.gov/electrical-safety/rules-statutes-and-jurisdictions",
+      "https://wsfm.wyo.gov/fire-prevention/plan-review",
+      "https://wsfm.wyo.gov/training/fire-service-directory"
+    ]
+  },
+  "CA": {
+    "AB": [
+      "https://safetycodes.ab.ca/permits-inspections/where-to-get-a-permit/",
+      "https://www.alberta.ca/building-codes-and-standards",
+      "https://www.alberta.ca/permits-and-albertas-safety-code-system"
+    ],
+    "BC": [
+      "https://www2.gov.bc.ca/gov/content/industry/construction-industry/building-codes-standards/bc-codes/2024-bc-codes",
+      "https://www2.gov.bc.ca/gov/content/industry/construction-industry/building-codes-standards/bc-codes/building-code-resources"
+    ],
+    "MB": [
+      "https://web2.gov.mb.ca/laws/regs/current/078-2023.php?lang=en",
+      "https://www.gov.mb.ca/labour/its/bldg_codes/permits_and_inspections.html"
+    ],
+    "NB": [
+      "https://laws.gnb.ca/en/document/cr/2021-2",
+      "https://www.aanb.org/uploads/article_documents/69/file/Bulletin_No._2026-02_Adoption_des_codes_de_2025_Code_Adoption.pdf",
+      "https://www.gnb.ca/content/dam/GNB3/t/ls/li-ri/technical-inspections/docs/2026-02.pdf",
+      "https://www.gnb.ca/en/topic/family-home-community/communty-local-gov/contacts.html",
+      "https://www.gnb.ca/en/topic/family-home-community/communty-local-gov/regional-service-commissions.html",
+      "https://www.gnb.ca/en/topic/laws-safety/licensing-inspections/technical-inspections/building-code.html"
+    ],
+    "NL": [
+      "https://www.assembly.nl.ca/Legislation/sr/Regulations/rc120045.htm",
+      "https://www.gov.nl.ca/gs/department/contact/",
+      "https://www.gov.nl.ca/mca/municipal-directory/",
+      "https://www.gov.nl.ca/ti/files/MI-Circular-Adoption-of-2025-National-Codes-2026-Jan-21.pdf"
+    ],
+    "NS": [
+      "https://news.novascotia.ca/en/2024/09/20/province-adopt-2020-national-building-codes",
+      "https://novascotia.ca/just/Regulations/regs/bcregs.htm",
+      "https://www.novascotia.ca/building-permits-schedule-letters-undertaking"
+    ],
+    "NT": [
+      "https://www.justice.gov.nt.ca/en/files/legislation/fire-prevention/fire-prevention.r1.pdf",
+      "https://www.maca.gov.nt.ca/en/office-fire-marshal",
+      "https://www.maca.gov.nt.ca/en/services/plan-review"
+    ],
+    "NU": [
+      "https://www.gov.nu.ca/en/service-nunavut/building-permits",
+      "https://www.gov.nu.ca/en/service-nunavut/safety-services",
+      "https://www.nunavutlegislation.ca/en/consolidated-law/building-code-regulations-official-consolidation"
+    ],
+    "ON": [
+      "https://www.ontario.ca/document/2024-building-code-compendium",
+      "https://www.ontario.ca/document/2024-building-code-compendium/part-6-heating-ventilating-and-air-conditioning",
+      "https://www.ontario.ca/document/citizens-guide-land-use-planning/building-permits",
+      "https://www.ontario.ca/laws/regulation/240163"
+    ],
+    "PE": [
+      "https://www.princeedwardisland.ca/en/feature/municipal-directory",
+      "https://www.princeedwardisland.ca/en/information/land-and-environment/building-and-development-in-pei",
+      "https://www.princeedwardisland.ca/en/legislation/building-codes-act/building-codes-regulations",
+      "https://www.princeedwardisland.ca/en/service/apply-for-a-building-permit?wbdisable=true"
+    ],
+    "QC": [
+      "https://www.legisquebec.gouv.qc.ca/en/document/cr/B-1.1,%20r.%202",
+      "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2026A/108390.pdf",
+      "https://www.quebec.ca/habitation-territoire/amenagement-developpement-territoires/amenagement-territoire/guide-prise-decision-urbanisme/reglementation/reglement-construction",
+      "https://www.rbq.gouv.qc.ca/salle-de-presse/les-nouvelles/nouvelles-detail/item/2026-08-26-prolongation-de-la-periode-transitoire-en-batiment-et-en-electricite-reglements-publies-pour-entree-en-vigueur/"
+    ],
+    "SK": [
+      "https://publications.saskatchewan.ca/api/v1/products/115823/formats/131604/download",
+      "https://www.saskatchewan.ca/business/housing-development-construction-and-property-management/building-and-technical-standards/building-and-accessibility-standards",
+      "https://www.saskatchewan.ca/business/housing-development-construction-and-property-management/building-and-technical-standards/national-building-and-fire-code-information"
+    ],
+    "YT": [
+      "https://yukon.ca/en/apply-building-permit",
+      "https://yukon.ca/en/housing-and-property/building-and-renovating/get-yukon-related-updates-national-building-code"
+    ]
+  }
+}

@@ -6,6 +6,6 @@ function resolveZip(value,data){const zip=normalizeZip(value);if(!zip)return {st
 function matchPostalMunicipalities(state,records,localData){
  const key=value=>String(value).normalize('NFC').trim().toLocaleLowerCase('en-US');
  const names=new Set(records.filter(r=>r[0]===state).map(r=>key(r[1])));
- return (localData[state]?.municipalities||[]).filter(t=>names.has(key(t.name)));
+ return (localData[state]?.municipalities||[]).filter(t=>[t.name,...(t.postalNames||[])].some(name=>names.has(key(name))));
 }
 if(typeof module!=='undefined')module.exports={normalizeZip,resolveZip,matchPostalMunicipalities};

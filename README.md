@@ -26,12 +26,20 @@ python scripts/check-integrated.py public --report /tmp/dvsc-validation.json
 python tests/site-structure.py
 node tests/locator.cjs
 node tests/locator-fallback.cjs
+node tests/code-atlas.cjs
+# Optional local DOM regression (CI runs this automatically):
+npm install --prefix /tmp/dvsc-atlas-dom --no-audit --no-fund jsdom@26.1.0
+NODE_PATH=/tmp/dvsc-atlas-dom/node_modules node tests/code-atlas-dom.cjs
 node scripts/refresh-locator-backup.cjs public/locator --check-only
 ```
 
 The locator regression tests use a fixed public fixture so routine membership changes do not invalidate the tests. The refresh script separately validates current live data. The manual `Verify published files` workflow compares every served file with this repository after a deployment finishes. Also inspect the homepage, navigation, search, a resource page, PDF downloads and locator in a browser before significant releases.
 
 The December 25 owner-approved final color reconciliation in AGENTS.md binds the menu/dropdown, secondary text, primary controls and screen-only checklist panels to Todd's exact role palette. Open the menu in a rendered browser (including the runtime-injected header styles) and verify Paper and Anchor Navy at phone, tablet, laptop and desktop widths. Do not substitute an approximate color, alter responsive layout or change printed checklists.
+
+## Building Code Lookup scope guard
+
+State/province lookup results may contain general state/province/territory resources and official jurisdiction directories only. A local office, ordinance or local code example belongs in its named local record, never the general resource list. Preserve explicit statutory exceptions (such as New York City or Vancouver) as conditional guidance; show their local links only in the named local route. A postal code or name is a navigation hint, not proof of municipal/county boundaries or enforcing authority. Canadian postal lookup stops at the province/territory and requires an explicit city selection. Unknown or unmatched municipalities use the official directory. Review geographic scope when changing any general-source URL, then update the audited fixture `tests/fixtures/code-atlas-general-source-scope.json` only for the verified URLs; do not weaken the test. The scope fixture and rendered-DOM regression tests cover every state/province/territory, named local records and representative postal routes.
 
 ## Locator snapshot refresh
 

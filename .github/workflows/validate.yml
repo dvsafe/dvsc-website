@@ -24,3 +24,5 @@ jobs:
       - run: node tests/locator.cjs
       - run: node tests/locator-fallback.cjs
       - run: node tests/code-atlas.cjs
+      - run: npm install --prefix /tmp/dvsc-atlas-dom --no-audit --no-fund jsdom@26.1.0
+      - run: NODE_PATH=/tmp/dvsc-atlas-dom/node_modules node tests/code-atlas-dom.cjs

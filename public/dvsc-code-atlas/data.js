@@ -115,14 +115,10 @@ const STATES={
       {
         "label": "Division of Housing 2026 code update (program scope)",
         "url": "https://content.govdelivery.com/bulletins/gd/CODOLA-421cb72?wgt_ref=CODOLA_WIDGET_26"
-      },
-      {
-        "label": "Example local adopted codes: Jefferson County",
-        "url": "https://www.jeffco.us/2055/Adopted-Building-Codes"
       }
     ],
     "edition": "Residential and mechanical editions vary by local jurisdiction",
-    "note": "Ordinary site-built residential and mechanical codes are primarily adopted locally. State Buildings Program and Division of Housing codes apply to their specified projects, not automatically every home. The Division of Housing’s factory-built structures program adopted 2024 codes under rules effective July 1, 2026; consult that program for transition provisions.",
+    "note": "Ordinary site-built residential and mechanical codes are primarily adopted locally. State Buildings Program and Division of Housing codes apply to their specified projects, not automatically every home. The Division of Housing\u2019s factory-built structures program adopted 2024 codes under rules effective July 1, 2026; consult that program for transition provisions.",
     "checked": "November 6, 2026"
   },
   "CT": {
@@ -155,16 +151,12 @@ const STATES={
         "url": "https://www.delcode.delaware.gov/title24/c018/sc01/index.html"
       },
       {
-        "label": "Example: New Castle County adopted codes",
-        "url": "https://www.newcastlede.gov/229/County-Laws-Code"
-      },
-      {
-        "label": "State HVACR adoption text · Official March 2025 register",
+        "label": "State HVACR adoption text \u00b7 Official March 2025 register",
         "url": "https://archive.regulations.delaware.gov/register/march2025/final/28%20DE%20Reg%20679%2003-01-25.htm"
       }
     ],
     "edition": "Residential: local editions; state HVACR rule names 2015 IMC",
-    "note": "Start with the local building department for the residential code and applicable mechanical edition. The state board’s published rule names 2015 IMC, while some localities have newer codes; these must not be presented as one uniform statewide edition.",
+    "note": "Start with the local building department for the residential code and applicable mechanical edition. The state board\u2019s published rule names 2015 IMC, while some localities have newer codes; these must not be presented as one uniform statewide edition.",
     "checked": "November 6, 2026"
   },
   "DC": {
@@ -326,10 +318,6 @@ const STATES={
       {
         "label": "Kansas official code-adoption context",
         "url": "https://www.kcc.ks.gov/kansas-energy-office/ks-building-energy-codes"
-      },
-      {
-        "label": "Example local authority: Johnson County adopted codes",
-        "url": "https://www.jocogov.org/department/building-codes/code-regulation-building-and-construction"
       }
     ],
     "edition": "Local adoption; no single residential/mechanical edition assigned",
@@ -550,10 +538,6 @@ const STATES={
       {
         "label": "State Public Works adopted codes (limited scope)",
         "url": "https://publicworks.nv.gov/uploadedFiles/publicworksnvgov/content/Documents/Permitting_Code_Enforcement/2024%20Adopted_Codes.pdf"
-      },
-      {
-        "label": "Example local adopted codes: Washoe County",
-        "url": "https://www.washoecounty.gov/building/getting_started/building_codes.php"
       }
     ],
     "edition": "Residential and mechanical codes vary by local jurisdiction; state public works uses 2024 IRC/UMC",
@@ -571,14 +555,10 @@ const STATES={
       {
         "label": "Official state code adoption statute",
         "url": "https://gc.nh.gov/rsa/html/xii/155-a/155-a-mrg.htm"
-      },
-      {
-        "label": "2026 transition guidance · City of Nashua",
-        "url": "https://nashuanh.gov/275/Building-Safety-Department"
       }
     ],
-    "edition": "2024 IRC & IMC · State amendments",
-    "note": "2024 editions effective July 1, 2026, with state amendments. Official municipal guidance identifies a transition through December 31, 2026; confirm permit eligibility during that period.",
+    "edition": "2024 IRC & IMC \u00b7 State amendments",
+    "note": "2024 editions effective July 1, 2026, with state amendments. Confirm any transition eligibility and permit requirements with the responsible local office.",
     "checked": "November 6, 2026"
   },
   "NJ": {
@@ -620,7 +600,7 @@ const STATES={
     "region": "Northeast",
     "links": [
       {
-        "label": "New York code books · ICC publisher",
+        "label": "New York code books \u00b7 ICC publisher",
         "url": "https://codes.iccsafe.org/public/collections/NY"
       },
       {
@@ -630,14 +610,10 @@ const STATES={
       {
         "label": "Adoption & effective-date notices",
         "url": "https://dos.ny.gov/notice-adoption"
-      },
-      {
-        "label": "New York City · Separate construction codes",
-        "url": "https://www.nyc.gov/site/buildings/codes/codes.page"
       }
     ],
     "edition": "2025 New York State codes",
-    "note": "Based on the 2024 I-Codes; effective December 31, 2025. New York City has its own construction codes. Read current state adoption notices for amendments and suspended provisions, and use the NYC code gateway for NYC projects.",
+    "note": "Based on the 2024 I-Codes; effective December 31, 2025. New York City has its own construction codes and is a distinct local route. Read current state adoption notices for amendments and suspended provisions; select New York City below only for properties within the city.",
     "checked": "November 6, 2026"
   },
   "NC": {
@@ -844,8 +820,8 @@ const STATES={
         "url": "https://le.utah.gov/xcode/Title15a/C15A_1800010118000101.pdf"
       },
       {
-        "label": "Official local summary of July 2026 state code set",
-        "url": "https://msd.utah.gov/316/Codes-and-Design-Criteria"
+        "label": "Utah Code 15A-2-103 \u00b7 adopted code editions (check effective version)",
+        "url": "https://le.utah.gov/xcode/Title15A/Chapter2/15A-2-S103.html"
       }
     ],
     "edition": "2021 IRC and 2024 IMC with Utah amendments; current July 1, 2026 code set",

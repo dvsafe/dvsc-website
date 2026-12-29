@@ -41,21 +41,6 @@ const TARGETED_RESOURCES={
       }
     ]
   },
-  "NY": {
-    "note": "For New York City, including Manhattan, use NYC resources rather than the New York State code books. The chapter link includes MC 504, Clothes Dryer Exhaust; check the city\u2019s current amendments and project applicability.",
-    "links": [
-      {
-        "label": "NYC \u00b7 Mechanical Code Chapter 5, find MC 504",
-        "url": "https://www.nyc.gov/assets/buildings/apps/pdf_viewer/viewer.html?file=2022MC_Chapter5_ExhaustWB.pdf&section=conscode_2022",
-        "type": "Official government code resource"
-      },
-      {
-        "label": "NYC \u00b7 Construction codes and updates",
-        "url": "https://www.nyc.gov/site/buildings/codes/2022-construction-codes.page",
-        "type": "Official government code resource"
-      }
-    ]
-  },
   "NC": {
     "note": "Use the 2018 North Carolina chapter with the current amendments linked by OSFM above. Availability of a newer code book does not establish its effective date.",
     "links": [
