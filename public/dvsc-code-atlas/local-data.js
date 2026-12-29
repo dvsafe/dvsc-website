@@ -11425,8 +11425,8 @@ const LOCAL_DATA={
     "publicLimit": "32 entries have reviewed office resources; 450 provide official municipal-clerk referrals. The contact inventory is not a complete audit of enforcement arrangements or local amendments. Unorganized areas and special jurisdictions use the state/LUPC resources."
   },
   "MA": {
-    "summary": "For ordinary local building matters, start with the city or town building department. The Secretary of the Commonwealth\u2019s directory links municipal websites and department directories. Select the municipality, then find its building commissioner or inspector; county government is not used as the default building authority here.",
-    "coverageLabel": "Official municipal website and department directory",
+    "summary": "For ordinary local building matters, start with the city or town building department. Select a listed municipality, or use the Secretary of the Commonwealth's statewide directory below for any other city or town. County government is not the default building authority here.",
+    "coverageLabel": "Official municipal directory and selected reviewed offices",
     "sources": [
       {
         "label": "Find a Massachusetts city or town department",
@@ -11434,7 +11434,40 @@ const LOCAL_DATA={
       }
     ],
     "counties": [],
-    "municipalities": []
+    "municipalities": [
+      {
+        "id": "ma-brookline",
+        "name": "Brookline",
+        "routeLevel": "reviewed",
+        "summary": "The Brookline Building Department enforces applicable building regulations and local bylaws. Confirm the property address and project requirements with the department.",
+        "links": [
+          {
+            "label": "Brookline Building Department",
+            "url": "https://www.brooklinema.gov/172/Building-Department",
+            "type": "Official local building department"
+          }
+        ]
+      },
+      {
+        "id": "ma-chelmsford",
+        "name": "Chelmsford",
+        "routeLevel": "reviewed",
+        "summary": "Chelmsford enforces state codes. Its municipal bylaws are supplementary; they are not a separate mechanical code.",
+        "links": [
+          {
+            "label": "Chelmsford Building Department / Code Enforcement",
+            "url": "https://www.chelmsfordma.gov/123/Building-Department",
+            "type": "Official local building department"
+          },
+          {
+            "label": "Chelmsford municipal bylaws on eCode360",
+            "url": "https://ecode360.com/CH1747",
+            "type": "Municipal code publisher"
+          }
+        ]
+      }
+    ],
+    "publicLimit": "Only the named office resources have been individually reviewed. For other municipalities use the statewide directory. Confirm the property address and responsible office before relying on local requirements."
   },
   "NH": {
     "summary": "Start with the city or town where the property is located. New Hampshire law assigns building-code enforcement to the appointed local enforcement agency; where no local agency or qualified third-party arrangement exists, the State Fire Marshal may act upon the municipality\u2019s written request. The state community resources below help identify the municipality, not a property-specific enforcing authority.",

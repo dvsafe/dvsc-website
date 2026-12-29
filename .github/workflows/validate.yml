@@ -23,3 +23,4 @@ jobs:
       - run: python tests/site-structure.py
       - run: node tests/locator.cjs
       - run: node tests/locator-fallback.cjs
+      - run: node tests/code-atlas.cjs

@@ -32,18 +32,8 @@ const CODE_LIBRARIES=[
 ];
 const TARGETED_RESOURCES={
   "MA": {
-    "note": "Chelmsford enforces state codes. Its municipal bylaws are supplementary; they are not a separate mechanical code.",
+    "note": "Read the 2021 model-code text together with the Massachusetts amendments above. For local requirements, use the municipal resources below.",
     "links": [
-      {
-        "label": "Chelmsford \u00b7 Building Department / Code Enforcement",
-        "url": "https://www.chelmsfordma.gov/123/Building-Department",
-        "type": "Official local building department"
-      },
-      {
-        "label": "Chelmsford \u00b7 Municipal bylaws on eCode360",
-        "url": "https://ecode360.com/CH1747",
-        "type": "Municipal code publisher"
-      },
       {
         "label": "2021 IRC \u00b7 Chapter 15, find M1502 (base text only)",
         "url": "https://codes.iccsafe.org/content/IRC2021V3.0/chapter-15-exhaust-systems",

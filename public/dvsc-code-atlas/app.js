@@ -19,15 +19,32 @@ function route(){if(['#directory','#coverage-note','#top'].includes(location.has
 window.addEventListener('hashchange',route);route();
 
 
-function showZipContext(){
+function showZipContext(suggestLocal=true){
  if(!zipContext)return;
  const s=STATES[zipContext.state];
  const panel=document.querySelector('#state-panel .state-detail');
- if(panel){panel.querySelector('.zip-result')?.remove();const note=document.createElement('p');note.className='zip-result';note.textContent=`ZIP ${zipContext.zip} · ${zipContext.place}. Showing ${s.name} resources. ZIP matches identify postal states, not enforcing authorities. Use the local resources below where available.`;panel.querySelector('h2').after(note);}
+ if(!panel)return;
+ panel.querySelector('.zip-result')?.remove();
+ const note=document.createElement('p');note.className='zip-result';
+ note.textContent=`ZIP ${zipContext.zip} · ${zipContext.place}. Showing ${s.name} resources. ZIP matches identify postal states, not enforcing authorities. Use the local resources below where available.`;
+ const matches=matchPostalMunicipalities(zipContext.state,zipContext.records,LOCAL_DATA);
+ if(matches.length){
+  note.append(document.createTextNode(' Confirm the property’s municipality before using a postal-name match: '));
+  for(const town of matches){
+   const button=document.createElement('button');button.type='button';button.className='secondary zip-choice';button.dataset.localEntry=town.id;button.textContent='View '+town.name+' resources';note.append(button);
+  }
+  // An explicit local selection in the URL always wins; only a unique postal
+  // match is suggested by default and it can be cleared or changed by the user.
+  if(suggestLocal&&matches.length===1&&!new URLSearchParams(location.hash.slice(1)).has('local'))showLocal(zipContext.state,matches[0].id,false);
+ }else if((LOCAL_DATA[zipContext.state]?.municipalities||[]).length){
+  note.append(document.createTextNode(' No listed municipality matches this postal name; use the official directory below.'));
+  panel.querySelector('#local-section .source-details')?.setAttribute('open','');
+ }
+ panel.querySelector('h2').after(note);
 }
 function openPostalState(zip,state,records){
  const places=[...new Set(records.filter(r=>r[0]===state).map(r=>r[1]))].join(' / ');
- zipContext={zip,state,place:places};
+ zipContext={zip,state,place:places,records};
  history.pushState(null,'',`#state=${state}&zip=${zip}`);
  showState(state);showZipContext();
  $('#zip-status').textContent=`ZIP ${zip} opens ${STATES[state].name}.`;
@@ -41,7 +58,7 @@ $('#zip-search').addEventListener('submit',e=>{
  if(result.states.length>1){clearLookupResult();status.textContent='This ZIP has more than one postal-state match. Choose the state where the property is located: ';for(const state of supported){const b=document.createElement('button');b.type='button';b.className='secondary zip-choice';b.textContent=STATES[state].name;b.onclick=()=>openPostalState(result.zip,state,result.records);status.append(b);}return;}
  openPostalState(result.zip,supported[0],result.records);
 });
-function restorePostalContext(){if(['#directory','#coverage-note','#top'].includes(location.hash))return;const p=new URLSearchParams(location.hash.slice(1));const r=resolveZip(p.get('zip')||'',ZIP_DATA);if(r.status==='found'&&r.states.includes(p.get('state'))&&STATES[p.get('state')]){zipContext={zip:r.zip,state:p.get('state'),place:[...new Set(r.records.filter(x=>x[0]===p.get('state')).map(x=>x[1]))].join(' / ')};$('#zip').value=r.zip;showZipContext();}else{zipContext=null;$('#zip-status').textContent='';}}
+function restorePostalContext(){if(['#directory','#coverage-note','#top'].includes(location.hash))return;const p=new URLSearchParams(location.hash.slice(1));const r=resolveZip(p.get('zip')||'',ZIP_DATA);if(r.status==='found'&&r.states.includes(p.get('state'))&&STATES[p.get('state')]){zipContext={zip:r.zip,state:p.get('state'),place:[...new Set(r.records.filter(x=>x[0]===p.get('state')).map(x=>x[1]))].join(' / '),records:r.records};$('#zip').value=r.zip;showZipContext();}else{zipContext=null;$('#zip-status').textContent='';}}
 window.addEventListener('hashchange',restorePostalContext);restorePostalContext();
 
 document.addEventListener('keydown',e=>{const b=e.target.closest('svg [data-state]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openState(b.dataset.state);}});
@@ -75,7 +92,7 @@ function showLocal(k,id,focus=true){
  $('#local-result').innerHTML=`<div class="local-result-card"><h4>${esc(e.name)}</h4>${e.notice?`<p class="scope unresolved"><strong>Confirm before relying on an edition:</strong> ${esc(e.notice)}</p>`:''}${isTown?`<span class="badge route-badge">${e.routeLevel==='directory'?'Official directory referral':'Office resources reviewed'}</span>`:''}<p>${esc(e.summary)}</p>${children.length?`<h5>Municipal resources in this county</h5>${children.length>12?`<details><summary>Browse ${children.length} municipal entries</summary>`:''}<div class="state-list">${children.map(t=>`<button type="button" data-local-entry="${esc(t.id)}">${esc(t.name)}</button>`).join('')}</div>${children.length>12?'</details>':''}<p class="hint">Other municipalities: use the official county or town directory below.</p>`:''}${resourceLinks(e.links)}${e.exceptions?.length?`<details><summary>Jurisdiction notes</summary><ul>${e.exceptions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}</div>`;
  if(focus){$('#local-result').focus({preventScroll:true});$('#local-result').scrollIntoView({behavior:'instant',block:'nearest'});}
 }
-function navigateLocal(id){const p=new URLSearchParams(location.hash.slice(1));if(id)p.set('local',id);else p.delete('local');history.replaceState(null,'','#'+p);if(id)showLocal(selected,id);else{showState(selected,false);showZipContext();}}
+function navigateLocal(id){const p=new URLSearchParams(location.hash.slice(1));if(id)p.set('local',id);else p.delete('local');history.replaceState(null,'','#'+p);if(id)showLocal(selected,id);else{showState(selected,false);showZipContext(false);}}
 document.addEventListener('change',e=>{if(['local-jump','municipality-jump'].includes(e.target.id))navigateLocal(e.target.value);});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-local-entry]');if(b)navigateLocal(b.dataset.localEntry);});
 const routeCount=Object.keys(LOCAL_DATA).length;
