@@ -30,7 +30,7 @@ function reset(){resetFilters();sortBy='row';dir=1;marker=2310;filter()}
 $('reset').onclick=$('clear').onclick=reset;
 function choose(m,model='',v=marker){resetFilters();$('make').value=m;models();$('model').value=model;marker=v;view=0;filter();$('stats').scrollIntoView({block:'start'})}
 let ex=all.filter(d=>d.model==='DLEX4000B');
-$('case').textContent=all.filter(d=>d.fpm>2310).length+' of '+all.length+' readings were higher. Among seven LG DLEX4000B dryers, three were lower and three were higher. That makes 2,310 FPM the median for this model in the study.';
+$('case').textContent='The '+ex.length+' dryers of this model ranged from '+num(sorted(ex)[0])+' to '+num(sorted(ex).at(-1))+' FPM. Their median was '+num(quant(sorted(ex),.5))+' FPM, compared with '+num(quant(sorted(all),.5))+' FPM for all '+all.length+' dryers.';
 $('try').textContent='View LG DLEX4000B ('+ex.length+')';
 $('try').onclick=()=>choose('LG','DLEX4000B',2310);
 function toggle(k){if(unit===k)return;unit=k;$('upper').value=$('lower').value='';page=0;refresh()}
@@ -54,7 +54,7 @@ function draw(){
  if(!rows.length){headline('No readings match','Try another model or speed, or clear your filters.');$('plot').innerHTML='<button id="again">Show all readings</button>';$('again').onclick=reset;return}
  if(view===3)return pie();
  if(view===2||view===4)return bands();
- headline(view?'Where does this speed fall?':'Air speed at the clothes dryer outlet',view?'The line shows the share of readings at or below each speed. Move the slider to explore.':'Each dot is one dryer. Tap a dot to see its make, model and speed.');
+ headline(view?'Cumulative distribution of outlet speeds':'Air speed at the clothes dryer outlet',view?'The line shows the share of readings at or below each speed. The slider selects the comparison speed.':'Each dot is one dryer. Tap a dot to see its make, model and speed.');
  $('unit').textContent=u();$('value').value=unit==='mph'?show(marker):String(marker);$('speed').step=unit==='mph'?.1:1;
  const min=unit==='mph'?15:1300,max=unit==='mph'?45:4000;
  $('speed').min=min;$('speed').max=max;$('min').textContent=num(min)+' '+u();$('max').textContent=num(max)+' '+u();paint()
@@ -106,7 +106,7 @@ function bands(){
  let byModel=view===4,g=group(byModel?'model':'make');
  if(byModel)g=g.filter(([_,a])=>a.length>1).sort((a,b)=>spread(b[1])-spread(a[1]));
  function spread(rs){const v=sorted(rs);return v.at(-1)-v[0]}
- headline(byModel?'How much did the same model vary?':'The middle half by make',byModel?'Models with at least two readings, ordered by observed spread. Select a model to see its dots.':'The mark is the median. Boxes show the middle 50% and lines reach the extremes. Under five readings, each dot stands alone.');
+ headline(byModel?'Variation among dryers of the same model':'Distribution of outlet speeds by make',byModel?'Models with at least two readings, ordered by observed spread. Select a model to see its dots.':'The mark is the median. Boxes show the middle 50% and lines reach the extremes. Under five readings, each dot stands alone.');
  if(!g.length){$('plot').innerHTML='<div class="empty">No repeated models in this selection. <button id="rep">Show all repeated models</button></div>';$('rep').onclick=reset;return}
  const X=x=>4+92*(x-1500)/2500;
  $('plot').innerHTML=g.map(([name,rs],j)=>{
@@ -122,10 +122,10 @@ function bands(){
  return '<div class="groupRow"><div><button data-group="'+j+'">'+fmt(name)+'</button><small>'+count+(count===1?' reading':' readings')+'</small></div><svg role="img" aria-label="'+alt+'"><title>'+alt+'</title>'+marks+'</svg><div class="values"><b>'+show(a)+(count>1?'–'+show(b):'')+' '+u()+'</b><small>'+detail+'</small></div></div>'
  }).join('');
  document.querySelectorAll('[data-group]').forEach(btn=>btn.onclick=()=>{const r=g[+btn.dataset.group][1][0];choose(r.make,byModel?r.model:'',r.fpm)});
- $('note').textContent='All groups use the same scale, '+show(1500)+' to '+show(4000)+' '+u()+'. '+(byModel?'Each line connects the lowest and highest readings for one model.':'These are observations in the selected sample, not manufacturer performance ratings.')
+ $('note').textContent='All groups use the same scale, '+show(1500)+' to '+show(4000)+' '+u()+'. '+(byModel?'Each line connects the lowest and highest readings for one model.':'The readings describe the selected dryers.')
 }
 function pie(){
- headline('Which makes were tested?', 'Each slice shows the share of dryers in this selection. The percentages describe the study sample only.');
+ headline('Share of tested dryers by make', 'Each slice shows the share of dryers in this selection. The percentages describe the study sample only.');
  let g=group('make').map(([k,v])=>[k,v.length]).sort((a,b)=>b[1]-a[1]),rest='';
  if(g.length>6){let other=g.splice(5);rest='Other makes include '+other.map(([m,n])=>m+' ('+n+')').join(', ')+'. ';g.push(['Other makes',other.reduce((s,r)=>s+r[1],0)])}
  let colors=[nav,'#4583a3','#8a2024','#cd963f','#38796c','#94879f'],s='',ar=0;
