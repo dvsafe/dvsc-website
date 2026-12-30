@@ -38,7 +38,7 @@ $('fpm').onclick=()=>toggle('fpm');$('mph').onclick=()=>toggle('mph');
 function refresh(){
  ['fpm','mph'].forEach(k=>$(k).setAttribute('aria-pressed',String(unit===k)));
  const n=rows.length,v=sorted(rows);
- $('stats').innerHTML=[['Readings',num(n),'of '+all.length],['Identified models',new Set(rows.filter(r=>r.model!=='Unconfirmed').map(r=>r.make+r.model)).size,''],['Median',n?show(quant(v,.5)):'—',n?u():''],['Observed range',n?(n===1?show(v[0]):show(v[0])+'–'+show(v.at(-1))):'—',n?u():'']].map(a=>'<div class="stat"><span>'+a[0]+'</span><strong>'+a[1]+' <em>'+a[2]+'</em></strong></div>').join('');
+ $('stats').innerHTML=[['Readings',num(n),'of '+all.length],['Models',new Set(rows.map(r=>r.make+r.model)).size,''],['Median',n?show(quant(v,.5)):'—',n?u():''],['Observed range',n?(n===1?show(v[0]):show(v[0])+'–'+show(v.at(-1))):'—',n?u():'']].map(a=>'<div class="stat"><span>'+a[0]+'</span><strong>'+a[1]+' <em>'+a[2]+'</em></strong></div>').join('');
  $('from').textContent='Min '+u();$('to').textContent='Max '+u();
  $('try').textContent=$('model').value==='DLEX4000B'?'Compare all dryers':'View LG DLEX4000B ('+ex.length+')';
  $('try').onclick=()=>$('model').value==='DLEX4000B'?choose('','',2310):choose('LG','DLEX4000B',2310);
@@ -204,7 +204,7 @@ if(location.hash==='#film')openFilm();
 for(const d of [...all].sort((a,b)=>a.fpm-b.fpm))$('omit').add(new Option(num(d.fpm)+' · '+d.make+' '+d.model+' · Reading '+d.number,d.row));
 function experiment(){
  const base=sorted(all),omit=+$('omit').value,number=all.find(d=>d.row===omit).number,rest=sorted(all.filter(d=>d.row!==omit)),med=v=>quant(v,.5),m=med(base);
- const model=unique(all.filter(d=>d.model!=='Unconfirmed').map(d=>d.make+' '+d.model)).map(k=>med(sorted(all.filter(d=>d.make+' '+d.model===k)))).sort(order);
+ const model=unique(all.map(d=>d.make+' '+d.model)).map(k=>med(sorted(all.filter(d=>d.make+' '+d.model===k)))).sort(order);
  const a=quant(base,.25),b=quant(base,.75),x=v=>100*(v-a)/(b-a),change=v=>v===m?'no change':num(Math.abs(v-m))+' FPM '+(v>m?'higher':'lower');
  $('experiment').innerHTML=[['All '+base.length+' dryers',m],['Without reading '+number,med(rest)],['One median per model ('+model.length+')',med(model)]].map(([label,v],i)=>'<div class="trial"><span>'+label+'</span><b>'+num(v)+' FPM</b></div><div class="rail" aria-hidden="true"><span style="left:'+x(Math.min(m,v))+'%;width:'+Math.abs(x(m)-x(v))+'%"></span><i style="left:'+x(m)+'%;background:#8a2024"></i>'+(i?'<i style="left:'+x(v)+'%"></i>':'')+'</div>').join('')+'<div class="trial"><span>'+num(a)+' FPM</span><span>'+num(b)+' FPM</span></div><p>Compared with the full median, setting aside reading '+number+' gives <b>'+change(med(rest))+'</b>. Counting each model once gives <b>'+change(med(model))+'</b>.</p>';
 }
