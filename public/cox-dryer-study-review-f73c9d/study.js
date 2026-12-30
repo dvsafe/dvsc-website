@@ -181,7 +181,10 @@ function highlight(d){
 const player=document.querySelector('video');
 function loadClip(id){
  const c=fieldClips.find(a=>a.row===+id),d=all.find(a=>a.row===c.row&&a.model===c.model);
- player.pause();player.poster=c.poster;player.src=c.file;$('clip').value=c.row;
+ player.pause();
+ player.setAttribute('aria-label','Silent field test, '+d.make+' '+d.model+', worksheet row '+d.row);
+ for(const n of [8,9])$('film'+n).setAttribute('aria-pressed',String(c.number===n));
+ player.poster=c.poster;player.src=c.file;$('clip').value=c.row;
  $('clipModel').textContent=d.make+' '+d.model;
  $('clipData').textContent='Worksheet row '+d.row+' · '+num(d.fpm)+' FPM / '+d.mph.toFixed(1)+' mph';
  $('clipNote').textContent=c.note;
@@ -190,10 +193,17 @@ function loadClip(id){
 function openFilm(){$('film').open=true;$('film').scrollIntoView()}
 $('films').onclick=openFilm;
 $('film').ontoggle=()=>{if(!$('film').open)player.pause()};
-$('filmTitle').textContent='Watch field tests · '+fieldClips.length+' of '+all.length+' readings with video';
+$('filmTitle').textContent='Field test examples · '+fieldClips.length+' videos';
 fieldClips.forEach(c=>{const d=all.find(d=>d.row===c.row&&d.model===c.model);$('clip').add(new Option((c.number?'Video '+String(c.number).padStart(2,'0'):'Sample')+' · '+d.make+' · '+num(d.fpm)+' FPM',c.row))});
 $('clip').onchange=()=>loadClip($('clip').value);
 loadClip(fieldClips[0].row);
+for(const n of [8,9])$('film'+n).onclick=()=>{
+ const clip=fieldClips.find(c=>c.number===n);
+ loadClip(clip.row);
+ player.scrollIntoView({block:'nearest'});
+ player.play().catch(()=>{});
+};
+if(location.hash==='#film')openFilm();
 for(const d of [...all].sort((a,b)=>a.fpm-b.fpm))$('omit').add(new Option(num(d.fpm)+' · '+d.make+' '+d.model+' · #'+d.row,d.row));
 function experiment(){
  const base=sorted(all),omit=+$('omit').value,rest=sorted(all.filter(d=>d.row!==omit)),med=v=>quant(v,.5),m=med(base);
