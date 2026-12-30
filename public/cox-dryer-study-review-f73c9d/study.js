@@ -1,0 +1,204 @@
+'use strict';
+const $=id=>document.getElementById(id), num=x=>x.toLocaleString('en-US',{maximumFractionDigits:2}),pct=(n,m)=>num(Math.round(n*1000/m)/10)+'%',fmt=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const all=recordSet.map(r=>({...r,mph:Math.round(r.fpm/88*10)/10}));
+const order=(a,b)=>a-b,unique=a=>Array.from(new Set(a)).sort((a,b)=>a.localeCompare(b)),makes=unique(all.map(d=>d.make)),sorted=a=>a.map(r=>r.fpm).sort(order);
+const quant=(v,f)=>{let p=(v.length-1)*f,i=Math.floor(p);return v[i]+(p-i)*((v[i+1]??v[i])-v[i])};
+const nav='#003556',blue='#3e6e91',wine='#8a2024',grey='#536878',line='#cbd7df';
+let unit='fpm',view=0,marker=2310,pieMode='make',rows=all,page=0,per=12,sortBy='row',dir=1,tableRows=[];
+const inUnit=x=>unit==='fpm'?x:Math.round(x/88*10)/10,show=x=>unit==='fpm'?num(x):inUnit(x).toFixed(1),u=()=>unit.toUpperCase();
+const clean=s=>s.toLowerCase().trim().replace(/[ .\-_/]/g,'');
+function matches(d,raw){
+ let q=raw.trim().toLowerCase().replace(/,/g,'');if(!q)return true;
+ let match=q.match(/^(\d+(?:\.\d+)?)\s*(mph|fpm)?$/)
+ if(match){let v=+match[1],k=match[2];if(k)return v===d[k];if(d.fpm===v||d.mph===v)return true;if(q.includes('.')||v<100)return false}
+ return clean(d.make+' '+d.model).includes(clean(q))
+}
+const options=(el,a)=>{let old=el.value;el.length=1;a.forEach(v=>el.add(new Option(v,v)));el.value=a.includes(old)?old:''};
+options($('make'),makes);
+function models(){options($('model'),unique(all.filter(d=>!$('make').value||d.make===$('make').value).map(d=>d.model)))}
+models();
+$('total').textContent=all.length;
+const icons=['<circle cx="5" cy="12" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="12" cy="16" r="2"/><circle cx="19" cy="12" r="2"/>','<path d="M3 3v18h18M5 17h4v-4h4V9h4V5h4"/>','<path d="M2 8v8M22 8v8M2 12h5m10 0h5M12 5v14"/><rect x="7" y="5" width="10" height="14"/>','<path d="M10 3a9 9 0 1 0 11 11H10ZM14 2v8h8a9 9 0 0 0-8-8Z"/>','<path d="M5 7h12M9 17h10"/><circle cx="4" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="8" cy="17" r="2"/><circle cx="20" cy="17" r="2"/>'];
+const names=['Beeswarm','Percentiles','Box plots','Pie chart','Model ranges'];
+$('views').innerHTML=names.map((s,i)=>'<button data-v="'+i+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+icons[i]+'</svg>'+s+'</button>').join('');
+$('views').onclick=e=>{let btn=e.target.closest('button');if(!btn)return;view=+btn.dataset.v;draw()};
+function filter(){rows=all.filter(d=>(!$('make').value||d.make===$('make').value)&&(!$('model').value||d.model===$('model').value)&&matches(d,$('search').value));page=0;refresh()}
+$('make').onchange=()=>{$('model').value='';models();filter()};$('model').onchange=filter;
+$('search').oninput=filter;
+function resetFilters(){$('make').value='';$('model').value='';$('search').value='';$('lower').value='';$('upper').value='';$('local').value='';models();page=0}
+function reset(){resetFilters();sortBy='row';dir=1;marker=2310;pieMode='make';filter()}
+$('reset').onclick=$('clear').onclick=reset;
+function choose(m,model='',v=marker){resetFilters();$('make').value=m;models();$('model').value=model;marker=v;view=0;filter();$('stats').scrollIntoView({block:'start'})}
+let ex=all.filter(d=>d.model==='DLEX4000B');
+$('case').textContent=all.filter(d=>d.fpm>2310).length+' of '+all.length+' readings were higher. On the LG DLEX4000B, 2,310 FPM was the middle reading. Compare that model with the full sample.';
+$('try').textContent='View LG DLEX4000B ('+ex.length+')';
+$('try').onclick=()=>choose('LG','DLEX4000B',2310);
+function toggle(k){if(unit===k)return;unit=k;$('upper').value=$('lower').value='';page=0;refresh()}
+$('fpm').onclick=()=>toggle('fpm');$('mph').onclick=()=>toggle('mph');
+function refresh(){
+ ['fpm','mph'].forEach(k=>$(k).setAttribute('aria-pressed',String(unit===k)));
+ const n=rows.length,v=sorted(rows);
+ $('stats').innerHTML=[['Readings',num(n),'of '+all.length],['Models',new Set(rows.map(r=>r.make+r.model)).size,''],['Median',n?show(quant(v,.5)):'—',n?u():''],['Observed range',n?(n===1?show(v[0]):show(v[0])+'–'+show(v.at(-1))):'—',n?u():'']].map(a=>'<div class="stat"><span>'+a[0]+'</span><strong>'+a[1]+' <em>'+a[2]+'</em></strong></div>').join('');
+ $('from').textContent='Min '+u();$('to').textContent='Max '+u();
+ $('try').textContent=$('model').value==='DLEX4000B'?'Compare all dryers':'View LG DLEX4000B ('+ex.length+')';
+ $('try').onclick=()=>$('model').value==='DLEX4000B'?choose('','',2310):choose('LG','DLEX4000B',2310);
+ draw();table()
+}
+const txt=(x,y,t,a='middle',c=grey,b=400,z=14)=>'<text x="'+x+'" y="'+y+'" font-size="'+z+'" text-anchor="'+a+'" fill="'+c+'" font-weight="'+b+'">'+fmt(t)+'</text>',ln=(x,y,x2,y2,c=line,w=1,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>',circ=(x,y,r,c,attr='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" '+attr+'/>';
+const svg=(w,h,s,a,role='img')=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" role="'+role+'" aria-label="'+fmt(a)+'">'+s+'</svg>';
+function headline(t,h){$('title').textContent=t;$('hint').textContent=h}
+function draw(){
+ highlight(null);
+ [...$('views').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===view)));
+ $('options').innerHTML='';$('note').textContent='';$('err').textContent='';$('compare').hidden=view>1||!rows.length;
+ if(!rows.length){headline('No readings match','Try another model or speed, or clear your filters.');$('plot').innerHTML='<button id="again">Show all readings</button>';$('again').onclick=reset;return}
+ if(view===3)return pie();
+ if(view===2||view===4)return bands();
+ headline(view?'Where does this speed fall?':'Rear outlet air speed',view?'The line shows the share of readings at or below each speed. Move the slider to explore.':'Each dot is one dryer. Tap a dot to see its make, model and speed.');
+ $('unit').textContent=u();$('value').value=unit==='mph'?show(marker):String(marker);$('speed').step=unit==='mph'?.1:1;
+ const min=unit==='mph'?15:1300,max=unit==='mph'?45:4000;
+ $('speed').min=min;$('speed').max=max;$('min').textContent=num(min)+' '+u();$('max').textContent=num(max)+' '+u();paint()
+}
+function paint(){
+ const n=rows.length,swarm=view===0,spd=inUnit(marker),v=rows.map(d=>d[unit]).sort(order);
+ let below=v.filter(x=>x<spd).length,equal=v.filter(x=>x===spd).length,above=n-equal-below;
+ $('speed').value=spd;$('counts').innerHTML=[[below,'Lower'],[equal,'Equal'],[above,'Higher']].map(k=>'<div><b>'+k[0]+'</b>'+k[1]+'</div>').join('');
+ const W=$('plot').clientWidth,mobile=W<550,left=swarm?24:48,right=W-26,min=unit==='mph'?15:1300,max=unit==='mph'?45:4000;
+ const X=x=>left+(x-min)*(right-left)/(max-min),mx=X(spd), lab=show(marker)+' '+u();
+ let s='',dots='',axis=205;const ticks=unit==='fpm'?(mobile?[1500,2250,3000,3750]:[1500,2000,2500,3000,3500,4000]):(mobile?[15,25,35,45]:[15,20,25,30,35,40,45]);
+ highlight(swarm&&equal===1?rows.find(d=>d[unit]===spd):null);if(swarm){
+  const r=W<400?4.35:W<700?5.5:7, gap=r*2+1.7;let pts=[];
+  for(const d of [...rows].sort((a,b)=>a[unit]-b[unit])){
+   let x=X(d[unit]),j=0,y=0;while(pts.some(p=>Math.hypot(p.x-x,p.y-y)<gap-.01)){j++;y=Math.ceil(j/2)*(j%2?1:-1)*gap}
+   pts.push({x,y,d})
+  }
+  const top=Math.min(...pts.map(p=>p.y)),bot=Math.max(...pts.map(p=>p.y));axis=Math.max(170,bot-top+84);const base=(axis+35-top-bot)/2;
+  s+=ln(left,base,right,base,'#dce6ec');
+  pts.forEach(p=>{let d=p.d,hit=d[unit]===spd,attr='style="cursor:pointer" data-row="'+d.row+'" stroke="white" stroke-width="1.2"';dots+=circ(p.x,base+p.y,r,hit?wine:blue,attr).replace('/>','><title>'+fmt(d.make+' '+d.model+' · '+num(d.fpm)+' FPM · '+d.mph.toFixed(1)+' mph')+'</title></circle>')});
+  $('note').textContent=equal===1?brief(rows.find(d=>d[unit]===spd)):equal>1?equal+' readings at '+lab+'. '+[...new Set(rows.filter(d=>d[unit]===spd).map(d=>d.make+' '+d.model))].join(', '):'No exact reading at '+lab+'. '+below+' lower and '+above+' higher.';
+ }else{
+  const Y=i=>axis-(axis-40)*i/n;
+  for(let k=0;k<=4;k++){let y=Y(k*n/4);s+=ln(left,y,right,y)+txt(left-7,y+5,k*25+'%','end',grey,400,13)}
+  let path='M'+left+' '+axis;
+  v.forEach((x,i)=>{path+=' H'+X(x)+' V'+Y(i+1)});path+=' H'+right;
+  s+='<path d="'+path+' V'+axis+' H'+left+'Z" fill="#e6f0f6"/><path d="'+path+'" stroke="'+blue+'" fill="none" stroke-width="2.8"/>';
+  dots+=circ(mx,Y(below+equal),6,wine);
+  $('note').textContent=(below+equal)+' of '+n+' readings ('+pct(below+equal,n)+') were at or below '+lab+'. '+above+' were higher.'
+ }
+ for(let t of ticks){s+=ln(X(t),34,X(t),axis,'#d9e4eb',1,'3 4')+txt(X(t),axis+22,num(t),'middle',grey,400,13)}
+ const anchor=Math.max(55,Math.min(W-55,mx));
+ s+=ln(left,axis,right,axis,'#90a8b6')+ln(mx,29,mx,axis,wine,1.7,'4 3')+txt(anchor,18,lab,'middle',wine,700,15)+dots;
+ $('plot').innerHTML=svg(W,axis+30,s,$('title').textContent+'. '+$('note').textContent)
+}
+function brief(d){return d.make+' '+d.model+'   ·   '+num(d.fpm)+' FPM   /   '+d.mph.toFixed(1)+' mph   ·   Worksheet row '+d.row}
+$('plot').addEventListener('click',e=>{let id=e.target.closest('[data-row]')?.dataset.row;if(!id)return;let d=all.find(d=>d.row==id);marker=d.fpm;draw();$('note').textContent=brief(d);highlight(d)});
+$('speed').oninput=e=>{marker=unit==='mph'?Math.round(+e.target.value*88):+e.target.value;$('value').value=unit==='mph'?show(marker):marker;$('err').textContent='';paint()};
+function readSpeed(){
+ const v=Number($('value').value.trim().replace(/,/g,'')),sl=$('speed');
+ if(!Number.isFinite(v)||v<Number(sl.min)||v>Number(sl.max)){$('err').textContent='Enter '+sl.min+'–'+sl.max+' '+u();return}
+ $('err').textContent='';marker=unit==='fpm'?Math.round(v):Math.round(Math.round(v*10)*8.8);$('value').value=unit==='mph'?show(marker):marker;paint()
+}
+$('value').onchange=readSpeed;$('value').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+function group(key){
+ const g=new Map();rows.forEach(d=>{let k=key==='make'?d.make:d.make+' '+d.model;if(!g.has(k))g.set(k,[]);g.get(k).push(d)});return [...g].sort((a,b)=>a[0].localeCompare(b[0]))
+}
+function bands(){
+ let byModel=view===4,g=group(byModel?'model':'make');
+ if(byModel)g=g.filter(([_,a])=>a.length>1).sort((a,b)=>spread(b[1])-spread(a[1]));
+ function spread(rs){const v=sorted(rs);return v.at(-1)-v[0]}
+ headline(byModel?'How much did the same model vary?':'The middle half by make',byModel?'Models with at least two readings, ordered by observed spread. Select a model to see its dots.':'The mark is the median. Boxes show the middle 50% and lines reach the extremes. Under five readings, each dot stands alone.');
+ if(!g.length){$('plot').innerHTML='<div class="empty">No repeated models in this selection. <button id="rep">Show all repeated models</button></div>';$('rep').onclick=reset;return}
+ const X=x=>4+92*(x-1500)/2500;
+ $('plot').innerHTML=g.map(([name,rs],j)=>{
+ const v=sorted(rs),a=v[0],b=v.at(-1),Q=f=>X(quant(v,f)),count=v.length;
+ const box=count>=5&&!byModel;
+ let marks='';
+ for(let t=1500;t<=4000;t+=500)marks+='<line x1="'+X(t)+'%" x2="'+X(t)+'%" y1="0" y2="34" stroke="#dce4ea"/>';
+ if(byModel||box)marks+='<line x1="'+X(a)+'%" x2="'+X(b)+'%" y1="17" y2="17" stroke="'+blue+'" stroke-width="2"/>';
+ if(box){marks+='<rect x="'+Q(.25)+'%" y="6" height="22" width="'+(Q(.75)-Q(.25))+'%" fill="#b7d4e3"/><line x1="'+Q(.5)+'%" x2="'+Q(.5)+'%" y1="3" y2="31" stroke="'+wine+'" stroke-width="3"/>';for(let t of [a,b])marks+='<line x1="'+X(t)+'%" x2="'+X(t)+'%" y1="10" y2="24" stroke="'+nav+'" stroke-width="2"/>'}
+ else{let seen={};v.forEach(t=>{let offset=(seen[t]||0)-(v.filter(z=>z===t).length-1)/2;seen[t]=(seen[t]||0)+1;marks+=circ(X(t)+'%',17+offset*10,4.5,blue)})}
+ let detail=box?'Median '+show(quant(v,.5)):byModel?'Spread '+show(b-a):'Individual readings';
+ const alt=box?'Middle half '+show(quant(v,.25))+' to '+show(quant(v,.75))+' '+u():v.map(show).join(', ')+' '+u();
+ return '<div class="groupRow"><div><button data-group="'+j+'">'+fmt(name)+'</button><small>'+count+(count===1?' reading':' readings')+'</small></div><svg role="img" aria-label="'+alt+'"><title>'+alt+'</title>'+marks+'</svg><div class="values"><b>'+show(a)+(count>1?'–'+show(b):'')+' '+u()+'</b><small>'+detail+'</small></div></div>'
+ }).join('');
+ document.querySelectorAll('[data-group]').forEach(btn=>btn.onclick=()=>{const r=g[+btn.dataset.group][1][0];choose(r.make,byModel?r.model:'',r.fpm)});
+ $('note').textContent='All rows use the same scale, '+show(1500)+' to '+show(4000)+' '+u()+'. '+(byModel?'A wider range can reflect sample size, equipment, technique or dryer condition.':'These are observations in the selected sample, not manufacturer performance ratings.')
+}
+function pie(){
+ headline('What makes up this sample?',pieMode==='make'?'Each slice counts observations, not market share.':'The original estimate was 22 to 24 mph. These groups use unrounded speeds.');
+ $('options').innerHTML='<select aria-label="Pie chart grouping" id="mode"><option value="make">By make</option><option value="band">By original estimate</option></select>';
+ $('mode').value=pieMode;$('mode').onchange=e=>{pieMode=e.target.value;draw();$('mode').focus()};
+ let g=group('make').map(([k,v])=>[k,v.length]).sort((a,b)=>b[1]-a[1]),rest='';
+ if(pieMode==='band'){g=[['Below 22 mph',rows.filter(d=>d.fpm<1936).length],['22 to 24 mph',rows.filter(d=>d.fpm>=1936&&d.fpm<=2112).length],['Above 24 mph',rows.filter(d=>d.fpm>2112).length]]}
+ else if(g.length>6){let other=g.splice(5);rest='Other makes include '+other.map(([m,n])=>m+' ('+n+')').join(', ')+'. ';g.push(['Other makes',other.reduce((s,r)=>s+r[1],0)])}
+ let colors=[nav,'#4583a3','#8a2024','#cd963f','#38796c','#94879f'],s='',ar=0;
+ let keys=g.map(([k,n],j)=>{
+ let fraction=n/rows.length,a=ar,b=ar+2*Math.PI*fraction,co=colors[j];ar=b;
+ let p=t=>(150+141*Math.sin(t))+' '+(150-141*Math.cos(t));
+ if(fraction===1)s+=circ(150,150,141,co);
+ else if(n)s+='<path d="M150 150 L'+p(a)+' A141 141 0 '+(fraction>.5?1:0)+' 1 '+p(b)+' Z" fill="'+co+'" stroke="white" stroke-width="1.6"><title>'+fmt(k)+' '+n+'</title></path>';
+ if(fraction>.086){let c=(a+b)/2;s+=txt(150+93*Math.sin(c),156-93*Math.cos(c),pct(n,rows.length),'middle',j===3?'#102530':'white',700,15)}
+ return '<div class="slice"><i style="background:'+co+'"></i>'+fmt(k)+'<b>'+n+'</b><span>'+pct(n,rows.length)+'</span></div>'
+ }).join('');
+ $('plot').innerHTML='<div class="pie">'+svg(300,300,s,'Composition of '+rows.length+' readings')+'<div>'+keys+'</div></div>';
+ $('note').textContent=rest+(pieMode==='make'?'Choose a make above to explore its readings.':'The 22–24 mph band was a starting assumption, not a pass or fail standard.')
+}
+const columns=[['row','Row'],['make','Make'],['model','Model'],['fpm','FPM'],['mph','MPH']];
+$('heads').innerHTML=columns.map(([k,t])=>'<th scope="col"><button data-sort="'+k+'">'+t+'<svg aria-hidden="true" viewBox="0 0 12 18"><path d="M0 7 L6 1 L12 7Z"/><path d="M0 11 L6 17 L12 11Z"/></svg></button></th>').join('');
+$('heads').onclick=e=>{let btn=e.target.closest('button');if(!btn)return;let k=btn.dataset.sort;dir=sortBy===k?-dir:1;sortBy=k;page=0;table()};
+function table(){
+ const lo=$('lower').value,hi=$('upper').value,query=$('local').value;
+ tableRows=rows.filter(d=>matches(d,query)&&(lo===''||d[unit]>=+lo)&&(hi===''||d[unit]<=+hi));
+ tableRows.sort((a,b)=>dir*(typeof a[sortBy]==='string'?a[sortBy].localeCompare(b[sortBy],undefined,{numeric:true}):a[sortBy]-b[sortBy])||a.row-b.row);
+ const n=tableRows.length;
+ $('result').textContent=n+' of '+all.length+' readings'+(rows.length!==all.length?' within the chart selection':'');
+ $('msg').textContent=lo!==''&&hi!==''&&+lo>+hi?'Minimum exceeds maximum. Change the speed range.':'Tap a column heading to sort. Tap a model to compare all its readings.';
+ document.querySelectorAll('th button').forEach(b=>{let on=b.dataset.sort===sortBy;
+ b.parentElement.setAttribute('aria-sort',on?(dir===1?'ascending':'descending'):'none');b.querySelectorAll('path').forEach((p,i)=>p.setAttribute('fill',!on?'#aec8dc':(i===0)===(dir===1)?'white':'#51728b'))});
+ $('body').innerHTML=tableRows.slice(page*per,(page+1)*per).map(d=>'<tr><td>'+d.row+'</td><td>'+fmt(d.make)+'</td><td><button data-id="'+d.row+'">'+fmt(d.model)+'</button></td><td>'+num(d.fpm)+'</td><td>'+d.mph.toFixed(1)+'</td></tr>').join('');
+ $('prev').disabled=!page;$('next').disabled=(page+1)*per>=n;$('export').disabled=n===0;
+ $('position').textContent=n?(page*per+1)+'–'+Math.min(n,(page+1)*per)+' of '+n:'No matches';
+ if(!n)$('body').innerHTML='<tr><td colspan="5" style="display:table-cell;text-align:center;padding:24px">No matching readings. Try Clear all.</td></tr>'
+}
+$('body').onclick=e=>{let b=e.target.closest('button');if(!b)return;const d=all.find(d=>d.row===+b.dataset.id);choose(d.make,d.model,d.fpm)};
+['local','lower','upper'].forEach(k=>$(k).oninput=()=>{page=0;table()});
+function paginate(v){page+=v;table();$('records').scrollIntoView({block:'start'})}
+$('prev').onclick=()=>paginate(-1);$('next').onclick=()=>paginate(1);
+$('export').onclick=()=>{
+ const csv=['Worksheet row,Make,Model,FPM,MPH',...tableRows.map(r=>[r.row,r.make,r.model,r.fpm,r.mph.toFixed(1)].map(s=>'"'+String(s).replace(/"/g,'""')+'"').join(','))].join('\r\n');
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download='Cox_Field_Readings.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+};
+let timer;window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(rows.length&&view<2)paint()},120)});
+refresh();
+function highlight(d){
+ $('jump').hidden=!d;
+ if(!d)return;
+ const found=fieldClips.find(c=>c.row===d.row&&c.model===d.model);
+ $('watch').hidden=!found;
+ if(found)$('watch').onclick=()=>{loadClip(found.row);openFilm()};
+ $('inspect').onclick=()=>{$('omit').value=d.row;experiment();$('lab').scrollIntoView()};
+}
+const player=document.querySelector('video');
+function loadClip(id){
+ const c=fieldClips.find(a=>a.row===+id),d=all.find(a=>a.row===c.row&&a.model===c.model);
+ player.pause();player.poster=c.poster;player.src=c.file;$('clip').value=c.row;
+ $('clipModel').textContent=d.make+' '+d.model;
+ $('clipData').textContent='Worksheet row '+d.row+' · '+num(d.fpm)+' FPM / '+d.mph.toFixed(1)+' mph';
+ $('clipNote').textContent=c.note;
+ $('locate').onclick=()=>{$('film').open=false;choose('','',d.fpm);highlight(d);$('note').textContent=brief(d)};
+}
+function openFilm(){$('film').open=true;$('film').scrollIntoView()}
+$('films').onclick=openFilm;
+$('film').ontoggle=()=>{if(!$('film').open)player.pause()};
+$('filmTitle').textContent='Watch field tests · '+fieldClips.length+' of '+all.length+' readings with video';
+fieldClips.forEach(c=>{const d=all.find(d=>d.row===c.row&&d.model===c.model);$('clip').add(new Option((c.number?'Video '+String(c.number).padStart(2,'0'):'Sample')+' · '+d.make+' · '+num(d.fpm)+' FPM',c.row))});
+$('clip').onchange=()=>loadClip($('clip').value);
+loadClip(fieldClips[0].row);
+for(const d of [...all].sort((a,b)=>a.fpm-b.fpm))$('omit').add(new Option(num(d.fpm)+' · '+d.make+' '+d.model+' · #'+d.row,d.row));
+function experiment(){
+ const base=sorted(all),omit=+$('omit').value,rest=sorted(all.filter(d=>d.row!==omit)),med=v=>quant(v,.5),m=med(base);
+ const model=unique(all.map(d=>d.make+' '+d.model)).map(k=>med(sorted(all.filter(d=>d.make+' '+d.model===k)))).sort(order);
+ const a=quant(base,.25),b=quant(base,.75),x=v=>100*(v-a)/(b-a),change=v=>v===m?'no change':num(Math.abs(v-m))+' FPM '+(v>m?'higher':'lower');
+ $('experiment').innerHTML=[['All '+base.length+' dryers',m],['Without row '+omit,med(rest)],['One median per model ('+model.length+')',med(model)]].map(([label,v],i)=>'<div class="trial"><span>'+label+'</span><b>'+num(v)+' FPM</b></div><div class="rail" aria-hidden="true"><span style="left:'+x(Math.min(m,v))+'%;width:'+Math.abs(x(m)-x(v))+'%"></span><i style="left:'+x(m)+'%;background:#8a2024"></i>'+(i?'<i style="left:'+x(v)+'%"></i>':'')+'</div>').join('')+'<div class="trial"><span>'+num(a)+' FPM</span><span>'+num(b)+' FPM</span></div><p>Compared with the full median, setting aside row '+omit+' gives <b>'+change(med(rest))+'</b>. Counting each model once gives <b>'+change(med(model))+'</b>.</p>';
+}
+$('omit').onchange=experiment;experiment();

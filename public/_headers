@@ -13,3 +13,6 @@
 
 /locator/listings.csv
   Cache-Control: no-cache, max-age=0, must-revalidate
+
+/cox-dryer-study-review-f73c9d/*
+  X-Robots-Tag: noindex, nofollow, noarchive

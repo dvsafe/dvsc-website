@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap">
+<title>Cox Dryer Study — Field readings | Dryer Vent Safety Council</title>
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+<a class="skip" href="#records">Skip to field readings</a>
+<header><div class="wrap mast"><a class="logo" href="/"><img src="/assets/dvsc-navigation-logo.svg" alt="Dryer Vent Safety Council"></a><div class="actions"><a href="#records">Readings</a><a href="#film" id="films">Video</a><a class="pdf" href="Cox_Dryer_Study_Preview.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5z M13 2v6h6M8 12h8M8 16h7"/></svg>Study PDF</a></div></div></header>
+<main class="wrap" id="top">
+<div class="hero"><div><div class="eyebrow">Research &amp; development <span></span> Review draft</div>
+<h1>Cox Dryer Study</h1><p>Air speed at the rear dryer outlet across <strong id="total"></strong> field locations.</p><div class="byline">Fieldwork coordinated by Nate Cox of <a href="https://natesdryerventcleaning.com/" target="_blank" rel="noopener">Nate’s Dryer Vent Cleaning</a>.</div><div class="dates">October–December 2026 · Provisional fieldwork dates</div></div>
+<figure><img src="outlet.jpg" width="735" height="674" alt="A handheld anemometer at a dryer exhaust outlet"><figcaption>Illustrative photo</figcaption></figure></div>
+<div class="tools"><div class="toggle" aria-label="Chart units" role="group"><button id="fpm" aria-pressed="true">FPM</button><button id="mph" aria-pressed="false">MPH</button></div></div>
+<div class="filters">
+<label class="query"><span>Search make, model, FPM or MPH</span><div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" placeholder="Try DLEX4000B, 2,310 or 26.3" autocomplete="off" autocorrect="off" spellcheck="false"></div></label>
+<label>Make<select id="make"><option value="">All makes</option></select></label>
+<label>Model number<select id="model"><option value="">All models</option></select></label>
+<button class="reset" id="reset">Reset</button>
+</div>
+<div class="summary" id="stats" aria-live="polite"></div>
+<section class="card" aria-label="Explore recorded speeds" id="charts">
+<div id="views" role="group" aria-label="Chart type"></div>
+<div class="inner" id="inner">
+<div class="chHead"><div><h2 id="title"></h2><p id="hint"></p></div><div id="options"></div></div>
+<div id="plot"></div><div id="note" aria-live="polite"></div>
+<div id="jump" hidden><button id="inspect">Test this reading</button> <button id="watch" hidden>Watch field test</button></div><div id="compare">
+<div class="measure"><label for="value">Compare a speed</label><div class="entry"><input id="value" type="text" inputmode="decimal" maxlength="9" aria-describedby="err"><span id="unit">FPM</span></div><span id="err" role="status"></span></div>
+<div class="range"><input aria-label="Comparison speed" type="range" id="speed"><div class="limits"><span id="min"></span><span id="max"></span></div></div>
+<div id="counts" aria-live="polite"></div></div>
+</div></section>
+<div class="story"><div><b>Would you call 2,310 FPM low?</b><p id="case"></p></div><button id="try">See the seven LG readings</button></div>
+<section class="lab card" id="lab">
+<div class="eyebrow">Sensitivity analysis</div>
+<h2>Can one dryer change the story?</h2>
+<p>Try setting one reading aside. Compare the result with a second experiment that gives every model one vote. Both start with the full study and leave the original records intact.</p>
+<label for="omit">Choose a reading to set aside</label>
+<select id="omit"></select>
+<div id="experiment" aria-live="polite"></div>
+<p class="micro">The scale shows the middle half of the full study in FPM. In the last comparison we take the median for each model, then the median of those values. That gives a model tested seven times the same weight as a model tested once. Neither approach estimates the national dryer population.</p>
+</section>
+<details id="film"><summary id="filmTitle">Field test videos</summary>
+<div class="filmgrid"><video controls playsinline preload="none" aria-label="Silent field test excerpt"></video><div>
+<label for="clip">Select a recorded test</label><select id="clip"></select>
+<h2 id="clipModel"></h2><p id="clipData"></p><p id="clipNote"></p>
+<p class="micro">Silent excerpt. The display shows how the reading changes during the test. A video alone cannot establish calibration accuracy.</p>
+<button id="locate">See this dryer on the chart</button></div></div></details>
+<section id="records"><div class="sectionhead"><div><h2>Field readings</h2><p id="result"></p></div><div class="utility"><button id="export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v6h16v-6M12 3v12M7 10l5 5 5-5"/></svg>CSV</button></div></div>
+<div class="local"><label><span>Find within these readings</span><input type="search" aria-label="Filter table by make, model or speed" id="local" placeholder="Make, model, FPM or MPH" autocorrect="off" spellcheck="false"></label>
+<div class="bounds"><label><span id="from">Min FPM</span><input type="number" id="lower" inputmode="decimal" min="0" step="any" placeholder="Min"></label><label><span id="to">Max FPM</span><input type="number" id="upper" inputmode="decimal" min="0" step="any" placeholder="Max"></label></div><button class="reset" id="clear">Clear all</button></div>
+<p class="micro" id="msg" role="status"></p>
+<div class="tablebox"><table><caption class="sr">Rear outlet speeds, sorted using column buttons. Select a model number to see its observations.</caption><thead><tr id="heads"></tr></thead><tbody id="body"></tbody></table></div>
+<div class="paging"><button id="prev">Previous</button><span id="position"></span><button id="next">Next</button></div>
+</section>
+<details><summary>What do these readings tell us?</summary>
+<p>Nate Cox of <a href="https://natesdryerventcleaning.com/" target="_blank" rel="noopener">Nate’s Dryer Vent Cleaning</a> coordinated observations from multiple technicians using different anemometers at distinct service locations. These are field observations, not manufacturer ratings. The sheet does not identify the individual meter, probe position, peak or average mode, cycle or condition for each observation. Small groups can be especially misleading.</p>
+<p>FPM means feet per minute. Dividing by 88 gives miles per hour. MPH is shown to one decimal place. Comparisons in MPH use those displayed values. All medians and quartiles are calculated from the original FPM readings before conversion. The table uses source worksheet row numbers, with the header on row 1. Kenmore labels follow the original worksheet.</p>
+<p>These readings describe speed at the back of the dryer. They cannot establish air volume, loss through the vent, or the condition of the installed system. There are no paired outdoor readings. The charts are descriptive. The Council’s <a href="https://dvsafe.org/dryer-vent-air-velocity/">exterior test guidance</a> applies to a different location.</p>
+</details>
+<details><summary>How to read the five charts</summary>
+<p><b>Beeswarm.</b> Each circle is an observation. Its horizontal position gives air speed. Vertical spacing keeps similar values visible. A tall cluster means many readings are close together.</p>
+<p><b>Percentiles.</b> Each step adds the share of selected readings at that speed. The line shows the percentage at or below your chosen value, including ties. This is an empirical cumulative distribution function, or ECDF.</p>
+<p><b>Box plots.</b> The box covers the middle 50% and the central mark is the median. The lines extend to the lowest and highest readings. Quartiles use linear interpolation. To keep small samples visible, fewer than five observations appear individually. Five is a display choice, not a validation rule.</p>
+<p><b>Pie chart.</b> Each slice represents a share of the selected observations, not national market share. Switch to the original estimate to see what fraction fell between 22 and 24 mph inclusive, using unrounded values.</p>
+<p><b>Model ranges.</b> Only models with two or more matching observations appear. The length of each line is the difference between the lowest and highest readings. More observations can widen that range.</p>
+<p class="sources">Reading further &nbsp; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5010052/">Showing experimental data</a> · <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm">NIST box plots</a> · <a href="https://seaborn.pydata.org/generated/seaborn.ecdfplot.html">Empirical distributions</a> · <a href="https://www.datawrapper.de/docs/how-to-create-a-range-plot">Range plots</a></p></details>
+<details><summary>Study records and research methods</summary>
+<p><b>Review draft · December 29, 2026.</b> The first video arrived in October 2026. The December end date is provisional. This snapshot contains 97 worksheet entries at 97 locations. All entries are retained. Four more would bring the study to its planned 101. Future member submissions will form a separate collection.</p>
+<p><b>Record guide.</b> Row identifies a source worksheet entry in this snapshot. Make and model reproduce the submitted labels. FPM is the recorded rear outlet velocity. MPH is a conversion, not an independent observation. CSV exports follow the current table filters.</p>
+<p><b>Review policy.</b> Preserve the submitted value. Check unexpected readings against the source and any video. Record the reason, evidence, reviewer and date for any correction or exclusion. Flag concerns about a specific instrument for independent comparison before combining new submissions.</p>
+<p><b>Suggested citation.</b> Dryer Vent Safety Council. <i>Cox Dryer Study</i>. Review draft, December 29, 2026. Fieldwork coordinated by Nate Cox, <a href="https://natesdryerventcleaning.com/" target="_blank" rel="noopener">Nate’s Dryer Vent Cleaning</a>.</p>
+<p>Methods background · <a href="https://www.strobe-statement.org/fileadmin/Strobe/uploads/checklists/STROBE_checklist_v4_combined.pdf">STROBE reporting checklist</a> · <a href="https://www.usgs.gov/data-management/data-dictionaries">USGS data dictionaries</a> · <a href="https://www.epa.gov/participatory-science/quality-assurance-handbook-and-toolkit-participatory-science-projects">EPA volunteer data quality</a>. These resources informed the presentation. The agencies did not review the study.</p></details><footer><a href="/">Dryer Vent Safety Council</a><span>Study snapshot &nbsp; / &nbsp; December 29, 2026</span><a href="#top">Back to top</a></footer>
+</main>
+<script src="readings.js"></script><script src="clips.js"></script><script src="study.js"></script></body></html>
