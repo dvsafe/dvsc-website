@@ -7,7 +7,7 @@ const fieldClips = [
  {"row":7,"number":6,"model":"DLE8400BE","file":"test-06.mp4","poster":"test-06.jpg","note":"Watch the display climb from about 1,970 FPM to just over 2,020 FPM. The point in the test when a technician records a reading can matter."},
  {"row":8,"number":7,"model":"GFD85ESPN1RS","file":"test-07.mp4","poster":"test-07.jpg","note":"The display rises from about 3,000 FPM and then settles near the recorded 3,180 FPM."},
  {"row":9,"number":8,"model":"DLEX4000B","file":"test-08.mp4","poster":"test-08.jpg","note":"This LG and the one in Video 09 have the same model number. Their recorded outlet velocities differ by 200 FPM. What would you expect to see at each outside vent?"},
- {"row":10,"number":9,"model":"DLEX4000B","file":"test-09.mp4","poster":"test-09.jpg","note":"The technician recorded 2,200 FPM here and 2,400 FPM in Video 08. These are different dryers of the same model. The videos alone cannot explain the difference."},
+ {"row":10,"number":9,"model":"DLEX4000B","file":"test-09.mp4","poster":"test-09.jpg","note":"The selected readings were 2,200 FPM here and 2,400 FPM in Video 08. These are different dryers of the same model. The videos alone cannot explain the difference."},
  {"row":11,"number":10,"model":"MED5500FC2","file":"test-10.mp4","poster":"test-10.jpg","note":"The display rises above 3,190 FPM, then dips below it. Watch how the reading changes even over a few seconds."},
  {row:98,number:null,model:"796.61552.610",file:"kenmore.mp4",poster:"meter.jpg",note:"The BTMETER BT-100 briefly displays 2,381 FPM, one FPM below the recorded value. We retained the original entry pending review. The source video shows a matching model label."}
 ];

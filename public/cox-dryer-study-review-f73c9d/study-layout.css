@@ -25,3 +25,13 @@
 @media(max-width:800px){#main .cox-intro .hero__content{display:block}.cox-meta{display:grid;grid-template-columns:minmax(0,1fr) min(30%,132px);gap:12px;align-items:center}.cox-meta figure{grid-row:1}.cox-meta figcaption{font-size:12px}.cox-links{gap:18px}.explorer summary{font-size:18px}}
 @media(max-width:690px){.explorer .tools{justify-content:flex-start}.explorer .filters .reset{right:2px}.explorer #views button{line-height:1.3}.explorer .tablebox{margin-inline:-2%}.explorer #views button svg{display:none}}
 @media(max-width:375px){.cox-links{gap:14px}.cox-links .btn{padding-inline:14px}.explorer .stat strong{font-size:1.1rem}.explorer .stat em{font-size:.75rem}.explorer .tablebox td,.explorer .tablebox td button{font-size:12px}.explorer .tablebox th button{font-size:12px}.explorer #views button{font-size:12px}}
+
+@media(max-width:910px){
+.explorer .tablebox th:first-child,.explorer .tablebox td:first-child{display:table-cell;width:10%;padding-inline:2px}
+.explorer .tablebox th:first-child button{padding-inline:0;gap:1px}
+.explorer .tablebox th:first-child svg{width:7px}
+.explorer .tablebox th:nth-child(2){width:20%}
+.explorer .tablebox th:nth-child(3){width:34%}
+.explorer .tablebox th:nth-child(4),.explorer .tablebox th:nth-child(5){width:18%}
+}
+@media(max-width:430px){.explorer .tablebox th button,.explorer .tablebox td{padding-inline:2px;font-size:12px}.explorer .tablebox th button{gap:2px}.explorer .tablebox th svg{width:7px}.explorer .tablebox td:nth-child(3) button{font-size:12px}}
