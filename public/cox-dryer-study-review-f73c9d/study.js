@@ -10,7 +10,7 @@ const clean=s=>s.toLowerCase().trim().replace(/[ .\-_/]/g,'');
 function matches(d,raw){
  let q=raw.trim().toLowerCase().replace(/,/g,'');if(!q)return true;
  let match=q.match(/^(\d+(?:\.\d+)?)\s*(mph|fpm)?$/)
- if(match){let v=+match[1],k=match[2];if(k)return v===d[k];if(d.fpm===v||d.mph===v)return true;if(q.includes('.')||v<100)return false}
+ if(match){let v=+match[1],k=match[2];if(k)return v===d[k];if(d.fpm===v||d.mph===v)return true;if(v<100)return false;if(q.includes('.'))return d.model.toLowerCase().startsWith(q)}
  return clean(d.make+' '+d.model).includes(clean(q))
 }
 const options=(el,a)=>{let old=el.value;el.length=1;a.forEach(v=>el.add(new Option(v,v)));el.value=a.includes(old)?old:''};
