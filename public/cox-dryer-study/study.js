@@ -21,8 +21,8 @@ $('total').textContent=all.length;
 const icons=['<circle cx="5" cy="12" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="12" cy="16" r="2"/><circle cx="19" cy="12" r="2"/>','<path d="M3 3v18h18M5 17h4v-4h4V9h4V5h4"/>','<path d="M2 8v8M22 8v8M2 12h5m10 0h5M12 5v14"/><rect x="7" y="5" width="10" height="14"/>','<path d="M10 3a9 9 0 1 0 11 11H10ZM14 2v8h8a9 9 0 0 0-8-8Z"/>','<path d="M5 7h12M9 17h10"/><circle cx="4" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="8" cy="17" r="2"/><circle cx="20" cy="17" r="2"/>'];
 const names=['Beeswarm','Percentiles','Box plots','Pie chart','Model ranges'];
 $('views').innerHTML=names.map((s,i)=>'<button data-v="'+i+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+icons[i]+'</svg>'+s+'</button>').join('');
-$('views').onclick=e=>{let btn=e.target.closest('button');if(!btn)return;view=+btn.dataset.v;draw()};
-function filter(){pickedModel='';rows=all.filter(d=>(!$('make').value||d.make===$('make').value)&&(!$('model').value||d.model===$('model').value)&&matches(d,$('search').value));page=0;refresh()}
+$('views').onclick=e=>{let btn=e.target.closest('button');if(!btn)return;clearPickedReading();view=+btn.dataset.v;draw()};
+function filter(){pickedReading=null;rows=all.filter(d=>(!$('make').value||d.make===$('make').value)&&(!$('model').value||d.model===$('model').value)&&matches(d,$('search').value));page=0;refresh()}
 $('make').onchange=()=>{$('model').value='';models();filter()};$('model').onchange=filter;
 $('search').oninput=filter;
 function resetFilters(){$('make').value='';$('model').value='';$('search').value='';$('lower').value='';$('upper').value='';$('local').value='';models();page=0}
@@ -30,12 +30,15 @@ function reset(){resetFilters();sortBy='row';dir=1;marker=2310;filter()}
 $('reset').onclick=$('clear').onclick=reset;
 function choose(m,model='',v=marker){resetFilters();$('make').value=m;models();$('model').value=model;marker=v;view=0;filter();$('stats').scrollIntoView({block:'start'})}
 const studyMedian=quant(sorted(all),.5);
-let pickedModel='';
+let pickedReading=null;
+function clearPickedReading(){
+ if(pickedReading){pickedReading=null;modelSummary()}
+}
 function modelSummary(){
  const make=$('make').value, query=$('search').value.trim();
- const example=!make && !query && !$('model').value && !pickedModel;
+ const example=!make && !query && !$('model').value && !pickedReading;
  const single=rows.length && rows.every(d=>d.model===rows[0].model);
- const model=$('model').value || pickedModel || (example?'DLEX4000B':single && query?rows[0].model:'');
+ const model=$('model').value || pickedReading?.model || (example?'DLEX4000B':single && query?rows[0].model:'');
  const title=document.querySelector('.story b'), button=$('try');
  if(!rows.length){
   title.textContent='No matching readings';
@@ -117,15 +120,19 @@ function paint(){
  for(let t of ticks){s+=ln(X(t),34,X(t),axis,'#d9e4eb',1,'3 4')+txt(X(t),axis+22,num(t),'middle',grey,400,13)}
  const anchor=Math.max(55,Math.min(W-55,mx));
  s+=ln(left,axis,right,axis,'#90a8b6')+ln(mx,29,mx,axis,wine,1.7,'4 3')+txt(anchor,18,lab,'middle',wine,700,15)+dots;
+ if(swarm && pickedReading){
+  $('note').textContent=brief(pickedReading);
+  highlight(pickedReading);
+ }
  $('plot').innerHTML=svg(W,axis+30,s,$('title').textContent+'. '+$('note').textContent)
 }
 function brief(d){return d.make+' '+d.model+'   ·   '+num(d.fpm)+' FPM   /   '+d.mph.toFixed(1)+' mph   ·   Reading '+d.number}
-$('plot').addEventListener('click',e=>{let id=e.target.closest('[data-row]')?.dataset.row;if(!id)return;let d=all.find(d=>d.row==id);marker=d.fpm;pickedModel=d.model;modelSummary();draw();$('note').textContent=brief(d);highlight(d)});
-$('speed').oninput=e=>{marker=unit==='mph'?Math.round(+e.target.value*88):+e.target.value;$('value').value=unit==='mph'?show(marker):marker;$('err').textContent='';paint()};
+$('plot').addEventListener('click',e=>{let id=e.target.closest('[data-row]')?.dataset.row;if(!id)return;let d=all.find(d=>d.row==id);marker=d.fpm;pickedReading=d;modelSummary();draw()});
+$('speed').oninput=e=>{clearPickedReading();marker=unit==='mph'?Math.round(+e.target.value*88):+e.target.value;$('value').value=unit==='mph'?show(marker):marker;$('err').textContent='';paint()};
 function readSpeed(){
  const v=Number($('value').value.trim().replace(/,/g,'')),sl=$('speed');
  if(!Number.isFinite(v)||v<Number(sl.min)||v>Number(sl.max)){$('err').textContent='Enter '+sl.min+'–'+sl.max+' '+u();return}
- $('err').textContent='';marker=unit==='fpm'?Math.round(v):Math.round(Math.round(v*10)*8.8);$('value').value=unit==='mph'?show(marker):marker;paint()
+ clearPickedReading();$('err').textContent='';marker=unit==='fpm'?Math.round(v):Math.round(Math.round(v*10)*8.8);$('value').value=unit==='mph'?show(marker):marker;paint()
 }
 $('value').onchange=readSpeed;$('value').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 function group(key){
@@ -186,7 +193,7 @@ function table(){
  $('position').textContent=n?(page*per+1)+'–'+Math.min(n,(page+1)*per)+' of '+n:'No matches';
  if(!n)$('body').innerHTML='<tr><td colspan="5" style="display:table-cell;text-align:center;padding:24px">No matching readings. Try Clear all.</td></tr>'
 }
-$('body').onclick=e=>{let b=e.target.closest('button');if(!b)return;const d=all.find(d=>d.row===+b.dataset.id);choose(d.make,d.model,d.fpm);highlight(d);$('note').textContent=brief(d)};
+$('body').onclick=e=>{let b=e.target.closest('button');if(!b)return;const d=all.find(d=>d.row===+b.dataset.id);choose(d.make,d.model,d.fpm);pickedReading=d;paint()};
 ['local','lower','upper'].forEach(k=>$(k).oninput=()=>{page=0;table()});
 function paginate(v){page+=v;table();$('records').scrollIntoView({block:'start'})}
 $('prev').onclick=()=>paginate(-1);$('next').onclick=()=>paginate(1);
@@ -214,7 +221,7 @@ function loadClip(id){
  $('clipModel').textContent=d.make+' '+d.model;
  $('clipData').textContent='Reading '+d.number+' · '+num(d.fpm)+' FPM / '+d.mph.toFixed(1)+' mph';
  $('clipNote').textContent=c.note;
- $('locate').onclick=()=>{$('film').open=false;choose('','',d.fpm);highlight(d);$('note').textContent=brief(d)};
+ $('locate').onclick=()=>{$('film').open=false;choose('','',d.fpm);pickedReading=d;modelSummary();paint()};
 }
 function openFilm(){$('film').open=true;$('film').scrollIntoView()}
 $('films').onclick=openFilm;
