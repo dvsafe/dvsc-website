@@ -23,12 +23,25 @@ const names=['Beeswarm','Percentiles','Box plots','Pie chart','Model ranges'];
 $('views').innerHTML=names.map((s,i)=>'<button data-v="'+i+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+icons[i]+'</svg>'+s+'</button>').join('');
 $('views').onclick=e=>{let btn=e.target.closest('button');if(!btn)return;clearPickedReading();view=+btn.dataset.v;draw()};
 function filter(){pickedReading=null;rows=all.filter(d=>(!$('make').value||d.make===$('make').value)&&(!$('model').value||d.model===$('model').value)&&matches(d,$('search').value));page=0;refresh()}
-$('make').onchange=()=>{$('model').value='';models();filter()};$('model').onchange=filter;
+$('make').onchange=()=>{$('model').value='';models();filter()};$('model').onchange=()=>{
+ const d=all.find(r=>r.model===$('model').value);
+ if(d){$('make').value=d.make;models()}
+ filter();
+ if(d)syncModel(d.model);
+};
 $('search').oninput=filter;
 function resetFilters(){$('make').value='';$('model').value='';$('search').value='';$('lower').value='';$('upper').value='';$('local').value='';models();page=0}
-function reset(){resetFilters();sortBy='row';dir=1;marker=2310;filter()}
-$('reset').onclick=$('clear').onclick=reset;
-function choose(m,model='',v=marker){resetFilters();$('make').value=m;models();$('model').value=model;marker=v;view=0;filter();$('stats').scrollIntoView({block:'start'})}
+function reset(){
+ resetFilters();sortBy='row';dir=1;marker=2310;unit='fpm';view=0;
+ $('film').open=false;loadClip(fieldClips[0].row,false);
+ $('omit').selectedIndex=0;updateUnits();filter();
+}
+$('reset').onclick=reset;
+$('clear').onclick=()=>{
+ $('lower').value=$('upper').value=$('local').value='';
+ page=0;sortBy='row';dir=1;table();
+};
+function choose(m,model='',v=marker){resetFilters();$('make').value=m;models();$('model').value=model;marker=v;view=0;filter();if(model)syncModel(model);$('stats').scrollIntoView({block:'start'})}
 const studyMedian=quant(sorted(all),.5);
 let pickedReading=null;
 function clearPickedReading(){
@@ -66,7 +79,24 @@ function modelSummary(){
  button.textContent=comparing?'Compare all dryers':'View '+name+' ('+n+')';
  button.onclick=()=>comparing?choose('','',Math.round(median)):choose(sample[0].make,model,Math.round(median));
 }
-function toggle(k){if(unit===k)return;unit=k;$('upper').value=$('lower').value='';page=0;refresh()}
+// A model median can identify a dryer only when one actual reading matches it.
+function syncModel(model){
+ const group=all.filter(r=>r.model===model),median=quant(sorted(group),.5);
+ const exact=group.filter(r=>r.fpm===median);
+ if(exact.length===1)syncReading(exact[0]);
+}
+function syncReading(d){
+ $('omit').value=d.row;
+ experiment();
+}
+function updateUnits(){
+ for(const option of $('omit').options){
+  const d=all.find(r=>r.row===+option.value);
+  option.textContent='Reading '+d.number+' · '+show(d.fpm)+' '+u()+' · '+d.make+' '+d.model;
+ }
+ experiment();
+}
+function toggle(k){if(unit===k)return;unit=k;updateUnits();$('upper').value=$('lower').value='';page=0;refresh()}
 $('fpm').onclick=()=>toggle('fpm');$('mph').onclick=()=>toggle('mph');
 function refresh(){
  ['fpm','mph'].forEach(k=>$(k).setAttribute('aria-pressed',String(unit===k)));
@@ -83,19 +113,19 @@ function draw(){
  highlight(null);
  [...$('views').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===view)));
  $('options').innerHTML='';$('note').textContent='';$('err').textContent='';$('compare').hidden=view>1||!rows.length;
- if(!rows.length){headline('No readings match','Try another model or speed, or clear your filters.');$('plot').innerHTML='<button id="again">Show all readings</button>';$('again').onclick=reset;return}
+ if(!rows.length){headline('No readings match','Try another model or speed, or clear your filters.');$('plot').innerHTML='<button id="again">Show all readings</button>';$('again').onclick=()=>{resetFilters();filter()};return}
  if(view===3)return pie();
  if(view===2||view===4)return bands();
  headline(view?'Cumulative distribution of outlet speeds':'Air speed at the clothes dryer outlet',view?'The line shows the share of readings at or below each speed. The slider selects the comparison speed.':'Each dot is one dryer. Tap a dot to see its make, model and speed.');
  $('unit').textContent=u();$('value').value=unit==='mph'?show(marker):String(marker);$('speed').step=unit==='mph'?.1:1;
- const min=unit==='mph'?15:1300,max=unit==='mph'?45:4000;
+ const min=inUnit(1300),max=inUnit(4000);
  $('speed').min=min;$('speed').max=max;$('min').textContent=num(min)+' '+u();$('max').textContent=num(max)+' '+u();paint()
 }
 function paint(){
  const n=rows.length,swarm=view===0,spd=inUnit(marker),v=rows.map(d=>d[unit]).sort(order);
  let below=v.filter(x=>x<spd).length,equal=v.filter(x=>x===spd).length,above=n-equal-below;
  $('speed').value=spd;$('counts').innerHTML=[[below,'Lower'],[equal,'Equal'],[above,'Higher']].map(k=>'<div><b>'+k[0]+'</b>'+k[1]+'</div>').join('');
- const W=$('plot').clientWidth,mobile=W<550,left=swarm?24:48,right=W-26,min=unit==='mph'?15:1300,max=unit==='mph'?45:4000;
+ const W=$('plot').clientWidth,mobile=W<550,left=swarm?24:48,right=W-26,min=inUnit(1300),max=inUnit(4000);
  const X=x=>left+(x-min)*(right-left)/(max-min),mx=X(spd), lab=show(marker)+' '+u();
  let s='',dots='',axis=205;const ticks=unit==='fpm'?(mobile?[1500,2250,3000,3750]:[1500,2000,2500,3000,3500,4000]):(mobile?[15,25,35,45]:[15,20,25,30,35,40,45]);
  highlight(swarm&&equal===1?rows.find(d=>d[unit]===spd):null);if(swarm){
@@ -127,12 +157,24 @@ function paint(){
  $('plot').innerHTML=svg(W,axis+30,s,$('title').textContent+'. '+$('note').textContent)
 }
 function brief(d){return d.make+' '+d.model+'   ·   '+num(d.fpm)+' FPM   /   '+d.mph.toFixed(1)+' mph   ·   Reading '+d.number}
-$('plot').addEventListener('click',e=>{let id=e.target.closest('[data-row]')?.dataset.row;if(!id)return;let d=all.find(d=>d.row==id);marker=d.fpm;pickedReading=d;modelSummary();draw()});
-$('speed').oninput=e=>{clearPickedReading();marker=unit==='mph'?Math.round(+e.target.value*88):+e.target.value;$('value').value=unit==='mph'?show(marker):marker;$('err').textContent='';paint()};
+$('plot').addEventListener('click',e=>{let id=e.target.closest('[data-row]')?.dataset.row;if(!id)return;let d=all.find(d=>d.row==id);marker=d.fpm;syncReading(d);pickedReading=d;modelSummary();draw()});
+function applySpeed(v){
+ clearPickedReading();
+ // Preserve the exact FPM endpoints when the MPH scale rounds to one decimal.
+ const tick=unit==='mph'?Math.round(v*10)/10:Math.round(v);
+ marker=tick===inUnit(1300)?1300:tick===inUnit(4000)?4000:unit==='mph'?Math.round(tick*88):tick;
+ $('value').value=unit==='mph'?show(marker):marker;
+ $('err').textContent='';paint();
+}
+$('speed').oninput=e=>applySpeed(+e.target.value);
 function readSpeed(){
- const v=Number($('value').value.trim().replace(/,/g,'')),sl=$('speed');
- if(!Number.isFinite(v)||v<Number(sl.min)||v>Number(sl.max)){$('err').textContent='Enter '+sl.min+'–'+sl.max+' '+u();return}
- clearPickedReading();$('err').textContent='';marker=unit==='fpm'?Math.round(v):Math.round(Math.round(v*10)*8.8);$('value').value=unit==='mph'?show(marker):marker;paint()
+ const raw=$('value').value.trim(),v=Number(raw.replace(/,/g,'')),sl=$('speed');
+ if(!/^(?:[0-9]+|[0-9]{1,3},[0-9]{3})(?:[.][0-9]+)?$/.test(raw)||v<+sl.min||v>+sl.max){
+  $('value').value=unit==='mph'?show(marker):marker;
+  $('err').textContent='Enter '+sl.min+'–'+sl.max+' '+u()+'. Kept '+show(marker)+' '+u()+'.';
+  return;
+ }
+ applySpeed(v)
 }
 $('value').onchange=readSpeed;$('value').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 function group(key){
@@ -143,7 +185,7 @@ function bands(){
  if(byModel)g=g.filter(([_,a])=>a.length>1).sort((a,b)=>spread(b[1])-spread(a[1]));
  function spread(rs){const v=sorted(rs);return v.at(-1)-v[0]}
  headline(byModel?'Variation among dryers of the same model':'Distribution of outlet speeds by make',byModel?'Models with at least two readings, ordered by observed spread. Select a model to see its dots.':'The mark is the median. Boxes show the middle 50% and lines reach the extremes. Under five readings, each dot stands alone.');
- if(!g.length){$('plot').innerHTML='<div class="empty">No repeated models in this selection. <button id="rep">Show all repeated models</button></div>';$('rep').onclick=reset;return}
+ if(!g.length){$('plot').innerHTML='<div class="empty">No repeated models in this selection. <button id="rep">Show all repeated models</button></div>';$('rep').onclick=()=>{resetFilters();filter()};return}
  const X=x=>4+92*(x-1500)/2500;
  $('plot').innerHTML=g.map(([name,rs],j)=>{
  const v=sorted(rs),a=v[0],b=v.at(-1),Q=f=>X(quant(v,f)),count=v.length;
@@ -174,7 +216,7 @@ function pie(){
  return '<div class="slice"><i style="background:'+co+'"></i>'+fmt(k)+'<b>'+n+'</b><span>'+pct(n,rows.length)+'</span></div>'
  }).join('');
  $('plot').innerHTML='<div class="pie">'+svg(300,300,s,'Composition of '+rows.length+' readings')+'<div>'+keys+'</div></div>';
- $('note').textContent=rest+'Choose a make above to explore its readings.'
+ $('note').textContent=g.length===1?g[0][0]+' accounts for 100% of the current selection.':rest+'Choose a make above to explore its readings.'
 }
 const columns=[['row','No.'],['make','Make'],['model','Model'],['fpm','FPM'],['mph','MPH']];
 $('heads').innerHTML=columns.map(([k,t])=>'<th scope="col"><button data-sort="'+k+'">'+t+'<svg aria-hidden="true" viewBox="0 0 12 18"><path d="M0 7 L6 1 L12 7Z"/><path d="M0 11 L6 17 L12 11Z"/></svg></button></th>').join('');
@@ -191,9 +233,9 @@ function table(){
  $('body').innerHTML=tableRows.slice(page*per,(page+1)*per).map(d=>'<tr><td>'+d.number+'</td><td>'+fmt(d.make)+'</td><td><button data-id="'+d.row+'">'+fmt(d.model)+'</button></td><td>'+num(d.fpm)+'</td><td>'+d.mph.toFixed(1)+'</td></tr>').join('');
  $('prev').disabled=!page;$('next').disabled=(page+1)*per>=n;$('export').disabled=n===0;
  $('position').textContent=n?(page*per+1)+'–'+Math.min(n,(page+1)*per)+' of '+n:'No matches';
- if(!n)$('body').innerHTML='<tr><td colspan="5" style="display:table-cell;text-align:center;padding:24px">No matching readings. Try Clear all.</td></tr>'
+ if(!n)$('body').innerHTML='<tr><td colspan="5" style="display:table-cell;text-align:center;padding:24px">No matching readings. Check the table and chart filters.</td></tr>'
 }
-$('body').onclick=e=>{let b=e.target.closest('button');if(!b)return;const d=all.find(d=>d.row===+b.dataset.id);choose(d.make,d.model,d.fpm);pickedReading=d;paint()};
+$('body').onclick=e=>{let b=e.target.closest('button');if(!b)return;const d=all.find(d=>d.row===+b.dataset.id);choose(d.make,d.model,d.fpm);pickedReading=d;syncReading(d);paint()};
 ['local','lower','upper'].forEach(k=>$(k).oninput=()=>{page=0;table()});
 function paginate(v){page+=v;table();$('records').scrollIntoView({block:'start'})}
 $('prev').onclick=()=>paginate(-1);$('next').onclick=()=>paginate(1);
@@ -212,24 +254,26 @@ function highlight(d){
  $('inspect').onclick=()=>{$('omit').value=d.row;experiment();$('lab').scrollIntoView()};
 }
 const player=document.querySelector('video');
-function loadClip(id){
+function loadClip(id,selected=true){
  const c=fieldClips.find(a=>a.row===+id),d=all.find(a=>a.row===c.row&&a.model===c.model);
  player.pause();
+ if(selected)syncReading(d);
+ player.preload=$('film').open?'metadata':'none';
  player.setAttribute('aria-label','Silent field test, '+d.make+' '+d.model+', reading '+d.number);
  for(const n of [8,9])if($('film'+n))$('film'+n).setAttribute('aria-pressed',String(c.number===n));
  player.poster=c.poster;player.src=c.file;$('clip').value=c.row;
  $('clipModel').textContent=d.make+' '+d.model;
  $('clipData').textContent='Reading '+d.number+' · '+num(d.fpm)+' FPM / '+d.mph.toFixed(1)+' mph';
  $('clipNote').textContent=c.note;
- $('locate').onclick=()=>{$('film').open=false;choose('','',d.fpm);pickedReading=d;modelSummary();paint()};
+ $('locate').onclick=()=>{$('film').open=false;choose('','',d.fpm);pickedReading=d;syncReading(d);modelSummary();paint()};
 }
 function openFilm(){$('film').open=true;$('film').scrollIntoView()}
 $('films').onclick=openFilm;
-$('film').ontoggle=()=>{if(!$('film').open)player.pause()};
+$('film').ontoggle=()=>{if($('film').open)player.preload='metadata';else player.pause()};
 $('filmTitle').textContent='Field test examples · '+fieldClips.length+' videos';
 fieldClips.forEach(c=>{const d=all.find(d=>d.row===c.row&&d.model===c.model);$('clip').add(new Option((c.number?'Video '+String(c.number).padStart(2,'0'):'Sample')+' · '+d.make+' · '+num(d.fpm)+' FPM',c.row))});
 $('clip').onchange=()=>loadClip($('clip').value);
-loadClip(fieldClips[0].row);
+loadClip(fieldClips[0].row,false);
 for(const n of [8,9])if($('film'+n))$('film'+n).onclick=()=>{
  const clip=fieldClips.find(c=>c.number===n);
  loadClip(clip.row);
@@ -241,7 +285,7 @@ for(const d of [...all].sort((a,b)=>a.fpm-b.fpm))$('omit').add(new Option(num(d.
 function experiment(){
  const base=sorted(all),omit=+$('omit').value,number=all.find(d=>d.row===omit).number,rest=sorted(all.filter(d=>d.row!==omit)),med=v=>quant(v,.5),m=med(base);
  const model=unique(all.map(d=>d.make+' '+d.model)).map(k=>med(sorted(all.filter(d=>d.make+' '+d.model===k)))).sort(order);
- const a=quant(base,.25),b=quant(base,.75),x=v=>100*(v-a)/(b-a),change=v=>v===m?'no change':num(Math.abs(v-m))+' FPM '+(v>m?'higher':'lower');
- $('experiment').innerHTML=[['All '+base.length+' dryers',m],['Without reading '+number,med(rest)],['One median per model ('+model.length+')',med(model)]].map(([label,v],i)=>'<div class="trial"><span>'+label+'</span><b>'+num(v)+' FPM</b></div><div class="rail" aria-hidden="true"><span style="left:'+x(Math.min(m,v))+'%;width:'+Math.abs(x(m)-x(v))+'%"></span><i style="left:'+x(m)+'%;background:#8a2024"></i>'+(i?'<i style="left:'+x(v)+'%"></i>':'')+'</div>').join('')+'<div class="trial"><span>'+num(a)+' FPM</span><span>'+num(b)+' FPM</span></div><p>Compared with the full median, setting aside reading '+number+' gives <b>'+change(med(rest))+'</b>. Counting each model once gives <b>'+change(med(model))+'</b>.</p>';
+ const a=quant(base,.25),b=quant(base,.75),x=v=>100*(v-a)/(b-a),change=v=>v===m?'no change':(unit==='mph' && Math.abs(v-m)<8.8?'less than 0.1':show(Math.abs(v-m)))+' '+u()+' '+(v>m?'higher':'lower');
+ $('experiment').innerHTML=[['All '+base.length+' dryers',m],['Without reading '+number,med(rest)],['One median per model ('+model.length+')',med(model)]].map(([label,v],i)=>'<div class="trial"><span>'+label+'</span><b>'+show(v)+' '+u()+'</b></div><div class="rail" aria-hidden="true"><span style="left:'+x(Math.min(m,v))+'%;width:'+Math.abs(x(m)-x(v))+'%"></span><i style="left:'+x(m)+'%;background:#8a2024"></i>'+(i?'<i style="left:'+x(v)+'%"></i>':'')+'</div>').join('')+'<div class="trial"><span>Q1 · '+show(a)+' '+u()+'</span><span>Q3 · '+show(b)+' '+u()+'</span></div><p>Compared with the full median, setting aside reading '+number+' gives <b>'+change(med(rest))+'</b>. Counting each model once gives <b>'+change(med(model))+'</b>.</p>';
 }
-$('omit').onchange=experiment;experiment();
+$('omit').onchange=experiment;updateUnits();
