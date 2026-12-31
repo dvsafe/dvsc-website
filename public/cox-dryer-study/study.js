@@ -32,24 +32,36 @@ function choose(m,model='',v=marker){resetFilters();$('make').value=m;models();$
 const studyMedian=quant(sorted(all),.5);
 let pickedModel='';
 function modelSummary(){
+ const make=$('make').value, query=$('search').value.trim();
+ const example=!make && !query && !$('model').value && !pickedModel;
  const single=rows.length && rows.every(d=>d.model===rows[0].model);
- const selected=$('model').value || pickedModel || (single ? rows[0].model : '');
- const model=selected || 'DLEX4000B';
- // Keep the full model sample even when a speed search narrows the chart.
- const sample=all.filter(d=>d.model===model);
+ const model=$('model').value || pickedModel || (example?'DLEX4000B':single && query?rows[0].model:'');
+ const title=document.querySelector('.story b'), button=$('try');
+ if(!rows.length){
+  title.textContent='No matching readings';
+  $('case').textContent='Clear the filters to see all '+all.length+' dryers.';
+  button.textContent='Show all dryers';
+  button.onclick=()=>choose('');
+  return;
+ }
+ // Model summaries use the full model sample. Make and search summaries follow the chart.
+ const sample=model?all.filter(d=>d.model===model):rows;
  const values=sorted(sample), n=sample.length, median=quant(values,.5);
- const name=sample[0].make+' '+model;
+ const brand=sample.every(d=>d.make===sample[0].make)?sample[0].make:'';
+ const name=model?sample[0].make+' '+model:brand;
  const speed=x=>show(x)+' '+u();
  const reference='The median for all '+all.length+' dryers was '+speed(studyMedian)+'.';
+ const count=new Set(sample.map(d=>d.model)).size;
+ const group=model || count===1?'of this model':'across '+count+' models';
  let description;
- if(n===1) description='The only dryer tested for this model measured '+speed(values[0])+'.';
- else if(values[0]===values.at(-1)) description='All '+n+' dryers of this model measured '+speed(median)+'.';
- else description='The '+n+' dryers of this model ranged from '+show(values[0])+' to '+speed(values.at(-1))+'. Their median was '+speed(median)+'.';
- document.querySelector('.story b').textContent=(selected?'Outlet readings for the ':'Example: ')+name;
+ if(n===1) description='The only dryer tested for this '+(model?'model':'make')+' measured '+speed(values[0])+'.';
+ else if(values[0]===values.at(-1)) description='All '+n+' dryers '+group+' measured '+speed(median)+'.';
+ else description='The '+n+' dryers '+group+' ranged from '+show(values[0])+' to '+speed(values.at(-1))+'. Their median was '+speed(median)+'.';
+ title.textContent=example?'Example: '+name:model?'Outlet readings for the '+name:brand?brand+' · '+(n===all.filter(d=>d.make===brand).length?'All models':'Matching models'):'Matching outlet readings';
  $('case').textContent=description+' '+reference;
- const comparing=single && rows.length===n;
- $('try').textContent=comparing?'Compare all dryers':'View '+name+' ('+n+')';
- $('try').onclick=()=>comparing?choose('','',Math.round(median)):choose(sample[0].make,model,Math.round(median));
+ const comparing=!example && rows.length===n;
+ button.textContent=comparing?'Compare all dryers':'View '+name+' ('+n+')';
+ button.onclick=()=>comparing?choose('','',Math.round(median)):choose(sample[0].make,model,Math.round(median));
 }
 function toggle(k){if(unit===k)return;unit=k;$('upper').value=$('lower').value='';page=0;refresh()}
 $('fpm').onclick=()=>toggle('fpm');$('mph').onclick=()=>toggle('mph');
