@@ -22,17 +22,35 @@ const icons=['<circle cx="5" cy="12" r="2"/><circle cx="12" cy="8" r="2"/><circl
 const names=['Beeswarm','Percentiles','Box plots','Pie chart','Model ranges'];
 $('views').innerHTML=names.map((s,i)=>'<button data-v="'+i+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+icons[i]+'</svg>'+s+'</button>').join('');
 $('views').onclick=e=>{let btn=e.target.closest('button');if(!btn)return;view=+btn.dataset.v;draw()};
-function filter(){rows=all.filter(d=>(!$('make').value||d.make===$('make').value)&&(!$('model').value||d.model===$('model').value)&&matches(d,$('search').value));page=0;refresh()}
+function filter(){pickedModel='';rows=all.filter(d=>(!$('make').value||d.make===$('make').value)&&(!$('model').value||d.model===$('model').value)&&matches(d,$('search').value));page=0;refresh()}
 $('make').onchange=()=>{$('model').value='';models();filter()};$('model').onchange=filter;
 $('search').oninput=filter;
 function resetFilters(){$('make').value='';$('model').value='';$('search').value='';$('lower').value='';$('upper').value='';$('local').value='';models();page=0}
 function reset(){resetFilters();sortBy='row';dir=1;marker=2310;filter()}
 $('reset').onclick=$('clear').onclick=reset;
 function choose(m,model='',v=marker){resetFilters();$('make').value=m;models();$('model').value=model;marker=v;view=0;filter();$('stats').scrollIntoView({block:'start'})}
-let ex=all.filter(d=>d.model==='DLEX4000B');
-$('case').textContent='The '+ex.length+' dryers of this model ranged from '+num(sorted(ex)[0])+' to '+num(sorted(ex).at(-1))+' FPM. Their median was '+num(quant(sorted(ex),.5))+' FPM, compared with '+num(quant(sorted(all),.5))+' FPM for all '+all.length+' dryers.';
-$('try').textContent='View LG DLEX4000B ('+ex.length+')';
-$('try').onclick=()=>choose('LG','DLEX4000B',2310);
+const studyMedian=quant(sorted(all),.5);
+let pickedModel='';
+function modelSummary(){
+ const single=rows.length && rows.every(d=>d.model===rows[0].model);
+ const selected=$('model').value || pickedModel || (single ? rows[0].model : '');
+ const model=selected || 'DLEX4000B';
+ // Keep the full model sample even when a speed search narrows the chart.
+ const sample=all.filter(d=>d.model===model);
+ const values=sorted(sample), n=sample.length, median=quant(values,.5);
+ const name=sample[0].make+' '+model;
+ const speed=x=>show(x)+' '+u();
+ const reference='The median for all '+all.length+' dryers was '+speed(studyMedian)+'.';
+ let description;
+ if(n===1) description='The only dryer tested for this model measured '+speed(values[0])+'.';
+ else if(values[0]===values.at(-1)) description='All '+n+' dryers of this model measured '+speed(median)+'.';
+ else description='The '+n+' dryers of this model ranged from '+show(values[0])+' to '+speed(values.at(-1))+'. Their median was '+speed(median)+'.';
+ document.querySelector('.story b').textContent=(selected?'Outlet readings for the ':'Example: ')+name;
+ $('case').textContent=description+' '+reference;
+ const comparing=single && rows.length===n;
+ $('try').textContent=comparing?'Compare all dryers':'View '+name+' ('+n+')';
+ $('try').onclick=()=>comparing?choose('','',Math.round(median)):choose(sample[0].make,model,Math.round(median));
+}
 function toggle(k){if(unit===k)return;unit=k;$('upper').value=$('lower').value='';page=0;refresh()}
 $('fpm').onclick=()=>toggle('fpm');$('mph').onclick=()=>toggle('mph');
 function refresh(){
@@ -40,8 +58,7 @@ function refresh(){
  const n=rows.length,v=sorted(rows);
  $('stats').innerHTML=[['Readings',num(n),'of '+all.length],['Models',new Set(rows.map(r=>r.make+r.model)).size,''],['Median',n?show(quant(v,.5)):'—',n?u():''],['Observed range',n?(n===1?show(v[0]):show(v[0])+'–'+show(v.at(-1))):'—',n?u():'']].map(a=>'<div class="stat"><span>'+a[0]+'</span><strong>'+a[1]+' <em>'+a[2]+'</em></strong></div>').join('');
  $('from').textContent='Min '+u();$('to').textContent='Max '+u();
- $('try').textContent=$('model').value==='DLEX4000B'?'Compare all dryers':'View LG DLEX4000B ('+ex.length+')';
- $('try').onclick=()=>$('model').value==='DLEX4000B'?choose('','',2310):choose('LG','DLEX4000B',2310);
+ modelSummary();
  draw();table()
 }
 const txt=(x,y,t,a='middle',c=grey,b=400,z=14)=>'<text x="'+x+'" y="'+y+'" font-size="'+z+'" text-anchor="'+a+'" fill="'+c+'" font-weight="'+b+'">'+fmt(t)+'</text>',ln=(x,y,x2,y2,c=line,w=1,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>',circ=(x,y,r,c,attr='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" '+attr+'/>';
@@ -91,7 +108,7 @@ function paint(){
  $('plot').innerHTML=svg(W,axis+30,s,$('title').textContent+'. '+$('note').textContent)
 }
 function brief(d){return d.make+' '+d.model+'   ·   '+num(d.fpm)+' FPM   /   '+d.mph.toFixed(1)+' mph   ·   Reading '+d.number}
-$('plot').addEventListener('click',e=>{let id=e.target.closest('[data-row]')?.dataset.row;if(!id)return;let d=all.find(d=>d.row==id);marker=d.fpm;draw();$('note').textContent=brief(d);highlight(d)});
+$('plot').addEventListener('click',e=>{let id=e.target.closest('[data-row]')?.dataset.row;if(!id)return;let d=all.find(d=>d.row==id);marker=d.fpm;pickedModel=d.model;modelSummary();draw();$('note').textContent=brief(d);highlight(d)});
 $('speed').oninput=e=>{marker=unit==='mph'?Math.round(+e.target.value*88):+e.target.value;$('value').value=unit==='mph'?show(marker):marker;$('err').textContent='';paint()};
 function readSpeed(){
  const v=Number($('value').value.trim().replace(/,/g,'')),sl=$('speed');
